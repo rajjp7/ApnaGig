@@ -20,31 +20,88 @@ export default function Features() {
    }, []);
 
    return (
-      <main ref={containerRef} className="w-full flex justify-center flex-col bg-[#1A1A2E] font-inter overflow-x-hidden pt-12 md:pt-24 min-h-screen">
-         <section className="w-full px-6 flex justify-center text-white py-24">
-            <div className="max-w-6xl w-full">
-               <div className="text-center mb-16 scroll-fade-up">
-                  <h1 className="text-4xl md:text-6xl font-bold font-jakarta text-white mb-6">Powering true flexibility</h1>
-                  <p className="text-gray-400 text-xl max-w-2xl mx-auto">Explore the rich capabilities ApnaGig provides to verify, protect, and leverage your gig identity.</p>
+      <main ref={containerRef} className="relative w-full flex justify-center flex-col bg-[#111927] font-inter overflow-x-hidden pt-24 min-h-screen bg-noise">
+         
+         <div className="absolute inset-0 z-0 pointer-events-none opacity-50 mix-blend-screen" style={{ background: "radial-gradient(circle at 50% 30%, rgba(13,110,110,0.2) 0%, transparent 60%)" }}></div>
+
+         <section className="w-full px-6 flex justify-center text-white py-24 relative z-10">
+            <div className="max-w-[1200px] w-full">
+               <div className="text-left mb-20 scroll-fade-up">
+                  <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4">Capabilities</span>
+                  <h1 className="text-[56px] lg:text-[76px] font-[800] font-jakarta text-white leading-[1.05] tracking-[-0.03em] mb-6">
+                     Powering true <br/>
+                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D6E6E] to-[#F5A623]">flexibility.</span>
+                  </h1>
+                  <p className="text-gray-400 text-xl max-w-xl leading-[1.6]">Explore the rich capabilities ApnaGig provides to verify, protect, and leverage your gig identity.</p>
                </div>
 
-               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {[
-                     { icon: Shield, title: "Trust Score", desc: "AI-generated credibility score based on ratings, consistency, and verified income." },
-                     { icon: Banknote, title: "Income Proof", desc: "Verified income statements that partner banks trust implicitly." },
-                     { icon: Lock, title: "ZKP Privacy", desc: "Share proofs of your work completely without exposing raw platform login data." },
-                     { icon: MessageSquare, title: "WhatsApp Integration", desc: "Receive alerts & share verified credentials securely via WhatsApp." },
-                     { icon: Briefcase, title: "Recruiter Marketplace", desc: "Toggle #OpenToWork and get matched with relevant contracts automatically." },
-                     { icon: LineChart, title: "Loan Eligibility", desc: "Get instant loan percentage recommendations to share directly with micro-lenders." }
-                  ].map((f, i) => (
-                     <div key={i} className="scroll-fade-up bg-white/5 border border-white/10 hover:border-[#0D6E6E] p-8 rounded-2xl flex flex-col gap-4 group transition-colors">
-                        <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-[#F5A623] transition-colors">
-                           <f.icon className="w-6 h-6 text-white" />
+               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  
+                  {/* BENTO GRID: Trust Score Span-2 Card */}
+                  <div className="md:col-span-2 scroll-fade-up bg-white/5 border border-white/10 hover:border-white/20 p-10 rounded-[20px] flex flex-col md:flex-row gap-8 group glow-hover relative overflow-hidden backdrop-blur-md">
+                     <div className="absolute right-[-10%] top-[-20%] w-[60%] h-[140%] bg-gradient-to-br from-[#0D6E6E]/20 to-transparent blur-[60px] pointer-events-none rounded-full transition-opacity opacity-50 group-hover:opacity-100"></div>
+                     <div className="flex-1 z-10 flex flex-col justify-center">
+                        <div className="w-14 h-14 bg-white/10 rounded-[12px] flex items-center justify-center mb-6">
+                           <Shield className="w-7 h-7 text-white" />
                         </div>
-                        <h3 className="text-xl font-semibold font-jakarta text-white">{f.title}</h3>
-                        <p className="text-gray-400 text-base leading-relaxed">{f.desc}</p>
+                        <h3 className="text-3xl font-bold font-jakarta text-white mb-4 tracking-tight">Dynamic Trust Score</h3>
+                        <p className="text-gray-400 text-lg leading-relaxed">
+                           An instantly generated, bank-grade credibility rating based on real gig volume, platform ratings, and verified income streams.
+                        </p>
                      </div>
-                  ))}
+                     <div className="w-[200px] shrink-0 bg-black/40 rounded-[16px] border border-white/10 flex flex-col items-center justify-center p-6 z-10 shadow-inner">
+                        <span className="uppercase text-[#6B7280] text-[10px] tracking-widest font-bold mb-2">Live Rating</span>
+                        <div className="relative w-32 h-32 flex items-center justify-center">
+                           <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                             <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="6" />
+                             <circle cx="50" cy="50" r="45" fill="none" stroke="#22C55E" strokeWidth="6" strokeDasharray="283" strokeDashoffset="80" strokeLinecap="round" className="opacity-80" />
+                           </svg>
+                           <span className="font-dm-mono text-3xl font-bold tabular-nums">845</span>
+                        </div>
+                     </div>
+                  </div>
+
+                  {/* Standard Bento Card */}
+                  <div className="col-span-1 scroll-fade-up bg-white/5 border border-white/10 hover:border-white/20 p-8 rounded-[20px] flex flex-col justify-between group glow-hover backdrop-blur-md">
+                     <div className="w-12 h-12 bg-white/10 rounded-[12px] flex items-center justify-center mb-6">
+                        <Banknote className="w-6 h-6 text-white" />
+                     </div>
+                     <div>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">Income Proof</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">Verified income statements that partner banking pipelines trust implicitly.</p>
+                     </div>
+                  </div>
+
+                  <div className="col-span-1 scroll-fade-up bg-white/5 border border-white/10 hover:border-white/20 p-8 rounded-[20px] flex flex-col justify-between group glow-hover backdrop-blur-md">
+                     <div className="w-12 h-12 bg-white/10 rounded-[12px] flex items-center justify-center mb-6">
+                        <Lock className="w-6 h-6 text-white" />
+                     </div>
+                     <div>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">ZKP Privacy</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">Share proofs independently without exposing raw login identifiers to anyone.</p>
+                     </div>
+                  </div>
+
+                  <div className="col-span-1 scroll-fade-up bg-white/5 border border-white/10 hover:border-white/20 p-8 rounded-[20px] flex flex-col justify-between group glow-hover backdrop-blur-md">
+                     <div className="w-12 h-12 bg-white/10 rounded-[12px] flex items-center justify-center mb-6">
+                        <MessageSquare className="w-6 h-6 text-white" />
+                     </div>
+                     <div>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">WhatsApp Synced</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">Deploy secure PDF credentials to agents natively via WhatsApp links.</p>
+                     </div>
+                  </div>
+
+                  <div className="col-span-1 scroll-fade-up bg-white/5 border border-white/10 hover:border-white/20 p-8 rounded-[20px] flex flex-col justify-between group glow-hover backdrop-blur-md">
+                     <div className="w-12 h-12 bg-[#0D6E6E]/20 rounded-[12px] flex items-center justify-center mb-6 border border-[#0D6E6E]/30">
+                        <Briefcase className="w-6 h-6 text-[#0D6E6E]" />
+                     </div>
+                     <div>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">#OpenToWork</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">Toggle visibility and instantly surface your verified profile to recruiters.</p>
+                     </div>
+                  </div>
+
                </div>
             </div>
          </section>
