@@ -1,7 +1,25 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python *)"
+      "Bash(python *)",
+      "Bash(.venv/Scripts/python main.py)",
+      "Read(//c/Users/risha/.claude/projects/C--Users-risha-repos-TheDiddlers-Syn3rgy-PratyushVed/memory//**)",
+      "Read(//c/Users/risha/.claude/projects/C--Users-risha-repos-TheDiddlers-Syn3rgy-PratyushVed/memory/**)",
+      "Bash(.venv/Scripts/python -c ' *)",
+      "Bash(.venv/Scripts/python *)",
+      "Bash(/c/Users/risha/repos/TheDiddlers_Syn3rgy_PratyushVed/backend/.venv/Scripts/python.exe -c ' *)",
+      "Bash(py --version)",
+      "Read(//c/Users/risha/AppData/Local/Programs//**)",
+      "Bash(\"/c/Users/risha/AppData/Local/Programs/Python/Python312/python.exe\" -m venv /c/Users/risha/repos/TheDiddlers_Syn3rgy_PratyushVed/backend/.venv)",
+      "Bash(.venv/Scripts/pip install *)",
+      "Bash(.venv/Scripts/python.exe *)",
+      "Bash(grep -v \"//.*fetch\")",
+      "Bash(.venv/Scripts/uvicorn app.main:app --reload --port 8000)",
+      "Bash(echo \"Backend PID: $!\")",
+      "Bash(npm run *)",
+      "Bash(echo \"Frontend PID: $!\")",
+      "Bash(echo \"PID: $!\")",
+      "Bash(/c/Users/risha/repos/TheDiddlers_Syn3rgy_PratyushVed/backend/.venv/Scripts/python.exe *)"
     ]
   }
 }

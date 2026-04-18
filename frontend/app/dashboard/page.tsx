@@ -3,6 +3,7 @@ import ActivityHeatmap from "@/components/dashboard/ActivityHeatmap";
 import ProfileSummary from "@/components/dashboard/ProfileSummary";
 
 export default function DashboardOverview() {
+
   return (
     <main className="flex-1 container mx-auto p-4 md:p-12 max-w-5xl">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">

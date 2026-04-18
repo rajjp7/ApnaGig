@@ -1,8 +1,5 @@
-import json
 import os
 import re
-import time
-from datetime import datetime
 
 import httpx
 from dotenv import load_dotenv
@@ -25,29 +22,6 @@ PLATFORMS = {
 }
 
 sessions: dict = {}
-
-WORKERS_FILE = "workers.json"
-
-
-def load_workers():
-    if not os.path.exists(WORKERS_FILE):
-        return []
-    with open(WORKERS_FILE, "r") as f:
-        return json.load(f)
-
-
-def save_worker(session: dict):
-    workers = load_workers()
-    workers.append({
-        "id": f"gigid_{int(time.time())}",
-        "name": session["data"]["name"],
-        "phone": session["data"]["phone_confirmed"],
-        "address": session["data"]["address"],
-        "platforms": session["data"]["platforms"],
-        "registered_at": datetime.utcnow().isoformat(),
-    })
-    with open(WORKERS_FILE, "w") as f:
-        json.dump(workers, f, indent=2)
 
 
 def process_message(user_id: int, text: str) -> str:
@@ -121,7 +95,6 @@ def process_message(user_id: int, text: str) -> str:
         if chosen:
             session["data"]["platforms"] = chosen
             session["stage"] = "complete"
-            save_worker(session)
             d = session["data"]
             payload = {
                 "full_name": d["name"],
@@ -129,7 +102,7 @@ def process_message(user_id: int, text: str) -> str:
                 "address": d["address"],
                 "platforms": d["platforms"],
             }
-            print(json.dumps(payload, indent=2))
+
             session["_pending_payload"] = payload
             first_name = d["name"].split()[0]
             return (
@@ -179,8 +152,15 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 async with httpx.AsyncClient() as client:
                     resp = await client.post("http://localhost:8000/workers/onboard", json=payload)
                     print(f"Backend response: {resp.status_code} {resp.text}")
+                    if resp.status_code == 200:
+                        backend_msg = resp.json().get("message", "")
+                        if backend_msg:
+                            reply += f"\n\n{backend_msg}"
+                    else:
+                        reply += f"\n\nBackend error: {resp.status_code}"
             except Exception as e:
                 print(f"Failed to send to backend: {e}")
+                reply += "\n\nCould not reach backend to save profile."
     except Exception as e:
         stage = sessions.get(user_id, {}).get("stage", "unknown")
         print(f"Error at stage={stage}: {e}")

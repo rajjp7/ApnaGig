@@ -65,6 +65,7 @@ class Worker(SQLModel, table=True):
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True, index=True)
     phone_hash: str = Field(index=True, unique=True)
+    phone_number: Optional[str] = None
     worker_did: str
     
     # #OpenToWork state
@@ -122,3 +123,18 @@ class JobMatch(SQLModel, table=True):
     worker_consent_timestamp: Optional[datetime] = None
 
     recruiter_contact_revealed: bool = Field(default=False)
+
+
+class WorkerCredential(SQLModel, table=True):
+    __tablename__ = "worker_credentials"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True, index=True)
+    phone_number: str = Field(index=True)
+    platform_name: str
+    account_status: str
+    total_trips: int = Field(default=0)
+    average_rating: float = Field(default=0.0)
+    monthly_income_inr: int = Field(default=0)
+    worker_did: str
+    vc_json: str  # full signed VC as JSON string
+    created_at: datetime = Field(default_factory=datetime.utcnow)

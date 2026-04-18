@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     TWILIO_AUTH_TOKEN: str = ""
     TWILIO_PHONE_NUMBER: str = ""
     APP_ENV: str = "development"
+    TELEGRAM_TOKEN: str
 
     class Config:
         env_file = ".env"
