@@ -58,3 +58,13 @@ class AuditLog(SQLModel, table=True):
     metadata_json: Optional[str] = None  # extra context, no PII
     timestamp: datetime = Field(default_factory=datetime.utcnow)
     ip_address: Optional[str] = None
+
+class Worker(SQLModel, table=True):
+    __tablename__ = "workers"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True, index=True)
+    phone_hash: str = Field(index=True, unique=True)
+    worker_did: str
+    open_to_work: bool = Field(default=True)
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
