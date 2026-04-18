@@ -35,12 +35,13 @@ export default function DashboardOverview() {
         <h2 className="text-xs font-semibold text-zinc-500 mb-6 uppercase tracking-wider">Available Modules</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map(f => (
-            <Link key={f.name} href={f.href} className="p-8 bg-black border border-zinc-800 rounded-3xl hover:border-zinc-600 transition-colors group flex flex-col gap-4">
-              <div className="w-12 h-12 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <f.icon className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
+            <Link key={f.name} href={f.href} className="p-8 bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] hover:border-[#fef08a]/30 shadow-xl transition-colors duration-500 group flex flex-col gap-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-[#fef08a] opacity-[0.02] blur-[30px] rounded-full pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700" />
+              <div className="w-12 h-12 rounded-full bg-[#fef08a]/5 border border-[#fef08a]/20 flex items-center justify-center mb-1 group-hover:scale-110 transition-transform duration-500 relative z-10">
+                <f.icon className="w-5 h-5 text-[#fef08a] group-hover:drop-shadow-[0_0_8px_rgba(254,240,138,0.5)] transition-all" />
               </div>
-              <h3 className="text-lg font-medium text-white">{f.name}</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">{f.desc}</p>
+              <h3 className="text-lg font-medium text-white relative z-10">{f.name}</h3>
+              <p className="text-zinc-500 text-sm leading-relaxed relative z-10">{f.desc}</p>
             </Link>
           ))}
         </div>
