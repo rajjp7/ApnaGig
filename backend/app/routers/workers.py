@@ -1,54 +1,156 @@
 import json
+from datetime import datetime
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, Depends
 from sqlmodel import Session, select
 import uuid
 from pydantic import BaseModel
-from datetime import datetime
 from app.database import get_session
 from app.services.vc_signer import sign_vc
-from app.models.db_models import AuditLog, Worker
+from app.models.db_models import AuditLog, Worker, WorkerCredential
 from app.services.crypto_service import hash_phone
 
 router = APIRouter(prefix="/workers", tags=["Worker Onboarding"])
 
 MOCK_DATA_DIR = Path(__file__).parent.parent / "mock_data"
+WORKERS_FILE = Path(__file__).parent.parent.parent / "workers.json"
 
 PLATFORM_MOCK_FILES = {
     "zomato": "zomato_worker_01.json",
     "swiggy": "swiggy_worker_01.json",
+    "uber": "uber_worker_01.json",
+    "ola": "ola_worker_01.json",
+    "upwork": "upwork_worker_01.json",
+    "fiverr": "fiverr_worker_01.json",
+    "urban_company": "urban_company_worker_01.json",
+    "porter": "porter_worker_01.json",
+    "dunzo": "dunzo_worker_01.json",
+    "other": "other_worker_01.json",
 }
 
-# Maps bot display names → mock file keys
 BOT_PLATFORM_MAP = {
     "zomato / swiggy": "zomato",
-    "uber / ola": None,
-    "upwork / fiverr": None,
-    "urban company": None,
-    "porter / dunzo": None,
-    "other": None,
+    "uber / ola": "uber",
+    "upwork / fiverr": "upwork",
+    "urban company": "urban_company",
+    "porter / dunzo": "porter",
+    "other": "other",
 }
 
+
+def load_workers() -> list:
+    if not WORKERS_FILE.exists():
+        return []
+    with open(WORKERS_FILE) as f:
+        return json.load(f)
+
+
+def save_workers(workers: list):
+    with open(WORKERS_FILE, "w") as f:
+        json.dump(workers, f, indent=2, default=str)
+
+
+def calculate_confidence_score(worker: dict) -> dict:
+    score = 0
+    signals = []
+
+    if worker.get("name") and len(str(worker.get("name", ""))) > 2:
+        score += 10
+        signals.append({"label": "Name verified", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "Name verified", "points": 0, "status": "fail"})
+
+    if worker.get("phone") or worker.get("phone_confirmed"):
+        score += 10
+        signals.append({"label": "Phone confirmed", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "Phone confirmed", "points": 0, "status": "fail"})
+
+    if worker.get("address") and len(str(worker.get("address", ""))) > 10:
+        score += 5
+        signals.append({"label": "Address provided", "points": 5, "status": "pass"})
+    else:
+        signals.append({"label": "Address provided", "points": 0, "status": "fail"})
+
+    platforms = worker.get("platforms", [])
+    if len(platforms) >= 1:
+        score += 10
+        signals.append({"label": "Platform linked", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "Platform linked", "points": 0, "status": "fail"})
+
+    if len(platforms) >= 2:
+        score += 5
+        signals.append({"label": "Multiple platforms", "points": 5, "status": "pass"})
+    else:
+        signals.append({"label": "Multiple platforms", "points": 0, "status": "skip"})
+
+    bank_field = worker.get("bank_verified") or worker.get("statement_uploaded") or worker.get("perfios_result")
+    if bank_field:
+        score += 20
+        signals.append({"label": "Bank statement verified", "points": 20, "status": "pass"})
+    else:
+        signals.append({"label": "Bank statement verified", "points": 0, "status": "fail"})
+
+    aa_field = worker.get("aa_verified") or worker.get("aa_data") or worker.get("setu_verified")
+    if aa_field:
+        score += 25
+        signals.append({"label": "AA consent verified", "points": 25, "status": "pass"})
+        aa_data = worker.get("aa_data", {})
+        if aa_data and (aa_data.get("transactions") or aa_data.get("income")):
+            score += 10
+            signals.append({"label": "AA income data present", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "AA consent verified", "points": 0, "status": "fail"})
+
+    fraud = worker.get("fraud_flag") or worker.get("anomaly_flag") or worker.get("suspicious")
+    if not fraud:
+        score += 5
+        signals.append({"label": "No fraud flags", "points": 5, "status": "pass"})
+    else:
+        signals.append({"label": "No fraud flags", "points": 0, "status": "fail"})
+
+    if score >= 80:
+        tier = "high"
+        tier_label = "High confidence"
+    elif score >= 50:
+        tier = "medium"
+        tier_label = "Medium confidence"
+    else:
+        tier = "low"
+        tier_label = "Low confidence — more verification needed"
+
+    return {
+        "score": score,
+        "max_score": 100,
+        "tier": tier,
+        "tier_label": tier_label,
+        "signals": signals,
+    }
+
+
 class OnboardRequest(BaseModel):
-    phone_number: str      
+    phone_number: str
     full_name: str
     address: str
-    platforms: list[str]   
+    platforms: list[str]
+
 
 class OnboardResponse(BaseModel):
     verifiable_credential: dict
     message: str
+    db_records: list[dict]
+    confidence: dict
+
 
 @router.post("/onboard", response_model=OnboardResponse)
 async def onboard_worker(
     request: OnboardRequest,
     session: Session = Depends(get_session)
 ):
-    
     if not request.platforms:
         raise HTTPException(400, "At least one platform is required")
 
-    # Normalize bot display names to mock keys; unknown platforms are listed but have no mock data
     def resolve_key(p: str) -> str | None:
         lower = p.lower()
         if lower in BOT_PLATFORM_MAP:
@@ -57,86 +159,165 @@ async def onboard_worker(
             return lower
         return None
 
-    # Hash the phone number
     phone_hash = hash_phone(request.phone_number)
-
     worker_did = f"did:key:z{uuid.uuid4().hex}"
 
-    # Upsert Worker record
-    existing = session.exec(select(Worker).where(Worker.phone_hash == phone_hash)).first()
-    if existing:
-        existing.worker_did = worker_did
-        existing.updated_at = datetime.utcnow()
-        session.add(existing)
-    else:
-        worker = Worker(
-            phone_hash=phone_hash,
-            worker_did=worker_did
-        )
-        session.add(worker)
+    # Wipe all existing records
+    for w in session.exec(select(Worker)).all():
+        session.delete(w)
+    for c in session.exec(select(WorkerCredential)).all():
+        session.delete(c)
+    for log in session.exec(select(AuditLog)).all():
+        session.delete(log)
 
-    # Load mock data only for platforms that have it; others are noted but skipped
-    platform_data = []
+    worker = Worker(
+        phone_hash=phone_hash,
+        phone_number=request.phone_number,
+        worker_did=worker_did,
+    )
+    session.add(worker)
+
+    # Collect per-platform data
+    platforms_data = []
+    cred_objects = []
     total_trips = 0
     total_income = 0
+    total_months = 0
     ratings = []
+    db_records = []
 
     for platform in request.platforms:
         mock_key = resolve_key(platform)
+
         if mock_key and mock_key in PLATFORM_MOCK_FILES:
-            mock_file = MOCK_DATA_DIR / PLATFORM_MOCK_FILES[mock_key]
-            with open(mock_file) as f:
+            with open(MOCK_DATA_DIR / PLATFORM_MOCK_FILES[mock_key]) as f:
                 data = json.load(f)
-            platform_data.append({
-                "platform_name": data["platform"],
-                "account_status": data["account_status"],
+            platform_name = data["platform"]
+            account_status = data["account_status"]
+            trips = data["performance"]["total_trips"]
+            rating = data["performance"]["average_rating"]
+            history = data["financials"].get("monthly_earnings_history", [])
+            income = (
+                round(sum(m["earnings_inr"] for m in history) / len(history))
+                if history
+                else data["financials"]["average_monthly_earnings_inr"]
+            )
+
+            platforms_data.append({
+                "platform_name": platform_name,
+                "account_status": account_status,
                 "onboarding_date": data["onboarding_date"],
                 "performance_metrics": data["performance"],
                 "financial_metrics": data["financials"],
-                "verified_skills": data.get("skills", [])
+                "verified_skills": data.get("skills", []),
             })
-            total_trips += data["performance"]["total_trips"]
-            total_income += data["financials"]["average_monthly_earnings_inr"]
-            ratings.append(data["performance"]["average_rating"])
+            total_trips += trips
+            total_income += income
+            total_months += data.get("months_active", 0)
+            ratings.append(rating)
         else:
-            platform_data.append({
-                "platform_name": platform,
-                "account_status": "self_reported",
-                "note": "No mock data available for this platform"
+            platform_name = platform
+            account_status = "self_reported"
+            trips = 0
+            rating = 0.0
+            income = 0
+            platforms_data.append({
+                "platform_name": platform_name,
+                "account_status": account_status,
             })
 
-    # Build credential subject combining verified work data + personal identity
+        # One DB row per platform
+        cred = WorkerCredential(
+            phone_number=request.phone_number,
+            platform_name=platform_name,
+            account_status=account_status,
+            total_trips=trips,
+            average_rating=rating,
+            monthly_income_inr=income,
+            worker_did=worker_did,
+            vc_json="",  # filled after signing
+        )
+        session.add(cred)
+        cred_objects.append(cred)
+        db_records.append({
+            "platform": platform_name,
+            "account_status": account_status,
+            "total_trips": trips,
+            "average_rating": rating,
+            "monthly_income_inr": income,
+        })
+
+    # One combined VC with aggregated_trust_profile + all platforms
     credential_subject = {
-        "personal_identity": {
-            "full_name": request.full_name,
-            "address": request.address
-        },
         "aggregated_trust_profile": {
             "total_lifetime_trips": total_trips,
             "global_average_rating": round(sum(ratings) / len(ratings), 2) if ratings else 0.0,
             "verified_monthly_income_avg_inr": total_income,
+            "total_months_active": total_months,
             "platforms_verified_count": len(request.platforms),
-            "data_freshness": datetime.utcnow().date().isoformat()
         },
-        "platforms": platform_data
+        "platforms": platforms_data,
     }
 
-    # Sign the VC
     signed_vc = sign_vc(credential_subject, worker_did)
 
-    # Audit log (no PII stored)
-    log = AuditLog(
+    for cred in cred_objects:
+        cred.vc_json = json.dumps(signed_vc)
+        session.add(cred)
+
+    session.add(AuditLog(
         phone_hash=phone_hash,
         action="worker_onboarded_vc_issued",
         metadata_json=json.dumps({
             "platforms": request.platforms,
-            "vc_id": signed_vc["id"]
+            "vc_id": signed_vc["id"],
         })
-    )
-    session.add(log)
+    ))
     session.commit()
+
+    worker_record = {
+        "id": f"gigid_{int(datetime.utcnow().timestamp())}",
+        "name": request.full_name,
+        "phone": request.phone_number,
+        "address": request.address,
+        "platforms": request.platforms,
+        "registered_at": datetime.utcnow().isoformat(),
+    }
+    worker_record["confidence"] = calculate_confidence_score(worker_record)
+
+    existing = load_workers()
+    existing = [w for w in existing if w.get("phone") != request.phone_number]
+    existing.append(worker_record)
+    save_workers(existing)
 
     return OnboardResponse(
         verifiable_credential=signed_vc,
-        message=f"Onboarded successfully. VC issued for {len(request.platforms)} platforms."
+        message=f"Onboarded successfully. VC issued for {len(request.platforms)} platforms.",
+        db_records=db_records,
+        confidence=worker_record["confidence"],
     )
+
+
+@router.get("")
+def list_workers_endpoint():
+    workers = load_workers()
+    return [
+        {
+            "id": w.get("id"),
+            "name": w.get("name"),
+            "platforms": w.get("platforms", []),
+            "confidence": w.get("confidence", calculate_confidence_score(w)),
+        }
+        for w in workers
+    ]
+
+
+@router.get("/{worker_id}/confidence")
+def get_confidence_score(worker_id: str):
+    workers = load_workers()
+    worker = next((w for w in workers if w.get("id") == worker_id), None)
+    if not worker:
+        raise HTTPException(status_code=404, detail="Worker not found")
+    if "confidence" not in worker:
+        worker["confidence"] = calculate_confidence_score(worker)
+    return worker["confidence"]

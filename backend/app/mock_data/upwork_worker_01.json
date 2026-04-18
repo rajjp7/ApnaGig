@@ -1,0 +1,26 @@
+{
+  "platform": "Upwork",
+  "worker_id": "UPW_DEMO_001",
+  "account_status": "Active",
+  "onboarding_date": "2022-06-18",
+  "months_active": 34,
+  "performance": {
+    "total_trips": 312,
+    "average_rating": 4.9,
+    "completion_rate_percentage": 99.0
+  },
+  "financials": {
+    "average_monthly_earnings_inr": 46833,
+    "last_30_days_earnings_inr": 52000,
+    "total_lifetime_earnings_inr": 1632000,
+    "monthly_earnings_history": [
+      {"month": "2026-04", "earnings_inr": 52000},
+      {"month": "2026-03", "earnings_inr": 48500},
+      {"month": "2026-02", "earnings_inr": 45000},
+      {"month": "2026-01", "earnings_inr": 50000},
+      {"month": "2025-12", "earnings_inr": 46000},
+      {"month": "2025-11", "earnings_inr": 44000}
+    ]
+  },
+  "skills": ["web_development", "api_integration", "project_management", "client_communication"]
+}
