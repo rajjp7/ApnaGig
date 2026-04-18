@@ -32,19 +32,21 @@ export default function IdentityNode() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800 flex flex-col justify-between hover:bg-zinc-900 transition-colors"
+            className="p-6 rounded-2xl bg-[#0a0a0a] border border-zinc-800/80 flex flex-col justify-between hover:border-[#fef08a]/30 transition-colors duration-500 group"
           >
             <div className="flex items-center justify-between mb-8">
               <p className="text-zinc-500 text-xs font-semibold uppercase tracking-wider">{s.label}</p>
-              <s.icon className="w-4 h-4 text-zinc-600" />
+              <div className="w-8 h-8 rounded-full bg-[#fef08a]/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <s.icon className="w-4 h-4 text-[#fef08a]" />
+              </div>
             </div>
             <p className="text-2xl font-semibold text-white tracking-tight">{s.value}</p>
           </motion.div>
         ))}
       </div>
 
-      <div className="mt-8 p-6 bg-black border border-zinc-800 rounded-2xl">
-        <h3 className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-6">Validated Skills Matrix & History</h3>
+      <div className="mt-8 p-8 bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] shadow-xl hover:border-[#fef08a]/30 transition-colors duration-500">
+        <h3 className="text-[#fef08a] text-xs font-semibold uppercase tracking-wider mb-6">Validated Skills Matrix & History</h3>
         <div className="flex flex-wrap gap-3">
           {skills.map(skill => (
             <div key={skill} className="px-4 py-2 border border-zinc-800 rounded-lg text-sm text-zinc-300 bg-zinc-900/40">
