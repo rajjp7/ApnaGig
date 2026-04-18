@@ -1,0 +1,26 @@
+{
+  "platform": "Porter",
+  "worker_id": "PRT_DEMO_001",
+  "account_status": "Active",
+  "onboarding_date": "2024-03-14",
+  "months_active": 13,
+  "performance": {
+    "total_trips": 740,
+    "average_rating": 4.6,
+    "completion_rate_percentage": 94.3
+  },
+  "financials": {
+    "average_monthly_earnings_inr": 16917,
+    "last_30_days_earnings_inr": 17800,
+    "total_lifetime_earnings_inr": 214500,
+    "monthly_earnings_history": [
+      {"month": "2026-04", "earnings_inr": 17800},
+      {"month": "2026-03", "earnings_inr": 16200},
+      {"month": "2026-02", "earnings_inr": 15900},
+      {"month": "2026-01", "earnings_inr": 16800},
+      {"month": "2025-12", "earnings_inr": 17200},
+      {"month": "2025-11", "earnings_inr": 17600}
+    ]
+  },
+  "skills": ["heavy_lifting", "logistics", "navigation", "vehicle_maintenance"]
+}

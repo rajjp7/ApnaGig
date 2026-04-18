@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlmodel
+slowapi
+python-dotenv
+httpx
+pydantic
+alembic
+psycopg2-binary
+cryptography
+twilio
+python-telegram-bot==21.5

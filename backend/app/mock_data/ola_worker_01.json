@@ -1,0 +1,26 @@
+{
+  "platform": "Ola",
+  "worker_id": "OLA_DEMO_001",
+  "account_status": "Active",
+  "onboarding_date": "2023-11-03",
+  "months_active": 17,
+  "performance": {
+    "total_trips": 1980,
+    "average_rating": 4.7,
+    "completion_rate_percentage": 96.5
+  },
+  "financials": {
+    "average_monthly_earnings_inr": 19350,
+    "last_30_days_earnings_inr": 20100,
+    "total_lifetime_earnings_inr": 331500,
+    "monthly_earnings_history": [
+      {"month": "2026-04", "earnings_inr": 20100},
+      {"month": "2026-03", "earnings_inr": 19800},
+      {"month": "2026-02", "earnings_inr": 18500},
+      {"month": "2026-01", "earnings_inr": 19200},
+      {"month": "2025-12", "earnings_inr": 20500},
+      {"month": "2025-11", "earnings_inr": 18000}
+    ]
+  },
+  "skills": ["driving", "navigation", "customer_service"]
+}

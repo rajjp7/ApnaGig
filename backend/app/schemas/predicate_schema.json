@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PredicateEnvelope",
+  "type": "object",
+  "properties": {
+    "logic": {
+      "type": "string",
+      "enum": ["AND", "OR"],
+      "default": "AND",
+      "description": "Top-level logical operator applying to the list of predicates. Defaults to AND per flat-structure request."
+    },
+    "proof_type": {
+      "type": "string",
+      "enum": ["ZKP"],
+      "default": "ZKP"
+    },
+    "ttl_hours": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Time-to-live for the derived proof in hours."
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0"
+    },
+    "ambiguous": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flag indicating if the query was too ambiguous to resolve."
+    },
+    "predicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "credential_type": {
+            "type": "string",
+            "enum": [
+              "income",
+              "platform_rating",
+              "eshram_vintage",
+              "court_records",
+              "cibil",
+              "parivahan",
+              "epfo"
+            ]
+          },
+          "operator": {
+            "type": "string",
+            "enum": ["gte", "lte", "eq", "between", "exists"]
+          },
+          "value": {
+            "type": ["number", "boolean", "null", "array"],
+            "description": "The exact threshold. Use array for between."
+          },
+          "modifiers": {
+            "type": "object",
+            "properties": {
+              "window_months": { "type": "integer", "minimum": 1 },
+              "consistency_required": { "type": "boolean" },
+              "aggregation": { "type": "string", "enum": ["cross_platform_average", "sum", "latest"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": ["credential_type", "operator"]
+      }
+    }
+  },
+  "required": ["logic", "proof_type", "ttl_hours", "version", "ambiguous", "predicates"],
+  "additionalProperties": false
+}

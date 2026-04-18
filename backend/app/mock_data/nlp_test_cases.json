@@ -1,0 +1,2572 @@
+[
+  {
+    "input": "reliable worker",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "lots of instagram followers",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "income above \u20b930260 and epfo contribution above 31249",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 30260
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 31249
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b922292",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 22292
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "eshram vintage of 4 years and rating above 4.5",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 4
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.5
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "top tier income",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b926028",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 26028
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "rating above 3.2",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 3.2
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "epfo contribution above 28630",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 28630
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "plays sports",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "healthy medical history",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "long eshram vintage",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "cibil score over 611 and earns more than 35099k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 611
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 35099
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "less than 48 parivahan challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 48
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "good worker",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b946218 and rating of at least 4.3",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 46218
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.3
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b936903 and rating of at least 4.9",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 36903
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.9
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "knows important people",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "nice platform feedback",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "has no court records",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "rating above 4.8",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.8
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "excellent cibil",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "earns more than 11916k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 11916
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "is a good person",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "went to a good university",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "good political opinions",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "experienced gig worker",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "cibil score over 734",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 734
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b929665 and rating of at least 4.2",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 29665
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.2
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "has no court records",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b918842 and epfo contribution above 20841",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 18842
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 20841
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "cibil score over 658 and earns more than 24842k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 658
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 24842
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "okay rating",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "adequate income",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "cibil score over 747",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 747
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b913721 and rating of at least 4.4",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 13721
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.4
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b921674 and epfo contribution above 37210",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 21674
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 37210
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "makes enough money",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b921271 and epfo contribution above 5119",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 21271
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 5119
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "no criminal intent",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "has no court records",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "eshram vintage of 29 years",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 29
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "trustworthy face",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "income is exactly \u20b942377",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "eq",
+          "value": 42377
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "platform rating of at least 3.4",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 3.4
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "lives in a good neighborhood",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "cibil score over 726",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 726
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "few challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b947198 and rating of at least 4.6",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 47198
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.6
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "good rating",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "rating above 3.0",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 3.0
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "eshram vintage of 10 years and rating above 4.0",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 10
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.0
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "less than 18 parivahan challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 18
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "eshram vintage of 2 years and rating above 4.1",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 2
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.1
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "eshram vintage of 47 years",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 47
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b918189 and epfo contribution above 5889",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 18189
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 5889
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "earns more than 21057k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 21057
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "stable earnings",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "rating above 3.5",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 3.5
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 661",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 8
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b925613 and epfo contribution above 39134",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 25613
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 39134
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "earns more than 44219k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 44219
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "rating above 4.4",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.4
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "eshram vintage of 10 years",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 10
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "has a nice car",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "has no court records",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "recent work history",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "average cibil",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "no past hospital visits",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "income above \u20b941246 and epfo contribution above 22124",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 41246
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 22124
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "rating above 4.1",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.1
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "sufficient platform rating",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "good social media reputation",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "rating above 4.5",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.5
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "really good rating",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 757",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 10
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "epfo contribution above 19755",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 19755
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 699",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 699
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "earns more than 32759k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 32759
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "earns more than 34833k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 34833
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b939632 and epfo contribution above 32075",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 39632
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 32075
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "very few court problems",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b916306 and rating of at least 4.4",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 16306
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.4
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income is exactly \u20b912922",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "eq",
+          "value": 12922
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "consistent epfo",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "epfo contribution above 24256",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 24256
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "high score",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "eshram vintage of 4 years and rating above 4.6",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 4
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.6
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "clean record",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b917457 and rating of at least 4.5",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 17457
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.5
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "has no court records",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 651",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 651
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b912431",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 12431
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 784 and earns more than 46096k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 784
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 46096
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "mostly clean",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 624",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 3
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income is exactly \u20b936422",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "eq",
+          "value": 36422
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 767 and earns more than 42596k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 767
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 42596
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 606",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 5
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "eshram vintage of 10 years and rating above 4.7",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 10
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.7
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "eshram vintage of 9 years and rating above 4.4",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 9
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.4
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b911826 and rating of at least 4.6",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 11826
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.6
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "epfo contribution above 37773",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 37773
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 645",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 645
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "eshram vintage of 4 years and rating above 4.7",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 4
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.7
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "epfo contribution above 48541",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 48541
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "likes animals",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "eshram vintage of 9 years and rating above 5.0",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 9
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 5.0
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "eshram vintage of 10 years and rating above 4.0",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 10
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.0
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "epfo contribution above 22307",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 22307
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 602",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 602
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b949832 and rating of at least 4.7",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 49832
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.7
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income is exactly \u20b932436",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "eq",
+          "value": 32436
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 612 and earns more than 6745k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 612
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 6745
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "cibil score over 632",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 632
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 774",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 10
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "earns more than 40711k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 40711
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "experienced",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 685",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 8
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b942697 and epfo contribution above 13584",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 42697
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 13584
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "eshram vintage of 37 years",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 37
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "cibil score over 719 and earns more than 48500k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 719
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 48500
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "less than 27 parivahan challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 27
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "income above \u20b939911 and epfo contribution above 33482",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 39911
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 33482
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "decent income",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b943939 and epfo contribution above 11136",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 43939
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 11136
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "speaks good english",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 765",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 4
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "wears clean clothes",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "less than 35 parivahan challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 35
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "general character is okay",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "cibil score over 610 and earns more than 41369k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 610
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 41369
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "not too many challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b922247 and epfo contribution above 15980",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 22247
+        },
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 15980
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "solid background",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "income above \u20b937840 and rating of at least 4.5",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 37840
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.5
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "has no court records and parivahan challans less than 744",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "court_records",
+          "operator": "eq",
+          "value": false
+        },
+        {
+          "credential_type": "parivahan",
+          "operator": "lte",
+          "value": 6
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "cibil score over 692 and earns more than 15969k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "cibil",
+          "operator": "gte",
+          "value": 692
+        },
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 15969
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "income above \u20b910876 and rating of at least 4.3",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 10876
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.3
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "acceptable score",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "has a pet",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "epfo contribution above 35948",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "epfo",
+          "operator": "gte",
+          "value": 35948
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "is well traveled",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  },
+  {
+    "input": "eshram vintage of 10 years and rating above 4.7",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 10
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.7
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "respectable salary",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "earns more than 28218k",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "income",
+          "operator": "gte",
+          "value": 28218
+        }
+      ]
+    },
+    "category": "simple"
+  },
+  {
+    "input": "some parivahan challans",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "eshram vintage of 10 years and rating above 4.6",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 8760,
+      "version": "1.0",
+      "ambiguous": false,
+      "predicates": [
+        {
+          "credential_type": "eshram_vintage",
+          "operator": "gte",
+          "value": 10
+        },
+        {
+          "credential_type": "platform_rating",
+          "operator": "gte",
+          "value": 4.6
+        }
+      ]
+    },
+    "category": "compound"
+  },
+  {
+    "input": "standard rating",
+    "expected_output": {
+      "logic": "AND",
+      "proof_type": "ZKP",
+      "ttl_hours": 720,
+      "version": "1.0",
+      "ambiguous": true,
+      "predicates": []
+    },
+    "category": "ambiguous"
+  },
+  {
+    "input": "has a degree in computer science",
+    "expected_output": {
+      "error": "out_of_scope",
+      "suggestion": "Please check supported credentials like platform_rating, court_records, or cibil."
+    },
+    "category": "out_of_scope"
+  }
+]
