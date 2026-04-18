@@ -4,7 +4,8 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from app.database import create_db_and_tables
-from app.routers import ingest, backup, recovery, verify, workers
+from app.routers import ingest, backup, recovery, verify, workers, nlp
+from app.api.routes import ws
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -30,12 +31,18 @@ app.include_router(backup.router)
 app.include_router(recovery.router)
 app.include_router(verify.router)
 app.include_router(workers.router)
+app.include_router(nlp.router)
+app.include_router(ws.router)
 
 
 @app.on_event("startup")
 def on_startup():
-    create_db_and_tables()
-    print("✅ Database tables created")
+    try:
+        create_db_and_tables()
+        print("✅ Database tables created")
+    except Exception as e:
+        print(f"⚠️  WARNING: Database unavailable at startup: {e}")
+        print("⚠️  Continuing without database. NLP and WebSocket features will work. DB-dependent routes will return errors.")
 
 
 @app.get("/health")
