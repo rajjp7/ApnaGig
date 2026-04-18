@@ -1,14 +1,16 @@
 import json
 from datetime import datetime
 from pathlib import Path
-from fastapi import APIRouter, HTTPException, Depends
-from sqlmodel import Session, select
 import uuid
+
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
+from sqlmodel import Session, select
+
 from app.database import get_session
-from app.services.vc_signer import sign_vc
 from app.models.db_models import AuditLog, Worker, WorkerCredential
 from app.services.crypto_service import hash_phone
+from app.services.vc_signer import sign_vc
 
 router = APIRouter(prefix="/workers", tags=["Worker Onboarding"])
 
@@ -146,7 +148,7 @@ class OnboardResponse(BaseModel):
 @router.post("/onboard", response_model=OnboardResponse)
 async def onboard_worker(
     request: OnboardRequest,
-    session: Session = Depends(get_session)
+    session: Session = Depends(get_session),
 ):
     if not request.platforms:
         raise HTTPException(400, "At least one platform is required")
@@ -177,14 +179,13 @@ async def onboard_worker(
     )
     session.add(worker)
 
-    # Collect per-platform data
-    platforms_data = []
-    cred_objects = []
+    platforms_data: list[dict] = []
+    cred_objects: list[WorkerCredential] = []
     total_trips = 0
     total_income = 0
     total_months = 0
-    ratings = []
-    db_records = []
+    ratings: list[float] = []
+    db_records: list[dict] = []
 
     for platform in request.platforms:
         mock_key = resolve_key(platform)
@@ -192,6 +193,7 @@ async def onboard_worker(
         if mock_key and mock_key in PLATFORM_MOCK_FILES:
             with open(MOCK_DATA_DIR / PLATFORM_MOCK_FILES[mock_key]) as f:
                 data = json.load(f)
+
             platform_name = data["platform"]
             account_status = data["account_status"]
             trips = data["performance"]["total_trips"]
@@ -203,14 +205,17 @@ async def onboard_worker(
                 else data["financials"]["average_monthly_earnings_inr"]
             )
 
-            platforms_data.append({
-                "platform_name": platform_name,
-                "account_status": account_status,
-                "onboarding_date": data["onboarding_date"],
-                "performance_metrics": data["performance"],
-                "financial_metrics": data["financials"],
-                "verified_skills": data.get("skills", []),
-            })
+            platforms_data.append(
+                {
+                    "platform_name": platform_name,
+                    "account_status": account_status,
+                    "onboarding_date": data["onboarding_date"],
+                    "performance_metrics": data["performance"],
+                    "financial_metrics": data["financials"],
+                    "verified_skills": data.get("skills", []),
+                }
+            )
+
             total_trips += trips
             total_income += income
             total_months += data.get("months_active", 0)
@@ -221,12 +226,8 @@ async def onboard_worker(
             trips = 0
             rating = 0.0
             income = 0
-            platforms_data.append({
-                "platform_name": platform_name,
-                "account_status": account_status,
-            })
+            platforms_data.append({"platform_name": platform_name, "account_status": account_status})
 
-        # One DB row per platform
         cred = WorkerCredential(
             phone_number=request.phone_number,
             platform_name=platform_name,
@@ -235,19 +236,21 @@ async def onboard_worker(
             average_rating=rating,
             monthly_income_inr=income,
             worker_did=worker_did,
-            vc_json="",  # filled after signing
+            vc_json="",
         )
         session.add(cred)
         cred_objects.append(cred)
-        db_records.append({
-            "platform": platform_name,
-            "account_status": account_status,
-            "total_trips": trips,
-            "average_rating": rating,
-            "monthly_income_inr": income,
-        })
 
-    # One combined VC with aggregated_trust_profile + all platforms
+        db_records.append(
+            {
+                "platform": platform_name,
+                "account_status": account_status,
+                "total_trips": trips,
+                "average_rating": rating,
+                "monthly_income_inr": income,
+            }
+        )
+
     credential_subject = {
         "aggregated_trust_profile": {
             "total_lifetime_trips": total_trips,
@@ -265,14 +268,13 @@ async def onboard_worker(
         cred.vc_json = json.dumps(signed_vc)
         session.add(cred)
 
-    session.add(AuditLog(
-        phone_hash=phone_hash,
-        action="worker_onboarded_vc_issued",
-        metadata_json=json.dumps({
-            "platforms": request.platforms,
-            "vc_id": signed_vc["id"],
-        })
-    ))
+    session.add(
+        AuditLog(
+            phone_hash=phone_hash,
+            action="worker_onboarded_vc_issued",
+            metadata_json=json.dumps({"platforms": request.platforms, "vc_id": signed_vc["id"]}),
+        )
+    )
     session.commit()
 
     worker_record = {
@@ -328,29 +330,35 @@ class OpenToWorkRequest(BaseModel):
     toggle: bool
     consent_acknowledged: bool
 
+
 @router.post("/open-to-work")
 async def toggle_open_to_work(
     request: OpenToWorkRequest,
-    session: Session = Depends(get_session)
+    session: Session = Depends(get_session),
 ):
     workers = load_workers()
     worker = next((w for w in workers if w.get("phone") == request.phone_number), None)
     if not worker:
         raise HTTPException(status_code=404, detail="Worker not found against this phone number")
-        
+
     worker["openToWork"] = request.toggle
     worker["consent_acknowledged"] = request.consent_acknowledged
     save_workers(workers)
-    
+
     phone_hash = hash_phone(request.phone_number)
-    session.add(AuditLog(
-        phone_hash=phone_hash,
-        action="open_to_work_toggled",
-        metadata_json=json.dumps({
-            "toggle": request.toggle,
-            "consent_acknowledged": request.consent_acknowledged
-        })
-    ))
+    session.add(
+        AuditLog(
+            phone_hash=phone_hash,
+            action="open_to_work_toggled",
+            metadata_json=json.dumps(
+                {"toggle": request.toggle, "consent_acknowledged": request.consent_acknowledged}
+            ),
+        )
+    )
     session.commit()
-    
-    return {"status": "success", "openToWork": request.toggle, "message": "Visibility updated successfully"}
+
+    return {
+        "status": "success",
+        "openToWork": request.toggle,
+        "message": "Visibility updated successfully",
+    }

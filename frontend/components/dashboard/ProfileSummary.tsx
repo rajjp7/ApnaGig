@@ -19,7 +19,7 @@ export default function ProfileSummary() {
       
       <div className="flex items-center gap-3 mb-6">
         <ShieldCheck className="w-6 h-6 text-green-400" />
-        <h2 className="text-xl font-medium text-[#1A1A2E]">Local Identity Vault</h2>
+        <h2 className="text-xl font-medium text-[#1A1A2E]">Your profile at a glance</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -28,8 +28,8 @@ export default function ProfileSummary() {
              <User className="w-5 h-5 text-[#6B7280]" />
           </div>
           <div>
-            <p className="text-xs text-[#6B7280] uppercase tracking-wider font-semibold mb-1">Worker Name</p>
-            <p className="text-LG text-[#1A1A2E] font-medium">{data.name || "Self-Sovereign Identity"}</p>
+            <p className="text-xs text-[#6B7280] uppercase tracking-wider font-semibold mb-1">Name</p>
+            <p className="text-LG text-[#1A1A2E] font-medium">{data.name || "Add your name"}</p>
           </div>
         </div>
 
@@ -38,31 +38,31 @@ export default function ProfileSummary() {
              <Phone className="w-5 h-5 text-[#6B7280]" />
           </div>
           <div>
-            <p className="text-xs text-[#6B7280] uppercase tracking-wider font-semibold mb-1">Mobile Contact</p>
-            <p className="text-LG text-[#1A1A2E] font-medium">{data.settings?.phone || "Redacted"}</p>
+            <p className="text-xs text-[#6B7280] uppercase tracking-wider font-semibold mb-1">Phone</p>
+            <p className="text-LG text-[#1A1A2E] font-medium">{data.settings?.phone || "Not added"}</p>
           </div>
         </div>
 
         <div className="bg-[#FAFAF9]/50 border border-gray-200 rounded-2xl p-5 flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-2">
             <Database className="w-4 h-4 text-green-400" />
-            <p className="text-sm font-medium text-green-400">100% Device Storage</p>
+            <p className="text-sm font-medium text-green-400">Stored on your device</p>
           </div>
           <p className="text-xs text-[#6B7280] leading-relaxed">
-            All identity vectors, aggregated stats, and government bounds are verified and stored entirely within your browser's Local Storage APIs. Zero external persistence.
+            Your profile and earnings summary stay on this device unless you choose to back them up or share them for verification.
           </p>
         </div>
       </div>
       
       <div className="mt-6 pt-6 border-t border-gray-200/50 flex flex-wrap gap-2">
-        <span className="text-xs text-[#6B7280] mr-2 flex items-center">Active Providers:</span>
+        <span className="text-xs text-[#6B7280] mr-2 flex items-center">Linked apps:</span>
         {Object.keys(data.platforms || {}).map((platform) => (
           <span key={platform} className="px-3 py-1 bg-[#FAFAF9] border border-gray-200 rounded-full text-xs font-semibold text-[#1A1A2E] uppercase tracking-wide flex items-center gap-1.5">
             <CheckCircle2 className="w-3 h-3 text-green-400" /> {platform}
           </span>
         ))}
         {Object.keys(data.platforms || {}).length === 0 && (
-          <span className="text-xs text-[#6B7280] italic">No platforms bridged yet.</span>
+          <span className="text-xs text-[#6B7280] italic">No apps linked yet—complete signup to add them.</span>
         )}
       </div>
     </motion.div>

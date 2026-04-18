@@ -29,10 +29,10 @@ export default function Recruiters() {
                </div>
                <h1 className="text-4xl md:text-5xl font-bold font-jakarta text-[#1A1A2E] mb-6">For Recruiters</h1>
                <p className="text-[#6B7280] leading-relaxed mb-10 text-xl">
-                  Filter and find verified, skilled gig workers who are currently #OpenToWork. Save hours of vetting time by accessing our pool of pre-verified independent talent.
+                  Find people who are actively looking and already have a verified work history—so you spend less time on phone screens and more time filling real shifts.
                </p>
-               <Link href="/recruiters/signup" className="px-8 py-4 border-2 border-[#0D6E6E] bg-[#0D6E6E] text-white font-bold rounded-full hover:bg-[#0A4A4A] transition-colors w-full md:w-auto text-center text-lg">
-                  Find Candidates
+               <Link href="/recruiter-dashboard" className="px-8 py-4 border-2 border-[#0D6E6E] bg-[#0D6E6E] text-white font-bold rounded-full hover:bg-[#0A4A4A] transition-colors w-full md:w-auto text-center text-lg">
+                  Go to recruiter hub
                </Link>
             </div>
          </section>

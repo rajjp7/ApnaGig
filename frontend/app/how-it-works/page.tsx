@@ -29,7 +29,7 @@ export default function HowItWorks() {
                      One Profile.<br/>
                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D6E6E] to-[#F5A623]">Total Control.</span>
                   </h1>
-                  <p className="text-[#6B7280] mt-8 text-xl max-w-lg leading-relaxed">Your data works for you. Stop losing your hard-earned credibility and start proving your reliability everywhere.</p>
+                  <p className="text-[#6B7280] mt-8 text-xl max-w-lg leading-relaxed">We help you turn scattered gig work into one profile you can share—with you in charge of what others see.</p>
                </div>
 
                {/* Asymmetric 60/40 Split */}
@@ -44,7 +44,7 @@ export default function HowItWorks() {
                            <h3 className="text-[32px] font-[800] tracking-tight font-jakarta text-[#1A1A2E]">Connect Accounts</h3>
                         </div>
                         <p className="text-[#6B7280] leading-[1.6] text-lg">
-                           Link Uber, Swiggy, Upwork, Fiverr & more. We pull your work history automatically via read-only APIs. No raw passwords are ever stored.
+                           Add the apps you already earn from—food delivery, rides, freelancing, errands, and more—so your trips and ratings live in one place instead of five different apps.
                         </p>
                      </div>
                      <div className="w-full h-48 bg-[#FAFAF9] rounded-t-[12px] border-t border-l border-r border-[rgba(0,0,0,0.04)] shadow-inner relative overflow-hidden flex items-end justify-center px-8 flex-col gap-4">
@@ -69,7 +69,7 @@ export default function HowItWorks() {
                            <h3 className="text-2xl font-bold font-jakarta text-[#1A1A2E]">Build Identity</h3>
                         </div>
                         <p className="text-[#6B7280] leading-[1.6] mb-6">
-                           We cryptographically generate your verified Trust Score and income proofs.
+                           We roll your work history, ratings, and typical earnings into a single trusted profile—your ApnaGig trust score—so it is ready when you apply for credit or a new gig.
                         </p>
                         <div className="flex-1 w-full bg-white rounded-[12px] border border-gray-100 flex items-center justify-center min-h-[120px]">
                            <div className="text-center">
@@ -86,11 +86,11 @@ export default function HowItWorks() {
                               <h3 className="text-2xl font-bold font-jakarta text-[#1A1A2E]">Share Privately</h3>
                            </div>
                            <p className="text-[#6B7280] leading-[1.6]">
-                              You hold the keys. Approve bank access via a one-time ZKP verifiable pulse.
+                              When a bank or employer needs proof, you share a verification—not your passwords and not more data than necessary.
                            </p>
                         </div>
                         <div className="w-full flex items-center justify-between bg-[#FAFAF9] p-4 rounded-[12px] border border-gray-100">
-                           <span className="font-dm-mono text-[#0D6E6E] font-medium text-sm">apnagig.id/verify</span>
+                           <span className="font-dm-mono text-[#0D6E6E] font-medium text-sm">Verify in your workspace</span>
                            <QrCode className="w-6 h-6 text-[#1A1A2E]" />
                         </div>
                      </div>

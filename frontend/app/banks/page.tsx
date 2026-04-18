@@ -29,10 +29,10 @@ export default function Banks() {
                </div>
                <h1 className="text-4xl md:text-5xl font-bold font-jakarta text-[#1A1A2E] mb-6">For Banks & Lenders</h1>
                <p className="text-[#6B7280] leading-relaxed mb-10 text-xl">
-                  Reduce default risk. Our ZKP-verified income proofs give you confidence in underwriting gig workers—without requiring them to submit unverified paper documents or statements.
+                  Gig workers repay when you can see their real income and behaviour—not only a CIBIL score. ApnaGig gives you verified trust signals while workers keep control of sensitive details. They can also add bank or income checks in-app to strengthen their file.
                </p>
-               <Link href="/banks/partner" className="px-8 py-4 border-2 border-[#0D6E6E] text-[#0D6E6E] font-bold rounded-full hover:bg-[#0D6E6E] hover:text-white transition-colors w-full md:w-auto text-center text-lg">
-                  Partner with us
+               <Link href="/signup" className="px-8 py-4 border-2 border-[#0D6E6E] text-[#0D6E6E] font-bold rounded-full hover:bg-[#0D6E6E] hover:text-white transition-colors w-full md:w-auto text-center text-lg">
+                  Talk to us about a pilot
                </Link>
             </div>
          </section>
