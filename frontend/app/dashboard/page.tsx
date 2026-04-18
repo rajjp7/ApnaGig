@@ -10,7 +10,8 @@ export default function DashboardOverview() {
     { name: "Aggregated Credentials", icon: Globe, href: "/dashboard/credentials", desc: "View multi-platform synced data streams and validated skills." },
     { name: "Verification Session", icon: QrCode, href: "/dashboard/verify", desc: "Issue zero-knowledge proofs securely." },
     { name: "AI Trust Engine", icon: Cpu, href: "/dashboard/trust-score", desc: "View your GenAI performance tiering." },
-    { name: "RAG Assistant", icon: Sparkles, href: "/dashboard/assistant", desc: "Question your dataset interactively using NLP." }
+    { name: "RAG Assistant", icon: Sparkles, href: "/dashboard/assistant", desc: "Question your dataset interactively using NLP." },
+    { name: "Bank Verification", icon: ShieldPlus, href: "/dashboard/bank-verification", desc: "Verify income via bank statement or manual entry to boost confidence score." }
   ];
 
   return (

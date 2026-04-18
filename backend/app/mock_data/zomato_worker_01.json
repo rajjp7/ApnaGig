@@ -10,9 +10,17 @@
     "completion_rate_percentage": 98.5
   },
   "financials": {
-    "average_monthly_earnings_inr": 14000,
+    "average_monthly_earnings_inr": 14317,
     "last_30_days_earnings_inr": 15200,
-    "total_lifetime_earnings_inr": 392000
+    "total_lifetime_earnings_inr": 392000,
+    "monthly_earnings_history": [
+      {"month": "2026-04", "earnings_inr": 15200},
+      {"month": "2026-03", "earnings_inr": 14800},
+      {"month": "2026-02", "earnings_inr": 13500},
+      {"month": "2026-01", "earnings_inr": 14200},
+      {"month": "2025-12", "earnings_inr": 15000},
+      {"month": "2025-11", "earnings_inr": 13200}
+    ]
   },
   "skills": ["navigation", "food_handling", "customer_communication"]
 }

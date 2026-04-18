@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, Depends
 from sqlmodel import Session, select
@@ -12,20 +13,120 @@ from app.services.crypto_service import hash_phone
 router = APIRouter(prefix="/workers", tags=["Worker Onboarding"])
 
 MOCK_DATA_DIR = Path(__file__).parent.parent / "mock_data"
+WORKERS_FILE = Path(__file__).parent.parent.parent / "workers.json"
 
 PLATFORM_MOCK_FILES = {
     "zomato": "zomato_worker_01.json",
     "swiggy": "swiggy_worker_01.json",
+    "uber": "uber_worker_01.json",
+    "ola": "ola_worker_01.json",
+    "upwork": "upwork_worker_01.json",
+    "fiverr": "fiverr_worker_01.json",
+    "urban_company": "urban_company_worker_01.json",
+    "porter": "porter_worker_01.json",
+    "dunzo": "dunzo_worker_01.json",
+    "other": "other_worker_01.json",
 }
 
 BOT_PLATFORM_MAP = {
     "zomato / swiggy": "zomato",
-    "uber / ola": None,
-    "upwork / fiverr": None,
-    "urban company": None,
-    "porter / dunzo": None,
-    "other": None,
+    "uber / ola": "uber",
+    "upwork / fiverr": "upwork",
+    "urban company": "urban_company",
+    "porter / dunzo": "porter",
+    "other": "other",
 }
+
+
+def load_workers() -> list:
+    if not WORKERS_FILE.exists():
+        return []
+    with open(WORKERS_FILE) as f:
+        return json.load(f)
+
+
+def save_workers(workers: list):
+    with open(WORKERS_FILE, "w") as f:
+        json.dump(workers, f, indent=2, default=str)
+
+
+def calculate_confidence_score(worker: dict) -> dict:
+    score = 0
+    signals = []
+
+    if worker.get("name") and len(str(worker.get("name", ""))) > 2:
+        score += 10
+        signals.append({"label": "Name verified", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "Name verified", "points": 0, "status": "fail"})
+
+    if worker.get("phone") or worker.get("phone_confirmed"):
+        score += 10
+        signals.append({"label": "Phone confirmed", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "Phone confirmed", "points": 0, "status": "fail"})
+
+    if worker.get("address") and len(str(worker.get("address", ""))) > 10:
+        score += 5
+        signals.append({"label": "Address provided", "points": 5, "status": "pass"})
+    else:
+        signals.append({"label": "Address provided", "points": 0, "status": "fail"})
+
+    platforms = worker.get("platforms", [])
+    if len(platforms) >= 1:
+        score += 10
+        signals.append({"label": "Platform linked", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "Platform linked", "points": 0, "status": "fail"})
+
+    if len(platforms) >= 2:
+        score += 5
+        signals.append({"label": "Multiple platforms", "points": 5, "status": "pass"})
+    else:
+        signals.append({"label": "Multiple platforms", "points": 0, "status": "skip"})
+
+    bank_field = worker.get("bank_verified") or worker.get("statement_uploaded") or worker.get("perfios_result")
+    if bank_field:
+        score += 20
+        signals.append({"label": "Bank statement verified", "points": 20, "status": "pass"})
+    else:
+        signals.append({"label": "Bank statement verified", "points": 0, "status": "fail"})
+
+    aa_field = worker.get("aa_verified") or worker.get("aa_data") or worker.get("setu_verified")
+    if aa_field:
+        score += 25
+        signals.append({"label": "AA consent verified", "points": 25, "status": "pass"})
+        aa_data = worker.get("aa_data", {})
+        if aa_data and (aa_data.get("transactions") or aa_data.get("income")):
+            score += 10
+            signals.append({"label": "AA income data present", "points": 10, "status": "pass"})
+    else:
+        signals.append({"label": "AA consent verified", "points": 0, "status": "fail"})
+
+    fraud = worker.get("fraud_flag") or worker.get("anomaly_flag") or worker.get("suspicious")
+    if not fraud:
+        score += 5
+        signals.append({"label": "No fraud flags", "points": 5, "status": "pass"})
+    else:
+        signals.append({"label": "No fraud flags", "points": 0, "status": "fail"})
+
+    if score >= 80:
+        tier = "high"
+        tier_label = "High confidence"
+    elif score >= 50:
+        tier = "medium"
+        tier_label = "Medium confidence"
+    else:
+        tier = "low"
+        tier_label = "Low confidence — more verification needed"
+
+    return {
+        "score": score,
+        "max_score": 100,
+        "tier": tier,
+        "tier_label": tier_label,
+        "signals": signals,
+    }
 
 
 class OnboardRequest(BaseModel):
@@ -39,6 +140,7 @@ class OnboardResponse(BaseModel):
     verifiable_credential: dict
     message: str
     db_records: list[dict]
+    confidence: dict
 
 
 @router.post("/onboard", response_model=OnboardResponse)
@@ -94,7 +196,12 @@ async def onboard_worker(
             account_status = data["account_status"]
             trips = data["performance"]["total_trips"]
             rating = data["performance"]["average_rating"]
-            income = data["financials"]["average_monthly_earnings_inr"]
+            history = data["financials"].get("monthly_earnings_history", [])
+            income = (
+                round(sum(m["earnings_inr"] for m in history) / len(history))
+                if history
+                else data["financials"]["average_monthly_earnings_inr"]
+            )
 
             platforms_data.append({
                 "platform_name": platform_name,
@@ -168,8 +275,49 @@ async def onboard_worker(
     ))
     session.commit()
 
+    worker_record = {
+        "id": f"gigid_{int(datetime.utcnow().timestamp())}",
+        "name": request.full_name,
+        "phone": request.phone_number,
+        "address": request.address,
+        "platforms": request.platforms,
+        "registered_at": datetime.utcnow().isoformat(),
+    }
+    worker_record["confidence"] = calculate_confidence_score(worker_record)
+
+    existing = load_workers()
+    existing = [w for w in existing if w.get("phone") != request.phone_number]
+    existing.append(worker_record)
+    save_workers(existing)
+
     return OnboardResponse(
         verifiable_credential=signed_vc,
         message=f"Onboarded successfully. VC issued for {len(request.platforms)} platforms.",
         db_records=db_records,
+        confidence=worker_record["confidence"],
     )
+
+
+@router.get("")
+def list_workers_endpoint():
+    workers = load_workers()
+    return [
+        {
+            "id": w.get("id"),
+            "name": w.get("name"),
+            "platforms": w.get("platforms", []),
+            "confidence": w.get("confidence", calculate_confidence_score(w)),
+        }
+        for w in workers
+    ]
+
+
+@router.get("/{worker_id}/confidence")
+def get_confidence_score(worker_id: str):
+    workers = load_workers()
+    worker = next((w for w in workers if w.get("id") == worker_id), None)
+    if not worker:
+        raise HTTPException(status_code=404, detail="Worker not found")
+    if "confidence" not in worker:
+        worker["confidence"] = calculate_confidence_score(worker)
+    return worker["confidence"]

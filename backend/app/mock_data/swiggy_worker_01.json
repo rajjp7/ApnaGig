@@ -10,9 +10,17 @@
     "completion_rate_percentage": 96.0
   },
   "financials": {
-    "average_monthly_earnings_inr": 10500,
+    "average_monthly_earnings_inr": 10583,
     "last_30_days_earnings_inr": 9800,
-    "total_lifetime_earnings_inr": 115500
+    "total_lifetime_earnings_inr": 115500,
+    "monthly_earnings_history": [
+      {"month": "2026-04", "earnings_inr": 9800},
+      {"month": "2026-03", "earnings_inr": 10200},
+      {"month": "2026-02", "earnings_inr": 10800},
+      {"month": "2026-01", "earnings_inr": 11000},
+      {"month": "2025-12", "earnings_inr": 9500},
+      {"month": "2025-11", "earnings_inr": 10200}
+    ]
   },
   "skills": ["navigation", "time_management"]
 }

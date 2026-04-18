@@ -69,8 +69,14 @@ async def ingest_and_sign(
             "verified_skills": data.get("skills", [])
         })
 
+        history = data["financials"].get("monthly_earnings_history", [])
+        monthly_avg = (
+            round(sum(m["earnings_inr"] for m in history) / len(history))
+            if history
+            else data["financials"]["average_monthly_earnings_inr"]
+        )
         total_trips += data["performance"]["total_trips"]
-        total_income += data["financials"]["average_monthly_earnings_inr"]
+        total_income += monthly_avg
         ratings.append(data["performance"]["average_rating"])
 
     # Build aggregated trust profile
