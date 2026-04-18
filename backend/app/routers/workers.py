@@ -19,6 +19,16 @@ PLATFORM_MOCK_FILES = {
     "swiggy": "swiggy_worker_01.json",
 }
 
+# Maps bot display names → mock file keys
+BOT_PLATFORM_MAP = {
+    "zomato / swiggy": "zomato",
+    "uber / ola": None,
+    "upwork / fiverr": None,
+    "urban company": None,
+    "porter / dunzo": None,
+    "other": None,
+}
+
 class OnboardRequest(BaseModel):
     phone_number: str      
     full_name: str
@@ -35,10 +45,17 @@ async def onboard_worker(
     session: Session = Depends(get_session)
 ):
     
-    # Validate platforms
-    invalid = [p for p in request.platforms if p.lower() not in PLATFORM_MOCK_FILES]
-    if invalid:
-        raise HTTPException(400, f"Unsupported platforms: {invalid}")
+    if not request.platforms:
+        raise HTTPException(400, "At least one platform is required")
+
+    # Normalize bot display names to mock keys; unknown platforms are listed but have no mock data
+    def resolve_key(p: str) -> str | None:
+        lower = p.lower()
+        if lower in BOT_PLATFORM_MAP:
+            return BOT_PLATFORM_MAP[lower]
+        if lower in PLATFORM_MOCK_FILES:
+            return lower
+        return None
 
     # Hash the phone number
     phone_hash = hash_phone(request.phone_number)
@@ -58,29 +75,35 @@ async def onboard_worker(
         )
         session.add(worker)
 
-    # Load mock data for each platform (simulates scraping)
+    # Load mock data only for platforms that have it; others are noted but skipped
     platform_data = []
     total_trips = 0
     total_income = 0
     ratings = []
 
     for platform in request.platforms:
-        mock_file = MOCK_DATA_DIR / PLATFORM_MOCK_FILES[platform.lower()]
-        with open(mock_file) as f:
-            data = json.load(f)
-        
-        platform_data.append({
-            "platform_name": data["platform"],
-            "account_status": data["account_status"],
-            "onboarding_date": data["onboarding_date"],
-            "performance_metrics": data["performance"],
-            "financial_metrics": data["financials"],
-            "verified_skills": data.get("skills", [])
-        })
-
-        total_trips += data["performance"]["total_trips"]
-        total_income += data["financials"]["average_monthly_earnings_inr"]
-        ratings.append(data["performance"]["average_rating"])
+        mock_key = resolve_key(platform)
+        if mock_key and mock_key in PLATFORM_MOCK_FILES:
+            mock_file = MOCK_DATA_DIR / PLATFORM_MOCK_FILES[mock_key]
+            with open(mock_file) as f:
+                data = json.load(f)
+            platform_data.append({
+                "platform_name": data["platform"],
+                "account_status": data["account_status"],
+                "onboarding_date": data["onboarding_date"],
+                "performance_metrics": data["performance"],
+                "financial_metrics": data["financials"],
+                "verified_skills": data.get("skills", [])
+            })
+            total_trips += data["performance"]["total_trips"]
+            total_income += data["financials"]["average_monthly_earnings_inr"]
+            ratings.append(data["performance"]["average_rating"])
+        else:
+            platform_data.append({
+                "platform_name": platform,
+                "account_status": "self_reported",
+                "note": "No mock data available for this platform"
+            })
 
     # Build credential subject combining verified work data + personal identity
     credential_subject = {
@@ -90,10 +113,10 @@ async def onboard_worker(
         },
         "aggregated_trust_profile": {
             "total_lifetime_trips": total_trips,
-            "global_average_rating": round(sum(ratings) / len(ratings), 2),
+            "global_average_rating": round(sum(ratings) / len(ratings), 2) if ratings else 0.0,
             "verified_monthly_income_avg_inr": total_income,
             "platforms_verified_count": len(request.platforms),
-            "data_freshness": "2026-04-18" 
+            "data_freshness": datetime.utcnow().date().isoformat()
         },
         "platforms": platform_data
     }

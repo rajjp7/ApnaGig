@@ -1,0 +1,38 @@
+[
+  {
+    "id": "gigid_1776518010",
+    "name": "Raj balls",
+    "phone": "9172826262",
+    "address": "Dj Sanghavi",
+    "platforms": [
+      "Uber / Ola",
+      "Zomato / Swiggy",
+      "Urban Company"
+    ],
+    "registered_at": "2026-04-18T13:13:30.193201"
+  },
+  {
+    "id": "gigid_1776520070",
+    "name": "Rishabh Palany",
+    "phone": "919867955748",
+    "address": "Maharashtra",
+    "platforms": [
+      "Uber / Ola",
+      "Zomato / Swiggy",
+      "Urban Company"
+    ],
+    "registered_at": "2026-04-18T13:47:50.245714"
+  },
+  {
+    "id": "gigid_1776521082",
+    "name": "Nikshaan shetty",
+    "phone": "9137282763",
+    "address": "Ksosab zn asbjs",
+    "platforms": [
+      "Uber / Ola",
+      "Zomato / Swiggy",
+      "Other"
+    ],
+    "registered_at": "2026-04-18T14:04:42.007676"
+  }
+]
