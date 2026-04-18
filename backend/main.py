@@ -12,14 +12,16 @@ from app.config import settings
 from app.database import create_db_and_tables
 from app.routers import backup, ingest, recovery, verify, workers
 
-# ── FastAPI ────────────────────────────────────────────────────────────────────
+app = FastAPI()
+limiter = Limiter
 
-limiter = Limiter(key_func=get_remote_address)
-
-app = FastAPI(
-    title="GigWallet Backend",
-    description="Decentralized identity system for gig workers",
-    version="1.0.0",
+# Optionally configure CORS here
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods  
+    allow_headers=["*"],  # Allows all headers
 )
 
 app.state.limiter = limiter

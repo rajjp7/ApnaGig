@@ -11,10 +11,10 @@ export default function ActivityHeatmap() {
      setDays(generatedDays);
    }, []);
 
-   const colors = ['bg-zinc-900', 'bg-zinc-700', 'bg-zinc-500', 'bg-zinc-300', 'bg-white'];
+   const colors = ['bg-zinc-900', 'bg-zinc-800', 'bg-[#fef08a]/40', 'bg-[#fef08a]/70', 'bg-[#fef08a]'];
    
    return (
-     <div className="p-8 bg-black border border-zinc-800 rounded-3xl w-full flex flex-col gap-6 shadow-2xl overflow-hidden relative">
+     <div className="p-8 bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] w-full flex flex-col gap-6 shadow-xl group hover:border-[#fef08a]/30 transition-colors duration-500 overflow-hidden relative">
        <div className="absolute top-0 right-0 p-8 w-1/2 h-full bg-gradient-to-l from-black pointer-events-none z-10" />
        
        <div className="flex items-center justify-between z-20">
