@@ -10,7 +10,8 @@ from slowapi.util import get_remote_address
 from app.bot import build_bot
 from app.config import settings
 from app.database import create_db_and_tables
-from app.routers import backup, ingest, recovery, verify, workers
+from app.routers import backup, ingest, recovery, verify, workers, nlp
+from app.api.routes import ws
 
 app = FastAPI()
 limiter = Limiter
@@ -40,6 +41,8 @@ app.include_router(backup.router)
 app.include_router(recovery.router)
 app.include_router(verify.router)
 app.include_router(workers.router)
+app.include_router(nlp.router)
+app.include_router(ws.router)
 
 
 @app.on_event("startup")
