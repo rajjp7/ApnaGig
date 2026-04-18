@@ -11,14 +11,14 @@ export default function ActivityHeatmap() {
      setDays(generatedDays);
    }, []);
 
-   const colors = ['bg-zinc-900', 'bg-zinc-800', 'bg-[#fef08a]/40', 'bg-[#fef08a]/70', 'bg-[#fef08a]'];
+   const colors = ['bg-[#F9F7F4]', 'bg-gray-100', 'bg-[#fef08a]/40', 'bg-[#fef08a]/70', 'bg-[#fef08a]'];
    
    return (
-     <div className="p-8 bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] w-full flex flex-col gap-6 shadow-xl group hover:border-[#fef08a]/30 transition-colors duration-500 overflow-hidden relative">
+     <div className="p-8 bg-[#F9F7F4] border border-gray-200/80 rounded-[2rem] w-full flex flex-col gap-6 shadow-xl group hover:border-[#fef08a]/30 transition-colors duration-500 overflow-hidden relative">
        <div className="absolute top-0 right-0 p-8 w-1/2 h-full bg-gradient-to-l from-black pointer-events-none z-10" />
        
        <div className="flex items-center justify-between z-20">
-         <h3 className="text-zinc-500 text-xs font-semibold uppercase tracking-wider">Temporal Delivery Density</h3>
+         <h3 className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider">Temporal Delivery Density</h3>
        </div>
 
        <div className="flex gap-2 w-full overflow-hidden">

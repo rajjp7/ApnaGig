@@ -10,9 +10,9 @@ export default function PlatformMetrics() {
    return (
      <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
         {Object.entries(data?.platforms || {}).map(([key, p]: any) => (
-           <div key={key} className="bg-black border border-zinc-800 rounded-3xl p-8 shadow-xl hover:border-zinc-700 transition-colors">
+           <div key={key} className="bg-white border border-gray-200 rounded-3xl p-8 shadow-xl hover:border-zinc-700 transition-colors">
               <div className="flex justify-between items-center mb-8">
-                 <h3 className="text-xl tracking-tight font-medium text-white capitalize flex items-center gap-2">
+                 <h3 className="text-xl tracking-tight font-medium text-[#1A1A2E] capitalize flex items-center gap-2">
                     {key} Payload
                  </h3>
                  <span className="px-3 py-1 text-xs font-bold rounded-full bg-white text-black flex items-center gap-1.5 uppercase tracking-wider">
@@ -21,20 +21,20 @@ export default function PlatformMetrics() {
               </div>
               
               <div className="space-y-4">
-                 <div className="flex justify-between border-b border-zinc-900 pb-4">
-                   <span className="text-zinc-500 text-sm flex items-center gap-2 font-medium"><Calendar className="w-4 h-4"/> Onboarded Context</span>
-                   <span className="text-white text-sm font-medium">{p.onboarding || "N/A"}</span>
+                 <div className="flex justify-between border-b border-gray-200 pb-4">
+                   <span className="text-[#6B7280] text-sm flex items-center gap-2 font-medium"><Calendar className="w-4 h-4"/> Onboarded Context</span>
+                   <span className="text-[#1A1A2E] text-sm font-medium">{p.onboarding || "N/A"}</span>
                  </div>
-                 <div className="flex justify-between border-b border-zinc-900 pb-4">
-                   <span className="text-zinc-500 text-sm flex items-center gap-2 font-medium"><Activity className="w-4 h-4"/> Completion Success</span>
-                   <span className="text-white text-sm font-medium">{p.completion_rate || 0}%</span>
+                 <div className="flex justify-between border-b border-gray-200 pb-4">
+                   <span className="text-[#6B7280] text-sm flex items-center gap-2 font-medium"><Activity className="w-4 h-4"/> Completion Success</span>
+                   <span className="text-[#1A1A2E] text-sm font-medium">{p.completion_rate || 0}%</span>
                  </div>
-                 <div className="flex justify-between border-b border-zinc-900 pb-4">
-                   <span className="text-zinc-500 text-sm flex items-center gap-2 font-medium"><IndianRupee className="w-4 h-4"/> Lifetime Avg. Monthly</span>
-                   <span className="text-white text-sm font-medium">₹{p.verified_income || 0}</span>
+                 <div className="flex justify-between border-b border-gray-200 pb-4">
+                   <span className="text-[#6B7280] text-sm flex items-center gap-2 font-medium"><IndianRupee className="w-4 h-4"/> Lifetime Avg. Monthly</span>
+                   <span className="text-[#1A1A2E] text-sm font-medium">₹{p.verified_income || 0}</span>
                  </div>
                  <div className="flex justify-between pb-2">
-                   <span className="text-zinc-500 text-sm flex items-center gap-2 font-medium"><IndianRupee className="w-4 h-4"/> Prev. 30 Days Dispersal</span>
+                   <span className="text-[#6B7280] text-sm flex items-center gap-2 font-medium"><IndianRupee className="w-4 h-4"/> Prev. 30 Days Dispersal</span>
                    <span className="text-green-400 text-sm font-semibold">₹{p.last_30_days || 0}</span>
                  </div>
               </div>

@@ -1,6 +1,6 @@
 {
-  "name": "SYN3RGY Identity",
-  "short_name": "SYN3RGY",
+  "name": "ApnaGig",
+  "short_name": "ApnaGig",
   "description": "Decentralized Personal Identity Datastore for the Gig Economy",
   "theme_color": "#050505",
   "background_color": "#050505",
@@ -32,5 +32,9 @@
       "purpose": "maskable"
     }
   ],
-  "categories": ["finance", "utilities", "productivity"]
+  "categories": [
+    "finance",
+    "utilities",
+    "productivity"
+  ]
 }

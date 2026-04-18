@@ -2,11 +2,22 @@
 
 @theme inline {
   --font-inter: var(--font-inter);
+  --font-jakarta: var(--font-jakarta);
+  --font-dm-mono: var(--font-dm-mono);
+
+  --color-brand-primary: #0D6E6E;
+  --color-brand-secondary: #F5A623;
+  --color-brand-bg: #F9F7F4;
+  --color-brand-surface: #FFFFFF;
+  --color-brand-text-primary: #1A1A2E;
+  --color-brand-text-secondary: #6B7280;
+  --color-brand-success: #22C55E;
+  --color-brand-danger: #EF4444;
 }
 
 :root {
-  --background: #000000;
-  --foreground: #f4f4f5;
+  --background: #F9F7F4;
+  --foreground: #1A1A2E;
 }
 
 body {
@@ -16,8 +27,11 @@ body {
 
 @layer utilities {
   .bg-glass {
-    background: rgba(24, 24, 27, 0.4);
+    background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+  }
+  .shadow-soft {
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
   }
 }
