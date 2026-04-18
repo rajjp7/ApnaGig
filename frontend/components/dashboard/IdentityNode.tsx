@@ -6,7 +6,7 @@ import { useIdentityData } from "@/lib/useIdentityData";
 export default function IdentityNode() {
   const { data, loading } = useIdentityData();
 
-  if (loading || !data) return <div className="animate-pulse w-full h-32 bg-zinc-900 rounded-2xl" />;
+  if (loading || !data) return <div className="animate-pulse w-full h-32 bg-[#FAFAF9] rounded-2xl" />;
 
   const stats = [
     { label: "Lifetime Trips", value: `${data.aggregated_stats?.lifetime_trips || 0}`, icon: Rocket },
@@ -32,24 +32,24 @@ export default function IdentityNode() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="p-6 rounded-2xl bg-[#0a0a0a] border border-zinc-800/80 flex flex-col justify-between hover:border-[#fef08a]/30 transition-colors duration-500 group"
+            className="p-6 rounded-2xl bg-white border border-gray-200 flex flex-col justify-between hover:border-[#fef08a]/30 transition-colors duration-500 group"
           >
             <div className="flex items-center justify-between mb-8">
-              <p className="text-zinc-500 text-xs font-semibold uppercase tracking-wider">{s.label}</p>
-              <div className="w-8 h-8 rounded-full bg-[#fef08a]/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
-                <s.icon className="w-4 h-4 text-[#fef08a]" />
+              <p className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider">{s.label}</p>
+              <div className="w-8 h-8 rounded-full bg-[#0D6E6E]/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <s.icon className="w-4 h-4 text-[#0D6E6E]" />
               </div>
             </div>
-            <p className="text-2xl font-semibold text-white tracking-tight">{s.value}</p>
+            <p className="text-2xl font-semibold text-[#1A1A2E] tracking-tight">{s.value}</p>
           </motion.div>
         ))}
       </div>
 
-      <div className="mt-8 p-8 bg-[#0a0a0a] border border-zinc-800/80 rounded-[2rem] shadow-xl hover:border-[#fef08a]/30 transition-colors duration-500">
-        <h3 className="text-[#fef08a] text-xs font-semibold uppercase tracking-wider mb-6">Validated Skills Matrix & History</h3>
+      <div className="mt-8 p-8 bg-white border border-gray-200 rounded-[24px] shadow-xl hover:border-[#fef08a]/30 transition-colors duration-500">
+        <h3 className="text-[#0D6E6E] text-xs font-semibold uppercase tracking-wider mb-6">Validated Skills Matrix & History</h3>
         <div className="flex flex-wrap gap-3">
           {skills.map(skill => (
-            <div key={skill} className="px-4 py-2 border border-zinc-800 rounded-lg text-sm text-zinc-300 bg-zinc-900/40">
+            <div key={skill} className="px-4 py-2 border border-gray-200 rounded-lg text-sm text-[#1A1A2E] bg-[#FAFAF9]/40">
               {skill}
             </div>
           ))}

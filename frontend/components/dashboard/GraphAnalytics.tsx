@@ -6,7 +6,7 @@ import { useIdentityData } from "@/lib/useIdentityData";
 export default function GraphAnalytics() {
   const { data: db, loading } = useIdentityData();
 
-  if (loading || !db) return <div className="p-8 mt-12 border border-zinc-900 rounded-3xl text-zinc-500 text-center animate-pulse">Initializing dynamic charting context...</div>;
+  if (loading || !db) return <div className="p-8 mt-12 border border-gray-100 rounded-3xl text-[#6B7280] text-center animate-pulse">Initializing dynamic charting context...</div>;
 
   const data = Object.entries(db.platforms || {}).map(([key, val]: any) => ({
       name: key.toUpperCase(),
@@ -17,8 +17,8 @@ export default function GraphAnalytics() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 w-full">
-      <div className="p-6 bg-black border border-zinc-800 rounded-3xl w-full h-80 shadow-xl">
-        <h3 className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-6">Aggregate Income Map</h3>
+      <div className="p-6 bg-[#FAFAF9] border border-gray-200 rounded-3xl w-full h-80 shadow-xl">
+        <h3 className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider mb-6">Aggregate Income Map</h3>
         <ResponsiveContainer width="100%" height="80%">
           <BarChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
@@ -34,8 +34,8 @@ export default function GraphAnalytics() {
         </ResponsiveContainer>
       </div>
 
-      <div className="p-6 bg-black border border-zinc-800 rounded-3xl w-full h-80 shadow-xl">
-        <h3 className="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-6">Delivery Active Hours</h3>
+      <div className="p-6 bg-[#FAFAF9] border border-gray-200 rounded-3xl w-full h-80 shadow-xl">
+        <h3 className="text-[#6B7280] text-xs font-semibold uppercase tracking-wider mb-6">Delivery Active Hours</h3>
         <ResponsiveContainer width="100%" height="80%">
           <LineChart data={data}>
             <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />

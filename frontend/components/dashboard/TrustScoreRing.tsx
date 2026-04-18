@@ -11,11 +11,11 @@ export default function TrustScoreRing({ score = 88 }: { score?: number }) {
     <motion.div 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="flex flex-col items-center justify-center p-8 bg-black border border-zinc-800 rounded-3xl relative overflow-hidden"
+      className="flex flex-col items-center justify-center p-8 bg-[#FAFAF9] border border-gray-200 rounded-3xl relative overflow-hidden"
     >
       <div className="absolute top-0 w-full h-1 bg-gradient-to-r from-transparent via-zinc-500 to-transparent opacity-20" />
       
-      <h2 className="text-zinc-500 font-medium uppercase tracking-wider text-xs mb-8">Trust Designation</h2>
+      <h2 className="text-[#6B7280] font-medium uppercase tracking-wider text-xs mb-8">Trust Designation</h2>
       
       <div className="relative flex items-center justify-center w-40 h-40">
         <svg className="absolute w-full h-full transform -rotate-90" viewBox="0 0 140 140">
@@ -28,7 +28,7 @@ export default function TrustScoreRing({ score = 88 }: { score?: number }) {
             fill="transparent"
           />
           <motion.circle
-            className="text-white stroke-current"
+            className="text-[#1A1A2E] stroke-current"
             strokeWidth="4"
             strokeLinecap="round"
             cx="70"
@@ -42,13 +42,13 @@ export default function TrustScoreRing({ score = 88 }: { score?: number }) {
           />
         </svg>
         <div className="absolute flex flex-col items-center justify-center">
-          <p className="text-5xl font-light text-white tracking-tighter">
+          <p className="text-5xl font-light text-[#1A1A2E] tracking-tighter">
             {score}
           </p>
         </div>
       </div>
       
-      <div className="mt-8 flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800 bg-zinc-900/50 text-zinc-400">
+      <div className="mt-8 flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 bg-[#FAFAF9]/50 text-[#6B7280]">
         <ShieldCheck className="w-4 h-4" />
         <span className="text-xs font-medium">Cryptographic Proof</span>
       </div>
