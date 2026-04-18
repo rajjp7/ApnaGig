@@ -25,5 +25,6 @@
     "total_income": 42568,
     "total_hours": 141,
     "global_rating": 4.7
-  }
+  },
+  "openToWork": false
 }
