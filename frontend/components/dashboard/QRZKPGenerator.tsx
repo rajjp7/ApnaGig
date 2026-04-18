@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { Bot, FileJson, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, QrCode, TriangleAlert, Star, DollarSign, Scale, Clock, ChevronRight } from "lucide-react";
+import { Bot, FileJson, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, QrCode, TriangleAlert, Star, DollarSign, Scale, Clock, ChevronRight, XCircle, Download, ShieldAlert } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEnterpriseSession, type VerificationReceipt, type PredicateResult } from "@/hooks/useEnterpriseSession";
 import { ConnectionTerminal } from "@/components/enterprise/ConnectionTerminal";
@@ -354,20 +354,7 @@ export default function QRZKPGenerator() {
             exit={{ opacity: 0 }}
             className="flex flex-col gap-5"
           >
-            {/* Success banner */}
-            <div className="bg-white border border-gray-200 rounded-[24px] p-8 flex flex-col items-center gap-4 shadow-xl text-center relative overflow-hidden">
-              <div className="absolute inset-0 bg-emerald-500/[0.06] pointer-events-none" />
-              <div className="relative z-10 w-20 h-20 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.2)]">
-                <CheckCircle2 className="w-10 h-10 text-emerald-600" />
-              </div>
-              <div className="relative z-10">
-                <h2 className="text-3xl font-bold text-[#1A1A2E] uppercase tracking-widest">Accepted</h2>
-                <p className="text-emerald-700 font-mono tracking-widest uppercase text-xs mt-1">ZKP signature verified</p>
-              </div>
-              <button onClick={handleReset} className="relative z-10 text-xs text-[#0D6E6E] hover:text-[#1A1A2E] font-medium mt-2 transition-colors">
-                Start a new verification →
-              </button>
-            </div>
+
 
             {/* ── Task 4.2.1: Green shield / Task 4.2.2: Amber warning ── */}
             {verificationReceipt ? (
@@ -377,27 +364,26 @@ export default function QRZKPGenerator() {
                   initial={{ opacity: 0, scale: 0.9, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ type: "spring", bounce: 0.35 }}
-                  className="bg-[#0a0a0a] border border-emerald-500/30 rounded-2xl p-8 flex flex-col items-center gap-4 shadow-2xl text-center relative overflow-hidden"
+                  className="bg-emerald-50 border border-emerald-200 rounded-[24px] p-8 flex flex-col items-center gap-4 shadow-xl text-center relative overflow-hidden"
                 >
-                  <div className="absolute inset-0 bg-emerald-500/5 pointer-events-none" />
                   <motion.div
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ delay: 0.1, type: "spring", bounce: 0.5 }}
-                    className="relative z-10 w-20 h-20 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.2)]"
+                    className="w-20 h-20 rounded-full bg-white border-2 border-emerald-200 flex items-center justify-center shadow-[0_4px_24px_rgba(34,197,94,0.15)]"
                   >
-                    <CheckCircle2 className="w-10 h-10 text-emerald-400" />
+                    <CheckCircle2 className="w-10 h-10 text-emerald-600" />
                   </motion.div>
-                  <div className="relative z-10">
-                    <h2 className="text-3xl font-bold text-white uppercase tracking-widest">Accepted</h2>
-                    <p className="text-emerald-500/70 font-mono tracking-widest uppercase text-xs mt-1">ZKP Signature Verified</p>
+                  <div>
+                    <h2 className="text-3xl font-bold text-emerald-900 uppercase tracking-widest">Accepted</h2>
+                    <p className="text-emerald-600 font-mono tracking-widest uppercase text-xs mt-1">ZKP Signature Verified</p>
                     {proofExpiry && (
-                      <p className="text-zinc-500 text-xs mt-2">
+                      <p className="text-emerald-700/60 text-xs mt-2">
                         Verified until {proofExpiry.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
                       </p>
                     )}
                   </div>
-                  <button onClick={handleReset} className="relative z-10 text-xs text-zinc-500 hover:text-white mt-1 transition-colors">
+                  <button onClick={handleReset} className="text-xs text-[#0D6E6E] hover:text-[#1A1A2E] font-medium mt-1 transition-colors">
                     Start a new verification →
                   </button>
                 </motion.div>
@@ -407,38 +393,37 @@ export default function QRZKPGenerator() {
                   initial={{ opacity: 0, scale: 0.9, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ type: "spring", bounce: 0.3 }}
-                  className="bg-[#0a0a0a] border border-amber-500/30 rounded-2xl p-8 flex flex-col items-center gap-4 shadow-2xl text-center relative overflow-hidden"
+                  className="bg-amber-50 border border-amber-200 rounded-[24px] p-8 flex flex-col items-center gap-4 shadow-xl text-center relative overflow-hidden"
                 >
-                  <div className="absolute inset-0 bg-amber-500/5 pointer-events-none" />
                   <motion.div
                     initial={{ scale: 0.5, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ delay: 0.1, type: "spring", bounce: 0.4 }}
-                    className="relative z-10 w-20 h-20 rounded-full bg-amber-500/10 border-2 border-amber-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(245,158,11,0.2)]"
+                    className="w-20 h-20 rounded-full bg-white border-2 border-amber-200 flex items-center justify-center shadow-[0_4px_24px_rgba(245,158,11,0.15)]"
                   >
-                    <ShieldAlert className="w-10 h-10 text-amber-400" />
+                    <ShieldAlert className="w-10 h-10 text-amber-600" />
                   </motion.div>
-                  <div className="relative z-10">
-                    <h2 className="text-3xl font-bold text-white uppercase tracking-widest">Conditions Not Met</h2>
+                  <div>
+                    <h2 className="text-3xl font-bold text-amber-900 uppercase tracking-widest">Conditions Not Met</h2>
                     {/* Task 4.2.2 — shows count of failing conditions, never which value failed */}
-                    <p className="text-amber-500/70 font-mono tracking-widest uppercase text-xs mt-1">
+                    <p className="text-amber-600 font-mono tracking-widest uppercase text-xs mt-1">
                       {failingCount} of {totalCount} condition{failingCount !== 1 ? "s" : ""} not satisfied
                     </p>
-                    <p className="text-zinc-500 text-xs mt-2 max-w-xs">
+                    <p className="text-[#6B7280] text-xs mt-2 max-w-xs">
                       The worker&apos;s credentials did not meet all requested thresholds. No raw data has been disclosed.
                     </p>
                   </div>
-                  <button onClick={handleReset} className="relative z-10 text-xs text-zinc-500 hover:text-white mt-1 transition-colors">
+                  <button onClick={handleReset} className="text-xs text-[#0D6E6E] hover:text-[#1A1A2E] font-medium mt-1 transition-colors">
                     Start a new verification →
                   </button>
                 </motion.div>
               )
             ) : (
               /* Fallback banner if receipt not yet available */
-              <div className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-8 flex flex-col items-center gap-4 shadow-2xl text-center">
-                <CheckCircle2 className="w-10 h-10 text-emerald-400" />
-                <h2 className="text-2xl font-bold text-white">Verification Complete</h2>
-                <button onClick={handleReset} className="text-xs text-zinc-500 hover:text-white transition-colors">
+              <div className="bg-white border border-gray-200 rounded-[24px] p-8 flex flex-col items-center gap-4 shadow-xl text-center">
+                <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+                <h2 className="text-2xl font-bold text-[#1A1A2E]">Verification Complete</h2>
+                <button onClick={handleReset} className="text-xs text-[#0D6E6E] hover:text-[#1A1A2E] font-medium transition-colors">
                   Start a new verification →
                 </button>
               </div>
@@ -450,35 +435,38 @@ export default function QRZKPGenerator() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 }}
-                className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-5 shadow-xl"
+                className="bg-white border border-gray-200 rounded-[24px] p-5 shadow-xl"
               >
-                <h3 className="text-white font-medium text-xs uppercase tracking-wide mb-4 flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-zinc-400" /> Verification Breakdown
+                <h3 className="text-[#1A1A2E] font-medium text-xs uppercase tracking-wide mb-4 flex items-center gap-2">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#0D6E6E]" /> Verification Breakdown
                 </h3>
                 <ul className="space-y-2">
                   {verificationReceipt.predicate_results.map((p: PredicateResult, i: number) => (
                     <li
                       key={i}
-                      className={`flex items-center gap-3 rounded-xl p-3 border ${p.satisfied
-                        ? "bg-emerald-500/[0.05] border-emerald-500/20"
-                        : "bg-amber-500/[0.05] border-amber-500/20"
-                        }`}
+                      className={`flex items-center gap-3 rounded-xl p-3 border ${
+                        p.satisfied
+                          ? "bg-emerald-50 border-emerald-200"
+                          : "bg-amber-50 border-amber-200"
+                      }`}
                     >
-                      <div className={`p-1.5 rounded-lg border ${p.satisfied ? "bg-emerald-500/10 border-emerald-500/30" : "bg-amber-500/10 border-amber-500/30"
-                        }`}>
+                      <div className={`p-1.5 rounded-lg border ${
+                        p.satisfied ? "bg-white border-emerald-200" : "bg-white border-amber-200"
+                      }`}>
                         <CredentialIcon type={p.credential_type} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-white text-sm font-medium">
+                        <p className="text-[#1A1A2E] text-sm font-medium">
                           {p.credential_type.replace(/_/g, " ").toUpperCase()}
                         </p>
                         {/* Shows threshold but never raw value — Task 4.2.3 */}
-                        <p className="text-zinc-400 text-xs">
+                        <p className="text-[#6B7280] text-xs">
                           {operatorLabel(p.operator)} {formatThreshold(p.threshold, p.credential_type)}
                         </p>
                       </div>
-                      <div className={`flex items-center gap-1 text-xs font-semibold ${p.satisfied ? "text-emerald-400" : "text-amber-400"
-                        }`}>
+                      <div className={`flex items-center gap-1 text-xs font-semibold ${
+                        p.satisfied ? "text-emerald-600" : "text-amber-600"
+                      }`}>
                         {p.satisfied
                           ? <><CheckCircle2 className="w-4 h-4" /> PASS</>
                           : <><XCircle className="w-4 h-4" /> FAIL</>
@@ -496,17 +484,18 @@ export default function QRZKPGenerator() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25 }}
-                className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-5 shadow-xl"
+                className="bg-white border border-gray-200 rounded-[24px] p-5 shadow-xl"
               >
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
+                <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
                   <div className="flex items-center gap-2">
-                    <FileJson className="w-4 h-4 text-[#fef08a]" />
-                    <h3 className="text-white font-medium text-xs uppercase tracking-wide">Proof Metadata</h3>
+                    <FileJson className="w-4 h-4 text-[#0D6E6E]" />
+                    <h3 className="text-[#1A1A2E] font-medium text-xs uppercase tracking-wide">Proof Metadata</h3>
                   </div>
-                  <div className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${verificationReceipt.overall_result
-                    ? "text-black bg-[#fef08a]"
-                    : "text-white bg-amber-600"
-                    }`}>
+                  <div className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${
+                    verificationReceipt.overall_result
+                      ? "text-white bg-[#0D6E6E]"
+                      : "text-white bg-amber-600"
+                  }`}>
                     <ShieldCheck className="w-3 h-3" />
                     {verificationReceipt.overall_result ? "P2P Validated" : "Not Validated"}
                   </div>
@@ -514,27 +503,27 @@ export default function QRZKPGenerator() {
 
                 <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-xs">
                   <div>
-                    <p className="text-zinc-600 uppercase tracking-wider mb-1">Proof Hash</p>
-                    <p className="text-zinc-300 font-mono">{verificationReceipt.proof_signature.slice(0, 12)}…</p>
+                    <p className="text-[#6B7280] uppercase tracking-wider mb-1">Proof Hash</p>
+                    <p className="text-[#1A1A2E] font-mono">{verificationReceipt.proof_signature.slice(0, 12)}…</p>
                   </div>
                   <div>
-                    <p className="text-zinc-600 uppercase tracking-wider mb-1">Session</p>
-                    <p className="text-zinc-300 font-mono truncate">{verificationReceipt.session_id.slice(0, 12)}…</p>
+                    <p className="text-[#6B7280] uppercase tracking-wider mb-1">Session</p>
+                    <p className="text-[#1A1A2E] font-mono truncate">{verificationReceipt.session_id.slice(0, 12)}…</p>
                   </div>
                   <div>
-                    <p className="text-zinc-600 uppercase tracking-wider mb-1">Verified At</p>
-                    <p className="text-zinc-300">{formatDate(verificationReceipt.verified_at)}</p>
+                    <p className="text-[#6B7280] uppercase tracking-wider mb-1">Verified At</p>
+                    <p className="text-[#1A1A2E]">{formatDate(verificationReceipt.verified_at)}</p>
                   </div>
                   <div>
-                    <p className="text-zinc-600 uppercase tracking-wider mb-1">Valid Until</p>
-                    <p className="text-zinc-300">{formatDate(verificationReceipt.proof_expires_at)}</p>
+                    <p className="text-[#6B7280] uppercase tracking-wider mb-1">Valid Until</p>
+                    <p className="text-[#1A1A2E]">{formatDate(verificationReceipt.proof_expires_at)}</p>
                   </div>
                 </div>
 
                 {/* ── Task 4.2.5: Download Receipt button ──── */}
                 <button
                   onClick={() => downloadReceipt(verificationReceipt)}
-                  className="mt-5 w-full py-2.5 rounded-xl border border-zinc-700 bg-zinc-900 text-zinc-300 text-sm font-medium hover:bg-zinc-800 hover:text-white hover:border-zinc-600 transition-all flex items-center justify-center gap-2"
+                  className="mt-5 w-full py-2.5 rounded-xl border border-gray-200 bg-[#FAFAF9] text-[#1A1A2E] text-sm font-medium hover:bg-gray-100 hover:border-gray-300 transition-all flex items-center justify-center gap-2"
                 >
                   <Download className="w-4 h-4" /> Download Receipt
                 </button>
