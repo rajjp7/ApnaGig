@@ -3,7 +3,7 @@
   "name": "Rishabh Rajeev Palany",
   "phone": "+919876543210",
   "address": "MG Road, Bengaluru, Karnataka",
-  "openToWork": true,
+  "openToWork": false,
   "settings": {
     "phone": "+919867955748",
     "notifications": true,
