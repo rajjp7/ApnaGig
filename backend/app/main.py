@@ -4,7 +4,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from app.database import create_db_and_tables
-from app.routers import ingest, backup, recovery, verify, workers
+from app.routers import ingest, backup, recovery, verify, workers, eshram, recruiter
 
 limiter = Limiter(key_func=get_remote_address)
 
@@ -30,6 +30,8 @@ app.include_router(backup.router)
 app.include_router(recovery.router)
 app.include_router(verify.router)
 app.include_router(workers.router)
+app.include_router(eshram.router)
+app.include_router(recruiter.router)
 
 
 @app.on_event("startup")

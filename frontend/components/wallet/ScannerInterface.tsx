@@ -19,7 +19,7 @@ export function ScannerInterface({ onScanSuccess }: Props) {
 
   return (
     <div className="w-full flex flex-col gap-4">
-      <div className="w-full aspect-square overflow-hidden rounded-2xl relative border border-gray-200 bg-white flex items-center justify-center">
+      <div className="w-full aspect-square overflow-hidden rounded-2xl relative border border-gray-200 bg-[#FAFAF9] flex items-center justify-center">
         <Scanner
           onScan={(result) => {
             if (result && result.length > 0) {
@@ -51,7 +51,7 @@ export function ScannerInterface({ onScanSuccess }: Props) {
           value={manualId}
           onChange={(e) => setManualId(e.target.value)}
           placeholder="Paste Session ID..." 
-          className="flex-1 bg-[#F9F7F4] border border-gray-200 rounded-xl px-4 py-2 text-sm text-[#1A1A2E] outline-none focus:border-zinc-500"
+          className="flex-1 bg-[#FAFAF9] border border-gray-200 rounded-xl px-4 py-2 text-sm text-[#1A1A2E] outline-none focus:border-zinc-500"
         />
         <button 
           type="submit" 

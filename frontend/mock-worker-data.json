@@ -1,6 +1,6 @@
 {
   "name": "Alex Mercer",
-  "openToWork": false,
+  "openToWork": true,
   "settings": {
     "phone": "+91",
     "notifications": true
@@ -25,11 +25,21 @@
       "status": "Active",
       "onboarding": "2024-05-22",
       "active_hours": 45
+    },
+    "uber": {
+      "verified_income": 15112,
+      "total_trips": 281,
+      "rating": 4.8,
+      "active_hours": 43,
+      "completion_rate": 90,
+      "status": "Active",
+      "onboarding": "2024-05-22",
+      "last_30_days": 12000
     }
   },
   "aggregated_stats": {
-    "total_income": 24500,
-    "total_hours": 95,
+    "total_income": 39612,
+    "total_hours": 138,
     "global_rating": 4.81,
     "lifetime_trips": 3240,
     "months_active": 28

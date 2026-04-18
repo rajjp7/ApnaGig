@@ -13,7 +13,7 @@ export default function VerifyPage() {
         <div className="text-center max-w-2xl">
           <header className="mb-8">
             <h1 className="text-3xl tracking-tight font-medium text-[#1A1A2E] flex items-center justify-center gap-3">
-              <QrCode className="w-8 h-8 text-[#fef08a]" /> Institutional Verification
+              <QrCode className="w-8 h-8 text-[#0D6E6E]" /> Institutional Verification
             </h1>
           </header>
         </div>

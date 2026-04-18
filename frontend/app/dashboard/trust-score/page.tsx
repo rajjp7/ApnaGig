@@ -13,14 +13,14 @@ export default function TrustScorePage() {
         <div>
           <header className="mb-8">
             <h1 className="text-3xl tracking-tight font-medium text-[#1A1A2E] flex items-center gap-3">
-              <Cpu className="w-8 h-8 text-gray-500" /> AI Trust Engine
+              <Cpu className="w-8 h-8 text-[#6B7280]" /> AI Trust Engine
             </h1>
             <p className="text-[#6B7280] mt-2 text-sm font-medium max-w-md">Our Gemini LLM assesses your linked data parameters safely without bias to deliver an institutional-grade trust metric.</p>
           </header>
 
-          <div className="p-8 bg-[#F9F7F4] border border-gray-200 rounded-3xl w-full">
+          <div className="p-8 bg-[#FAFAF9] border border-gray-200 rounded-3xl w-full">
             <h3 className="text-[#1A1A2E] text-sm font-medium mb-4 uppercase tracking-wider">Analysis Logs</h3>
-            <p className="text-gray-500 text-sm leading-relaxed mb-4">
+            <p className="text-[#6B7280] text-sm leading-relaxed mb-4">
               &gt; Importing cross-platform history.<br/>
               &gt; Evaluating standard deviations of delivery speed.<br/>
               &gt; Constructing trust coefficient.<br/><br/>

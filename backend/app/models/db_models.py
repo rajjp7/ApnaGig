@@ -2,6 +2,7 @@ from sqlmodel import SQLModel, Field
 from typing import Optional
 from datetime import datetime
 import uuid
+import json
 
 class WorkerVault(SQLModel, table=True):
     """
@@ -65,6 +66,59 @@ class Worker(SQLModel, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True, index=True)
     phone_hash: str = Field(index=True, unique=True)
     worker_did: str
-    open_to_work: bool = Field(default=True)
+    
+    # #OpenToWork state
+    open_to_work: bool = Field(default=False)
+    open_to_work_since: Optional[datetime] = None
+    open_to_work_consent_given: bool = Field(default=False)
+    open_to_work_consent_timestamp: Optional[datetime] = None
+    
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+class JobListing(SQLModel, table=True):
+    __tablename__ = "job_listings"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    
+    recruiter_id: str = Field(index=True)
+    recruiter_company: str           
+    recruiter_contact_hash: str      
+
+    job_title: str                   
+    job_description: str             
+    location_city: str               
+    location_state: str              
+    pay_range_min_inr: int           
+    pay_range_max_inr: int           
+    work_type: str                   
+    working_hours_per_day: int       
+
+    criteria_json: str               
+    
+    status: str = Field(default="active")   
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    expires_at: Optional[datetime] = None
+    total_positions: int = Field(default=1)
+    filled_positions: int = Field(default=0)
+
+
+class JobMatch(SQLModel, table=True):
+    __tablename__ = "job_matches"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    listing_id: uuid.UUID = Field(foreign_key="job_listings.id", index=True)
+    phone_hash: str = Field(index=True)      
+
+    status: str = Field(default="pending")
+
+    matched_at: datetime = Field(default_factory=datetime.utcnow)
+    notified_at: Optional[datetime] = None
+    responded_at: Optional[datetime] = None
+    connected_at: Optional[datetime] = None
+    expires_at: Optional[datetime] = None    
+
+    worker_consent_given: bool = Field(default=False)
+    worker_consent_timestamp: Optional[datetime] = None
+
+    recruiter_contact_revealed: bool = Field(default=False)

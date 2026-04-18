@@ -9,7 +9,7 @@ export default function TestWSPilot() {
     const { sessionId, connectionState } = useEnterpriseSession("http://localhost:8000");
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white p-8">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-[#FAFAF9] text-[#1A1A2E] p-8">
             <h1 className="text-2xl font-bold mb-4">WebSocket Test Page</h1>
             
             <div className="mb-6 space-y-2 text-center">

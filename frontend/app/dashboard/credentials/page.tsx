@@ -41,7 +41,7 @@ export default function CredentialsPage() {
       <header className="mb-10 flex flex-col md:flex-row md:justify-between md:items-start gap-4">
         <div>
           <h1 className="text-3xl tracking-tight font-medium text-[#1A1A2E] flex items-center gap-3">
-            <Globe className="w-8 h-8 text-gray-500" /> Aggregated Credentials
+            <Globe className="w-8 h-8 text-[#6B7280]" /> Aggregated Credentials
           </h1>
           <p className="text-[#6B7280] mt-2 text-sm font-medium">Live data synced from your linked institutional nodes.</p>
         </div>
@@ -49,7 +49,7 @@ export default function CredentialsPage() {
         {/* Added QR Connect Button */}
         <button 
           onClick={() => setShowScanner(!showScanner)} 
-          className="px-4 py-2 bg-[#F9F7F4] border border-gray-200 rounded-xl hover:bg-gray-100 flex items-center gap-2 text-sm font-semibold transition-colors text-[#1A1A2E]"
+          className="px-4 py-2 bg-[#FAFAF9] border border-gray-200 rounded-xl hover:bg-gray-100 flex items-center gap-2 text-sm font-semibold transition-colors text-[#1A1A2E]"
         >
             <Scan className="w-4 h-4" /> {showScanner ? "Close Scanner" : "Connect via QR"}
         </button>
@@ -57,7 +57,7 @@ export default function CredentialsPage() {
 
       {/* Conditional Scanner Module */}
       {showScanner && (
-         <div className="mb-12 p-4 bg-zinc-950 border border-gray-200 rounded-3xl max-w-sm mx-auto shadow-2xl">
+         <div className="mb-12 p-4 bg-[#FAFAF9] border border-gray-100 rounded-3xl max-w-sm mx-auto shadow-2xl">
              <ScannerInterface onScanSuccess={handleScanSuccess} />
              <p className="mt-4 text-center text-xs text-[#6B7280]">Center the Enterprise QR code in the camera frame.</p>
          </div>
@@ -65,7 +65,7 @@ export default function CredentialsPage() {
 
       {/* Active Session Console */}
       {sessionId && (
-        <div className="mb-12 p-6 bg-white border border-gray-200 rounded-3xl flex flex-col gap-4 shadow-xl">
+        <div className="mb-12 p-6 bg-[#FAFAF9] border border-gray-200 rounded-3xl flex flex-col gap-4 shadow-xl">
             <div className="flex justify-between items-center border-b border-gray-200 pb-4">
                 <h3 className="font-semibold text-[#1A1A2E]">Active Inter-Node Connection</h3>
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold uppercase ${
@@ -80,8 +80,8 @@ export default function CredentialsPage() {
             
             {/* Display inbound requests passed from sendRequest in Hook 2 */}
             {incomingRequest && (
-                <div className="p-4 bg-[#F9F7F4] border border-gray-200 rounded-xl mt-2">
-                    <p className="text-xs text-gray-500 mb-2 uppercase tracking-wide">Inbound Enterprise Payload:</p>
+                <div className="p-4 bg-[#FAFAF9] border border-gray-200 rounded-xl mt-2">
+                    <p className="text-xs text-[#6B7280] mb-2 uppercase tracking-wide">Inbound Enterprise Payload:</p>
                     <pre className="text-xs text-green-400 overflow-x-auto custom-scrollbar">{JSON.stringify(incomingRequest, null, 2)}</pre>
                 </div>
             )}

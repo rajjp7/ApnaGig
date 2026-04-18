@@ -1,0 +1,72 @@
+{
+  "version": "2026-04",
+  "schemes": [
+    {
+      "id": "AB_PMJAY",
+      "name": "Ayushman Bharat PM Jan Arogya Yojana",
+      "benefit": "₹5 lakh annual health cover",
+      "ministry": "Ministry of Health & Family Welfare",
+      "rules": {
+        "requires_eshram": true,
+        "max_annual_income_inr": null,
+        "min_active_days": 0
+      },
+      "apply_url": "https://pmjay.gov.in",
+      "helpline": "14555"
+    },
+    {
+      "id": "PM_SVANIDHI",
+      "name": "PM Street Vendor's AtmaNirbhar Nidhi",
+      "benefit": "Collateral-free loan up to ₹50,000",
+      "ministry": "Ministry of Housing & Urban Affairs",
+      "rules": {
+        "requires_eshram": false,
+        "max_annual_income_inr": 120000,
+        "worker_categories": ["street_vendor", "platform_worker"],
+        "min_active_days": 0
+      },
+      "apply_url": "https://pmsvanidhi.mohua.gov.in",
+      "helpline": "1800-11-1979"
+    },
+    {
+      "id": "PMSBY",
+      "name": "Pradhan Mantri Suraksha Bima Yojana",
+      "benefit": "₹2 lakh accident insurance at ₹20/year",
+      "ministry": "Ministry of Finance",
+      "rules": {
+        "requires_eshram": true,
+        "min_age": 18,
+        "max_age": 70,
+        "requires_bank_account": true
+      },
+      "apply_url": "https://jansuraksha.gov.in",
+      "helpline": "1800-180-1111"
+    },
+    {
+      "id": "SOCIAL_SECURITY_90DAY",
+      "name": "Central Social Security Fund (Code on Social Security 2020)",
+      "benefit": "Life cover, health, maternity, old age protection",
+      "ministry": "Ministry of Labour & Employment",
+      "rules": {
+        "requires_eshram": true,
+        "single_platform_min_days": 90,
+        "multi_platform_min_days": 120
+      },
+      "apply_url": "https://eshram.gov.in",
+      "helpline": "14434"
+    },
+    {
+      "id": "PMJDY_OVERDRAFT",
+      "name": "PMJDY Overdraft Facility",
+      "benefit": "₹10,000 emergency credit, no collateral",
+      "ministry": "Ministry of Finance",
+      "rules": {
+        "requires_bank_account": true,
+        "min_account_active_months": 6,
+        "max_annual_income_inr": null
+      },
+      "apply_url": "https://pmjdy.gov.in",
+      "helpline": "1800-11-0001"
+    }
+  ]
+}

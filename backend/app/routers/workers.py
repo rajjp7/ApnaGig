@@ -4,10 +4,10 @@ from fastapi import APIRouter, HTTPException, Depends
 from sqlmodel import Session, select
 import uuid
 from pydantic import BaseModel
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from app.database import get_session
 from app.services.vc_signer import sign_vc
-from app.models.db_models import AuditLog, Worker
+from app.models.db_models import AuditLog, Worker, JobMatch, JobListing
 from app.services.crypto_service import hash_phone
 
 router = APIRouter(prefix="/workers", tags=["Worker Onboarding"])
@@ -34,6 +34,7 @@ class OnboardRequest(BaseModel):
     full_name: str
     address: str
     platforms: list[str]   
+    eshram_uan: str | None = None
 
 class OnboardResponse(BaseModel):
     verifiable_credential: dict
@@ -105,6 +106,8 @@ async def onboard_worker(
                 "note": "No mock data available for this platform"
             })
 
+    from app.services.eshram_service import mock_eshram_lookup
+
     # Build credential subject combining verified work data + personal identity
     credential_subject = {
         "personal_identity": {
@@ -120,6 +123,20 @@ async def onboard_worker(
         },
         "platforms": platform_data
     }
+
+    if request.eshram_uan:
+        eshram_data = mock_eshram_lookup(request.eshram_uan)
+        if eshram_data.get("verified"):
+            credential_subject["government_identity"] = {
+                "eshram_uan": eshram_data["uan"],
+                "worker_category": eshram_data["worker_category"],
+                "registration_status": eshram_data["registration_status"],
+                "aadhaar_seeded": eshram_data["aadhaar_seeded"],
+                "pmsby_insurance_cover_inr": eshram_data.get("pmsby_insurance", {}).get("cover_amount_inr", 200000),
+                "verification_source": "e-Shram National Database",
+                "verification_method": "UAN Format + Mock API",
+                "verified_at": datetime.utcnow().isoformat()
+            }
 
     # Sign the VC
     signed_vc = sign_vc(credential_subject, worker_did)
@@ -140,3 +157,174 @@ async def onboard_worker(
         verifiable_credential=signed_vc,
         message=f"Onboarded successfully. VC issued for {len(request.platforms)} platforms."
     )
+
+@router.post("/verify-uan")
+async def verify_eshram_uan(
+    uan: str,
+    session: Session = Depends(get_session)
+):
+    """
+    Validates and mock-verifies an e-Shram UAN.
+    """
+    from app.services.eshram_service import mock_eshram_lookup
+    result = mock_eshram_lookup(uan)
+    return result
+
+class OpenToWorkRequest(BaseModel):
+    phone_number: str
+    toggle: bool
+    consent_acknowledged: bool
+
+@router.post("/open-to-work")
+async def toggle_open_to_work(
+    req: OpenToWorkRequest,
+    session: Session = Depends(get_session)
+):
+    if req.toggle and not req.consent_acknowledged:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Consent not acknowledged. Worker must confirm the data usage "
+                "popup before enabling #OpenToWork."
+            )
+        )
+
+    phone_hash = hash_phone(req.phone_number)
+    now = datetime.now(timezone.utc)
+
+    worker = session.exec(select(Worker).where(Worker.phone_hash == phone_hash)).first()
+    if not worker:
+        raise HTTPException(404, "Worker not found. Please complete onboarding first.")
+
+    worker.open_to_work = req.toggle
+    worker.updated_at = now
+
+    if req.toggle:
+        worker.open_to_work_since = now
+        worker.open_to_work_consent_given = True
+        worker.open_to_work_consent_timestamp = now
+    else:
+        worker.open_to_work_since = None
+        worker.open_to_work_consent_given = False
+
+    session.add(worker)
+
+    import json
+    session.add(AuditLog(
+        phone_hash=phone_hash,
+        action=f"open_to_work_{'enabled' if req.toggle else 'disabled'}",
+        metadata_json=json.dumps({
+            "consent_acknowledged": req.consent_acknowledged,
+            "timestamp": now.isoformat()
+        })
+    ))
+    session.commit()
+
+    if req.toggle:
+        return {
+            "status": "enabled",
+            "message": "You are now #OpenToWork.",
+            "consent_recorded_at": now.isoformat(),
+            "you_can_turn_off_anytime": True
+        }
+    else:
+        return {
+            "status": "disabled",
+            "message": "You are no longer #OpenToWork."
+        }
+
+def _hours_until(dt) -> int:
+    if not dt:
+        return 48
+    delta = dt.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)
+    return max(0, int(delta.total_seconds() / 3600))
+
+@router.get("/my-listings/{phone_number}")
+async def get_worker_listings(
+    phone_number: str,
+    session: Session = Depends(get_session)
+):
+    phone_hash = hash_phone(phone_number)
+    matches = session.exec(
+        select(JobMatch).where(
+            JobMatch.phone_hash == phone_hash,
+            JobMatch.status == "pending"
+        )
+    ).all()
+
+    listings_for_worker = []
+    for match in matches:
+        listing = session.get(JobListing, match.listing_id)
+        if not listing: continue
+
+        listings_for_worker.append({
+            "match_id": str(match.id),
+            "job_title": listing.job_title,
+            "company_type": listing.recruiter_company,
+            "location": f"{listing.location_city}, {listing.location_state}",
+            "pay_range": f"₹{listing.pay_range_min_inr:,} \u2013 ₹{listing.pay_range_max_inr:,}/month",
+            "work_type": listing.work_type,
+            "working_hours": f"{listing.working_hours_per_day} hours/day",
+            "job_description": listing.job_description,
+            "expires_in_hours": _hours_until(match.expires_at),
+            "recruiter_contact": "Revealed only if you accept ✅",
+            "status": match.status
+        })
+    return {"pending_listings": listings_for_worker, "count": len(listings_for_worker)}
+
+class RespondToListingRequest(BaseModel):
+    phone_number: str
+    match_id: str
+    response: str
+
+@router.post("/respond-to-listing")
+async def respond_to_listing(
+    req: RespondToListingRequest,
+    session: Session = Depends(get_session)
+):
+    phone_hash = hash_phone(req.phone_number)
+    now = datetime.now(timezone.utc)
+
+    match = session.get(JobMatch, req.match_id)
+    if not match: raise HTTPException(404, "Listing not found.")
+    if match.phone_hash != phone_hash: raise HTTPException(403, "Not yours.")
+    if match.status != "pending": raise HTTPException(400, "Already responded.")
+    if match.expires_at and now > match.expires_at.replace(tzinfo=timezone.utc):
+        match.status = "expired"
+        session.commit()
+        raise HTTPException(400, "Expired.")
+
+    listing = session.get(JobListing, match.listing_id)
+
+    if req.response == "accept":
+        match.status = "accepted"
+        match.responded_at = now
+        match.connected_at = now
+        match.worker_consent_given = True
+        match.worker_consent_timestamp = now
+        match.recruiter_contact_revealed = True
+
+        listing.filled_positions += 1
+        if listing.filled_positions >= listing.total_positions:
+            listing.status = "filled"
+
+        import json
+        session.add(AuditLog(
+            phone_hash=phone_hash,
+            action="job_listing_accepted",
+            metadata_json=json.dumps({"match_id": req.match_id, "company": listing.recruiter_company})
+        ))
+        session.commit()
+
+        return {
+            "status": "connected",
+            "message": f"🎉 You accepted the {listing.job_title} role at {listing.recruiter_company}!",
+            "recruiter_contact": "recruiter@company.com / +91-XXXXXXXXXX"
+        }
+    elif req.response == "reject":
+        match.status = "rejected"
+        match.responded_at = now
+        session.commit()
+        return {"status": "rejected"}
+    else:
+         raise HTTPException(400, "Response must be 'accept' or 'reject'.")

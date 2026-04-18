@@ -13,9 +13,9 @@ export default function ConnectPlatformModal() {
   const [logs, setLogs] = useState<string[]>([]);
 
   const platforms = [
-    { name: "Zomato", url: "https://www.zomato.com", class: "bg-white border-gray-200 text-[#1A1A2E]" },
+    { name: "Zomato", url: "https://www.zomato.com", class: "bg-[#FAFAF9] border-gray-200 text-[#1A1A2E]" },
     { name: "Uber", url: "https://auth.uber.com/login", class: "bg-white border-zinc-200 text-black" },
-    { name: "Swiggy", url: "https://www.swiggy.com", class: "bg-[#F9F7F4] border-gray-200 text-[#1A1A2E]" }
+    { name: "Swiggy", url: "https://www.swiggy.com", class: "bg-[#FAFAF9] border-gray-200 text-[#1A1A2E]" }
   ];
 
   const handleConnect = async (platform: typeof platforms[0]) => {
@@ -58,20 +58,20 @@ export default function ConnectPlatformModal() {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F9F7F4] border border-gray-200 text-[#6B7280] hover:text-[#1A1A2E] hover:bg-gray-100 transition-colors text-sm font-medium"
+        className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FAFAF9] border border-gray-200 text-[#1A1A2E] hover:text-[#1A1A2E] hover:bg-gray-100 transition-colors text-sm font-medium"
       >
         <Link className="w-4 h-4" /> Link Data
       </button>
 
       <AnimatePresence>
         {isOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#FAFAF9]/80 backdrop-blur-md">
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="bg-white border border-gray-200 rounded-3xl p-8 max-w-md w-full relative"
+              className="bg-[#FAFAF9] border border-gray-200 rounded-3xl p-8 max-w-md w-full relative"
             >
               <button 
                 onClick={() => setIsOpen(false)}
@@ -108,10 +108,10 @@ export default function ConnectPlatformModal() {
                     transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
                     className="w-12 h-12 border border-gray-200 border-t-white rounded-full mb-8"
                   />
-                  <div className="w-full bg-[#F9F7F4] border border-gray-200 p-4 rounded-xl font-mono text-xs text-gray-500 h-32 flex flex-col justify-end space-y-2">
+                  <div className="w-full bg-[#FAFAF9] border border-gray-200 p-4 rounded-xl font-mono text-xs text-[#6B7280] h-32 flex flex-col justify-end space-y-2">
                     {logs.map((log, i) => (
                       <motion.div key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                        <span className="text-zinc-600 mr-2">→</span>{log}
+                        <span className="text-[#6B7280] mr-2">→</span>{log}
                       </motion.div>
                     ))}
                   </div>
@@ -131,7 +131,7 @@ export default function ConnectPlatformModal() {
                   <h3 className="text-lg font-medium text-[#1A1A2E]">Integration Successful</h3>
                   <button 
                     onClick={() => { setIsOpen(false); setTimeout(() => setConnected(false), 300); }}
-                    className="mt-8 px-8 py-2.5 rounded-full bg-[#F9F7F4] border border-gray-200 text-[#1A1A2E] hover:bg-gray-100 font-medium text-sm transition-all active:scale-[0.98]"
+                    className="mt-8 px-8 py-2.5 rounded-full bg-[#FAFAF9] border border-gray-200 text-[#1A1A2E] hover:bg-gray-100 font-medium text-sm transition-all active:scale-[0.98]"
                   >
                     Close Tunnel
                   </button>

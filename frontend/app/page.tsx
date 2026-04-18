@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Shield, ChevronRight, Verified, Link as LinkIcon, BarChart3, Database, ShieldCheck } from "lucide-react";
+import { 
+  Shield, ChevronRight, Database, ShieldCheck, User, BadgeCheck, Lock, 
+  Bike, Car, Wrench, Star, TrendingUp, Landmark, WifiOff, MessageSquare, 
+  Smartphone, Zap, CheckCircle2 
+} from "lucide-react";
+import { ApnaGigLogo } from "@/components/ui/Logo";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,13 +17,17 @@ export default function LandingPage() {
   useEffect(() => {
     if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
+      // Hero Animations
       gsap.fromTo(".fade-up", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power3.out" });
+      
+      // Scroll Animations
       gsap.utils.toArray<HTMLElement>(".scroll-up").forEach((el) => {
         gsap.fromTo(el, { y: 50, opacity: 0 }, {
           y: 0, opacity: 1, duration: 0.8, ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" }
         });
       });
+
       // Floating cards
       gsap.to(".float-1", { y: "-15px", duration: 3.5, yoyo: true, repeat: -1, ease: "sine.inOut" });
       gsap.to(".float-2", { y: "20px", duration: 4.2, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 0.5 });
@@ -32,66 +41,93 @@ export default function LandingPage() {
       
       {/* 1. HERO - Asymmetrical & Overflowing */}
       <section className="relative w-full max-w-[1440px] mx-auto min-h-[90vh] px-6 lg:px-12 pt-24 pb-32 flex flex-col lg:flex-row items-center border-b border-gray-200/60 mix-blend-multiply">
-        {/* Subtle dot matrix grid via a CSS class defined in globals.css */}
         <div className="absolute inset-0 z-0 dot-matrix opacity-[0.15]"></div>
 
         <div className="z-10 w-full lg:w-1/2 flex flex-col items-start pr-0 lg:pr-12 relative">
-           <div className="fade-up inline-block px-3 py-1 bg-[#0D6E6E]/10 border border-[#0D6E6E]/20 text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase rounded-sm mb-8">For Gig Workers</div>
+           <div className="fade-up inline-block px-3 py-1 bg-[#0D6E6E]/10 border border-[#0D6E6E]/20 text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase rounded-sm mb-8">Decentralized Infrastructure</div>
            <h1 className="fade-up text-[64px] md:text-[76px] lg:text-[88px] font-[800] leading-[1.05] tracking-[-0.04em] font-jakarta text-[#1A1A2E] mb-8">
-             Your Work.<br/>
-             <span className="ml-0 md:ml-[48px] text-transparent bg-clip-text bg-gradient-to-r from-[#0D6E6E] to-[#F5A623]">Your Future.</span>
+             Identity for<br/>
+             <span className="ml-0 md:ml-[48px] text-transparent bg-clip-text bg-gradient-to-r from-[#0D6E6E] to-[#F5A623]">gig workers.</span>
            </h1>
            <p className="fade-up text-xl text-[#6B7280] mb-12 max-w-lg leading-[1.6]">
-             Build a portable digital profile that banks, recruiters, and institutions verify instantly — powered entirely by your real gig work history.
+             Aggregate cross-platform ratings, verify credibility instantly with Zero-Knowledge Proofs, and unlock true financial independence.
            </p>
            <div className="fade-up flex flex-col sm:flex-row items-center gap-6 w-full">
              <Link href="/signup" className="w-full sm:w-auto px-10 py-5 bg-[#0D6E6E] text-white rounded-none hover:bg-[rgba(13,110,110,0.95)] shadow-card-hover transition-all duration-300 font-semibold text-lg flex items-center justify-center gap-3">
-               <span>Start Building Free</span>
+               <span>Initialize Vault</span>
                <ChevronRight className="w-5 h-5 opacity-70" />
              </Link>
-             <Link href="/how-it-works" className="w-full sm:w-auto text-[#1A1A2E] font-medium text-lg link-underline inline-block pb-1">
-               Read how it works
+             <Link href="/docs" className="w-full sm:w-auto text-[#1A1A2E] font-medium text-lg link-underline inline-block pb-1">
+               Read Documentation
              </Link>
+           </div>
+           
+           <div className="fade-up flex flex-wrap items-center gap-4 text-[11px] font-dm-mono text-[#6B7280] uppercase tracking-widest mt-12">
+             <span className="flex items-center gap-2"><Bike className="w-3.5 h-3.5" /> Food</span>
+             <span>•</span>
+             <span className="flex items-center gap-2"><Car className="w-3.5 h-3.5" /> Ride</span>
+             <span>•</span>
+             <span className="flex items-center gap-2"><Wrench className="w-3.5 h-3.5" /> Services</span>
            </div>
         </div>
 
-        {/* HERO MOCKUP (Clipping Right Edge) */}
+        {/* HERO MOCKUP: Decentralized Profile Card */}
         <div className="z-10 w-full lg:w-[60%] lg:absolute lg:right-[-10%] lg:top-[50%] lg:-translate-y-1/2 mt-16 lg:mt-0 relative fade-up">
-           <div className="w-[120%] lg:w-[1000px] h-[550px] bg-white rounded-l-[24px] border border-gray-200 shadow-2xl p-6 relative overflow-hidden flex flex-col gap-6">
-              {/* Fake UI Header */}
-              <div className="w-full border-b border-gray-100 pb-4 flex items-center justify-between">
-                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gray-100 rounded-[12px]"></div>
-                    <div className="flex flex-col gap-2">
-                       <div className="w-32 h-4 bg-gray-200 rounded-sm"></div>
-                       <div className="w-20 h-3 bg-gray-100 rounded-sm"></div>
+           <div className="w-[120%] lg:w-[1000px] h-[550px] bg-white rounded-l-[24px] border border-gray-200 shadow-2xl p-6 md:p-10 relative overflow-hidden flex flex-col gap-8">
+              
+              {/* Profile Header */}
+              <div className="w-full border-b border-gray-100 pb-6 flex items-center gap-6">
+                 <div className="relative w-20 h-20 rounded-[16px] bg-[#FAFAF9] border border-gray-200 flex items-center justify-center">
+                    <User className="w-8 h-8 text-[#0D6E6E]" />
+                    <div className="absolute -bottom-2 -right-2 bg-[#F5A623] text-white p-1 rounded-full shadow-soft">
+                      <BadgeCheck className="w-5 h-5" />
                     </div>
                  </div>
+                 <div className="flex flex-col gap-1">
+                    <span className="text-[#1A1A2E] font-bold font-dm-mono text-2xl tracking-tight">DID:6001...118</span>
+                    <span className="text-[#6B7280] text-sm font-medium flex items-center gap-1.5 uppercase tracking-wider">
+                      <Lock className="w-3.5 h-3.5" /> Immutable Profile
+                    </span>
+                 </div>
               </div>
-              <div className="w-full flex-1 flex gap-6">
-                 <div className="flex-1 bg-gray-50 rounded-[16px] border border-gray-100"></div>
-                 <div className="flex-1 bg-gray-50 rounded-[16px] border border-gray-100"></div>
-                 <div className="flex-1 bg-gray-50 rounded-[16px] border border-gray-100"></div>
+
+              {/* Aggregated Stats Grid */}
+              <div className="flex-1 w-full grid grid-cols-2 gap-4 lg:pr-[20%]">
+                 {[
+                   { icon: Bike, label: "Deliveries", val: "12.4k" },
+                   { icon: Car, label: "Rides", val: "3,892" },
+                   { icon: Wrench, label: "Tasks", val: "450+" },
+                   { icon: Star, label: "Rating", val: "4.9", sub: "/5" }
+                 ].map((stat, i) => (
+                   <div key={i} className="flex flex-col bg-[#FAFAF9] p-5 rounded-[16px] border border-gray-100">
+                     <div className="flex items-center gap-2 text-[#6B7280] text-xs uppercase tracking-widest mb-3">
+                       <stat.icon className="w-4 h-4 text-[#0D6E6E]" /> {stat.label}
+                     </div>
+                     <div className="text-3xl font-bold font-jakarta text-[#1A1A2E]">
+                       {stat.val}
+                       {stat.sub && <span className="text-lg text-[#6B7280] font-normal">{stat.sub}</span>}
+                     </div>
+                   </div>
+                 ))}
               </div>
-              <div className="w-full h-32 bg-gray-50 rounded-[16px] border border-gray-100"></div>
 
               {/* Floating Interactive Glass Cards */}
-              <div className="float-1 absolute top-20 -left-6 lg:-left-12 bg-glass border border-white/60 p-5 rounded-[16px] shadow-card-hover min-w-[200px] backdrop-blur-xl">
+              <div className="float-1 absolute top-12 -left-6 lg:-left-12 bg-white/80 border border-gray-200 p-5 rounded-[16px] shadow-card-hover min-w-[200px] backdrop-blur-xl">
                  <div className="flex items-center gap-2 mb-2">
                    <Shield className="w-4 h-4 text-[#22C55E]" />
-                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">Trust Score</span>
+                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">Trust Score Updated</span>
                  </div>
-                 <span className="font-dm-mono text-4xl font-bold text-[#1A1A2E] tabular-nums tracking-tighter">845</span>
+                 <span className="font-dm-mono text-4xl font-bold text-[#1A1A2E] flex items-center gap-2"><TrendingUp className="w-6 h-6 text-[#22C55E]" /> +45</span>
               </div>
 
-              <div className="float-2 absolute bottom-24 lg:left-6 bg-glass border border-white/60 p-5 rounded-[16px] shadow-card-hover min-w-[220px] backdrop-blur-xl flex flex-col">
-                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280] mb-2">Avg Income</div>
-                 <span className="font-dm-mono text-2xl font-bold text-[#1A1A2E] tabular-nums tracking-tighter shimmer">₹42,000/mo</span>
+              <div className="float-2 absolute bottom-20 lg:left-6 bg-white/80 border border-gray-200 p-5 rounded-[16px] shadow-card-hover min-w-[220px] backdrop-blur-xl flex flex-col">
+                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280] mb-2">Connected Platforms</div>
+                 <span className="font-dm-mono text-2xl font-bold text-[#1A1A2E] tracking-tighter">3 Verified Apps</span>
               </div>
               
-              <div className="float-3 hidden lg:flex absolute top-40 right-[25%] bg-glass border border-[#22C55E]/30 bg-[#22C55E]/5 p-4 rounded-[12px] shadow-soft items-center gap-3 backdrop-blur-xl">
-                 <div className="w-2 h-2 rounded-full bg-[#22C55E]"></div>
-                 <span className="font-dm-mono text-sm font-semibold text-[#1A1A2E]">Blockchain Verified</span>
+              <div className="float-3 hidden lg:flex absolute top-32 right-[25%] bg-white/80 border border-[#0D6E6E]/30 bg-[#0D6E6E]/5 p-4 rounded-[12px] shadow-soft items-center gap-3 backdrop-blur-xl">
+                 <div className="w-2 h-2 rounded-full bg-[#0D6E6E] animate-pulse"></div>
+                 <span className="font-dm-mono text-sm font-semibold text-[#1A1A2E]">ZKP Synced</span>
               </div>
            </div>
         </div>
@@ -114,116 +150,131 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. PROBLEM / SOLUTION EDITORIAL LAYOUT */}
+      {/* 3. INGESTION & FINANCE EDITORIAL LAYOUT */}
       <section className="w-full py-32 bg-[#FAFAF9]">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-12 flex flex-col gap-32">
            
+           {/* Data Ingestion */}
            <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24 scroll-up">
               <div className="w-full lg:w-1/2">
-                 <div className="w-full h-[400px] bg-gray-100 rounded-[20px] shadow-inner relative overflow-hidden flex relative items-center justify-center border border-gray-200">
+                 <div className="w-full h-[420px] bg-gray-100 rounded-[20px] shadow-inner relative overflow-hidden flex items-center justify-center border border-gray-200">
                     <Database className="w-32 h-32 text-gray-300 absolute" />
-                    <div className="w-64 h-32 bg-white shadow-soft rounded-[12px] z-10 p-6 flex flex-col border border-gray-100 rotate-[-4deg] glow-hover">
-                       <div className="w-1/2 h-3 bg-gray-100 rounded-sm mb-4"></div>
-                       <div className="w-full h-8 bg-gray-50 rounded-sm"></div>
-                    </div>
-                    <div className="w-64 h-32 bg-white shadow-soft rounded-[12px] z-10 p-6 flex flex-col border border-gray-100 rotate-[6deg] glow-hover absolute top-20 right-10 flex flex-col gap-4">
-                       <div className="w-1/3 h-3 bg-gray-100 rounded-sm"></div>
-                       <div className="w-3/4 h-8 bg-gray-50 rounded-sm"></div>
+                    <div className="w-64 bg-white shadow-soft rounded-[16px] z-10 p-8 flex flex-col border border-gray-100 rotate-[-2deg] glow-hover">
+                       <div className="flex items-center gap-3 mb-6">
+                         <div className="w-10 h-10 bg-red-500/10 rounded-lg flex items-center justify-center">
+                           <Bike className="w-5 h-5 text-red-500" />
+                         </div>
+                         <h4 className="font-bold text-[#1A1A2E]">Connect Zomato</h4>
+                       </div>
+                       <div className="w-full h-10 bg-gray-50 border border-gray-200 rounded-md mb-3 flex items-center px-3">
+                         <span className="text-xs font-dm-mono text-gray-400">partner_id / phone</span>
+                       </div>
+                       <div className="w-full h-10 bg-gray-50 border border-gray-200 rounded-md mb-6 flex items-center px-3">
+                         <span className="text-xs font-dm-mono text-gray-400">••••••••</span>
+                       </div>
+                       <div className="w-full py-3 bg-[#1A1A2E] text-white text-sm font-bold rounded-md text-center">Authenticate</div>
                     </div>
                  </div>
               </div>
               <div className="w-full lg:w-1/2 flex flex-col items-start text-left">
-                 <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4">The Fragmentation Problem</span>
+                 <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4">Data Ingestion</span>
                  <h2 className="text-[40px] md:text-[56px] font-[800] leading-[1.05] tracking-[-0.03em] font-jakarta text-[#1A1A2E] mb-6">
-                    Your data is scattered everywhere.
+                    Connect. Verify. Done.
                  </h2>
                  <p className="text-xl text-[#6B7280] leading-[1.6]">
-                    You work on Uber, Swiggy, and Upwork. But each platform holds your history in an isolated silo. When you need proof of income, nobody connects the dots.
+                    Link your existing gig platform accounts directly. We extract your reputation data and generate a cryptographically secure proof without storing your login credentials.
                  </p>
               </div>
            </div>
 
+           {/* Financial Inclusion */}
            <div className="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24 scroll-up">
               <div className="w-full lg:w-1/2">
-                 <div className="w-full h-[400px] bg-[#1A1A2E] rounded-[20px] shadow-2xl relative overflow-hidden flex items-center justify-center bg-noise">
+                 <div className="w-full h-[420px] bg-[#1A1A2E] rounded-[20px] shadow-2xl relative overflow-hidden flex items-center justify-center bg-noise">
                     <div className="w-full h-full absolute inset-0 mix-blend-overlay opacity-30" style={{ backgroundImage: "radial-gradient(circle at center, #0D6E6E 0%, transparent 60%)" }}></div>
-                    <div className="w-72 h-80 bg-white/5 border border-white/10 rounded-[16px] backdrop-blur-md p-8 flex flex-col gap-6 z-10 glow-hover">
-                       <div className="flex items-center gap-4 border-b border-white/10 pb-6">
-                          <ShieldCheck className="w-8 h-8 text-[#F5A623]" />
+                    <div className="w-[300px] bg-white/5 border border-white/10 rounded-[16px] backdrop-blur-md p-8 flex flex-col z-10 glow-hover">
+                       <div className="flex items-center gap-4 border-b border-white/10 pb-6 mb-6">
+                          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <Landmark className="w-5 h-5 text-black" />
+                          </div>
                           <div className="flex flex-col">
-                             <span className="text-white font-bold font-jakarta text-xl">Identity Unified</span>
-                             <span className="text-white/50 text-[11px] uppercase tracking-widest">Bank Verification</span>
+                             <span className="text-white font-bold font-jakarta text-lg">HDFC Micro-Finance</span>
+                             <span className="text-white/50 text-[10px] uppercase tracking-widest">Partner Integration</span>
                           </div>
                        </div>
-                       <div className="flex-1 flex flex-col gap-4 justify-center">
-                          <div className="w-full h-12 bg-white/5 rounded-sm flex items-center px-4">
-                             <div className="w-4 h-4 rounded-full bg-[#22C55E] mr-3"></div>
-                             <div className="w-1/2 h-2 bg-white/20 rounded-full"></div>
-                          </div>
+                       <div className="mb-6">
+                         <div className="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Pre-Approved Credit</div>
+                         <div className="text-4xl font-dm-mono text-[#F5A623] font-bold">₹50,000</div>
+                       </div>
+                       <div className="flex justify-between items-center py-3 border-t border-white/10">
+                         <span className="text-sm text-gray-400">Interest Rate</span>
+                         <span className="text-sm text-white font-medium">11.5% p.a.</span>
+                       </div>
+                       <div className="flex justify-between items-center py-3 border-t border-white/10">
+                         <span className="text-sm text-gray-400">Eligibility</span>
+                         <span className="text-sm text-[#22C55E] font-medium flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> ZKP Verified</span>
                        </div>
                     </div>
                  </div>
               </div>
               <div className="w-full lg:w-1/2 flex flex-col items-start text-left">
-                 <span className="inline-block text-[#F5A623] font-bold text-[11px] tracking-widest uppercase mb-4">The Solution</span>
+                 <span className="inline-block text-[#F5A623] font-bold text-[11px] tracking-widest uppercase mb-4">Financial Access</span>
                  <h2 className="text-[40px] md:text-[56px] font-[800] leading-[1.05] tracking-[-0.03em] font-jakarta text-[#1A1A2E] mb-6">
-                    A single truth, owned completely by you.
+                    Turn reputation into capital.
                  </h2>
-                 <p className="text-xl text-[#6B7280] leading-[1.6]">
-                    ApnaGig aggregates your cross-platform presence into zero-knowledge verifiable credentials. Banks trust the math, you keep your raw data out of plain sight.
+                 <p className="text-xl text-[#6B7280] leading-[1.6] mb-8">
+                    Gig workers are often invisible to traditional banks due to a lack of formal CIBIL scores. By aggregating and verifying your cross-platform work history, we generate a decentralized Trust Score that unlocks micro-loans instantly.
                  </p>
+                 <div className="flex items-center gap-4 text-sm font-medium text-[#1A1A2E]">
+                   <span className="flex items-center gap-2 bg-gray-100 border border-gray-200 px-4 py-2 rounded-sm cursor-default"><CheckCircle2 className="w-4 h-4 text-[#0D6E6E]" /> Zero Collateral</span>
+                   <span className="flex items-center gap-2 bg-gray-100 border border-gray-200 px-4 py-2 rounded-sm cursor-default"><CheckCircle2 className="w-4 h-4 text-[#0D6E6E]" /> Algorithmic Approval</span>
+                 </div>
               </div>
            </div>
 
         </div>
       </section>
 
-      {/* 4. ASYMMETRICAL TESTIMONIALS */}
+      {/* 4. ASYMMETRICAL PROTOCOL FLOW / CORE */}
       <section className="w-full py-32 bg-white border-y border-gray-200/60 overflow-hidden">
          <div className="max-w-[1200px] mx-auto px-6 lg:px-12 flex flex-col items-center">
-            <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4 scroll-up">Social Proof</span>
+            <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4 scroll-up">Core Architecture</span>
             <h2 className="text-[40px] md:text-[56px] font-[800] leading-[1.05] tracking-[-0.03em] font-jakarta text-[#1A1A2E] text-center mb-24 scroll-up">
-               Trusted by thousands.
+               Built for scale.<br/>Designed for privacy.
             </h2>
             
-            <div className="flex flex-col md:flex-row items-center justify-center gap-0 lg:-gap-8">
-               <div className="z-10 bg-[#FAFAF9] border border-gray-200 shadow-soft p-10 lg:p-12 w-full lg:w-[450px] rotate-[-2deg] glow-hover scroll-up mb-8 lg:mb-0 lg:-mr-12">
-                  <p className="font-ss01 text-xl lg:text-2xl text-[#1A1A2E] font-medium leading-[1.5] mb-8">
-                     "Finally got my first big vehicle loan approved because I could seamlessly prove my 3-year Swiggy consistency direct to the bank."
-                  </p>
-                  <div className="flex items-center gap-4">
-                     <div className="w-12 h-12 bg-gray-200 rounded-sm"></div>
-                     <div className="flex flex-col">
-                        <span className="font-bold text-[#1A1A2E]">Ravi S.</span>
-                        <span className="text-[12px] text-[#6B7280]">Delivery Partner, Bangalore</span>
-                     </div>
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8 lg:-gap-4">
+               {/* Card 1 */}
+               <div className="z-10 bg-[#FAFAF9] border border-gray-200 shadow-soft p-10 lg:p-12 w-full lg:w-[400px] rotate-[-2deg] glow-hover scroll-up lg:-mr-8">
+                  <div className="w-12 h-12 bg-[#0D6E6E]/10 flex items-center justify-center rounded-sm mb-6">
+                    <Lock className="w-6 h-6 text-[#0D6E6E]" />
                   </div>
+                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Privacy Tech</h4>
+                  <p className="font-ss01 text-lg text-[#6B7280] leading-[1.5]">
+                     Federated Learning & ZKP ensures platforms authenticate data without seeing raw inputs.
+                  </p>
                </div>
 
-               <div className="z-20 bg-white border border-gray-200 border-l-[3px] border-l-[#F5A623] shadow-card-hover p-10 lg:p-12 w-full lg:w-[480px] rotate-[0deg] glow-hover scroll-up mb-8 lg:mb-0 lg:-mt-12">
-                  <p className="font-ss01 text-xl lg:text-2xl text-[#1A1A2E] font-medium leading-[1.5] mb-8">
-                     "The ability to aggregate Upwork contracts and Fiverr income into one PDF that is cryptographically verified is an utter game changer for freelancers."
-                  </p>
-                  <div className="flex items-center gap-4">
-                     <div className="w-12 h-12 bg-gray-200 rounded-sm"></div>
-                     <div className="flex flex-col">
-                        <span className="font-bold text-[#1A1A2E]">Anita W.</span>
-                        <span className="text-[12px] text-[#6B7280]">Independent Developer</span>
-                     </div>
+               {/* Card 2 */}
+               <div className="z-20 bg-white border border-gray-200 border-l-[3px] border-l-[#F5A623] shadow-card-hover p-10 lg:p-12 w-full lg:w-[420px] rotate-[0deg] glow-hover scroll-up lg:-mt-12">
+                  <div className="w-12 h-12 bg-[#F5A623]/10 flex items-center justify-center rounded-sm mb-6">
+                    <WifiOff className="w-6 h-6 text-[#F5A623]" />
                   </div>
+                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Offline Ready</h4>
+                  <p className="font-ss01 text-lg text-[#6B7280] leading-[1.5]">
+                     Low-bandwidth syncing optimized for tier-2/3 city operations and poor network areas.
+                  </p>
                </div>
 
-               <div className="z-10 bg-[#FAFAF9] border border-gray-200 shadow-soft p-10 lg:p-12 w-full lg:w-[450px] rotate-[1.5deg] glow-hover scroll-up lg:-ml-12">
-                  <p className="font-ss01 text-xl lg:text-2xl text-[#1A1A2E] font-medium leading-[1.5] mb-8">
-                     "I use the WhatsApp integration to securely share my trust score credential with private clients before signing big home repair contracts."
-                  </p>
-                  <div className="flex items-center gap-4">
-                     <div className="w-12 h-12 bg-gray-200 rounded-sm"></div>
-                     <div className="flex flex-col">
-                        <span className="font-bold text-[#1A1A2E]">Suresh P.</span>
-                        <span className="text-[12px] text-[#6B7280]">Urban Company Pro</span>
-                     </div>
+               {/* Card 3 */}
+               <div className="z-10 bg-[#FAFAF9] border border-gray-200 shadow-soft p-10 lg:p-12 w-full lg:w-[400px] rotate-[1.5deg] glow-hover scroll-up lg:-ml-8">
+                  <div className="w-12 h-12 bg-[#1A1A2E]/5 flex items-center justify-center rounded-sm mb-6">
+                    <MessageSquare className="w-6 h-6 text-[#1A1A2E]" />
                   </div>
+                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Messaging API</h4>
+                  <p className="font-ss01 text-lg text-[#6B7280] leading-[1.5]">
+                     Native WhatsApp bot integration allows workers to manage credentials seamlessly.
+                  </p>
                </div>
             </div>
          </div>
@@ -232,14 +283,30 @@ export default function LandingPage() {
       {/* 5. GIGANTIC CTA */}
       <section className="relative w-full min-h-[500px] lg:min-h-[600px] flex items-center justify-center bg-[#FAFAF9] overflow-hidden border-b border-gray-200">
          <div className="max-w-[1000px] mx-auto text-center px-6 flex flex-col items-center relative z-10 scroll-up">
-            <h2 className="text-[64px] md:text-[80px] lg:text-[104px] font-[800] leading-[1.0] tracking-[-0.05em] font-jakarta text-[#1A1A2E] mb-12">
-               Take back<br/>your power.
+            <h2 className="text-[64px] md:text-[80px] lg:text-[104px] font-[800] leading-[1.0] tracking-[-0.05em] font-jakarta text-[#1A1A2E] mb-6">
+               Scale the<br/>unorganized sector.
             </h2>
+            <p className="text-xl text-[#6B7280] max-w-2xl mb-12">
+              Interoperable, secure, and designed for national impact. Connect your ecosystem today.
+            </p>
             <div className="relative group">
                <div className="absolute -inset-4 bg-[#F5A623] opacity-[0.15] blur-[40px] group-hover:opacity-[0.25] transition-opacity duration-500 rounded-full"></div>
-               <Link href="/signup" className="relative px-12 py-6 bg-[#1A1A2E] text-white border border-[#1A1A2E] rounded-none hover:bg-white hover:text-[#1A1A2E] transition-all duration-300 font-bold text-xl tracking-tight shadow-card-hover inline-block">
-                  Build Your Free Profile
+               <Link href="/demo" className="relative px-12 py-6 bg-[#1A1A2E] text-white border border-[#1A1A2E] rounded-none hover:bg-white hover:text-[#1A1A2E] transition-all duration-300 font-bold text-xl tracking-tight shadow-card-hover flex items-center gap-3">
+                 Access Prototype
+                 <ChevronRight className="w-6 h-6" />
                </Link>
+            </div>
+            
+            <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-4 text-xs font-dm-mono text-gray-500 uppercase tracking-widest">
+              <span>Decentralized Infrastructure</span>
+              <span className="hidden md:block text-gray-300">•</span>
+              <div className="flex items-center gap-3 text-gray-400">
+                <span className="hover:text-[#1A1A2E] transition-colors cursor-pointer">ISACA</span>
+                <span className="text-gray-300">×</span>
+                <span className="hover:text-[#1A1A2E] transition-colors cursor-pointer">ACM SIGAI</span>
+                <span className="text-gray-300">×</span>
+                <span className="hover:text-[#1A1A2E] transition-colors cursor-pointer">NSDC</span>
+              </div>
             </div>
          </div>
       </section>
@@ -255,7 +322,7 @@ export default function LandingPage() {
             <div className="col-span-2">
                <Link href="/" className="flex items-center gap-3 mb-6 opacity-90 hover:opacity-100 transition-opacity">
                   <div className="w-10 h-10 flex items-center justify-center bg-[#0D6E6E] rounded-sm">
-                     <ShieldCheck className="w-5 h-5 text-white" />
+                     <ApnaGigLogo size={28} className="text-white" />
                   </div>
                   <span className="font-[800] font-ss01 text-2xl tracking-tight text-white font-jakarta">ApnaGig</span>
                </Link>
@@ -265,26 +332,26 @@ export default function LandingPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-               <h4 className="font-bold font-jakarta mb-4 text-[#FAFAF9] tracking-widest text-[#0D6E6E] text-[11px] uppercase">Product</h4>
-               <Link href="/how-it-works" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">For Workers</Link>
-               <Link href="/features" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Trust Score</Link>
+               <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Product</h4>
+               <Link href="/docs" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Documentation</Link>
+               <Link href="/vault" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Identity Vault</Link>
             </div>
 
             <div className="flex flex-col gap-4">
-               <h4 className="font-bold font-jakarta mb-4 text-[#FAFAF9] tracking-widest text-[#0D6E6E] text-[11px] uppercase">Business</h4>
+               <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Ecosystem</h4>
                <Link href="/banks" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Bank Underwriting</Link>
-               <Link href="/recruiters" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Recruiter Match</Link>
+               <Link href="/platforms" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Platform Partners</Link>
             </div>
 
             <div className="flex flex-col gap-4">
-               <h4 className="font-bold font-jakarta mb-4 text-[#FAFAF9] tracking-widest text-[#0D6E6E] text-[11px] uppercase">Legal</h4>
-               <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Privacy Terms</Link>
-               <Link href="/terms" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Service Terms</Link>
+               <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Legal</h4>
+               <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">ZKP Privacy Model</Link>
+               <Link href="/terms" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Protocol Terms</Link>
             </div>
          </div>
 
          <div className="max-w-[1440px] w-full pt-8 border-t border-[rgba(255,255,255,0.08)] flex justify-between gap-4 text-[13px] text-gray-500 relative z-10">
-            <p>© {new Date().getFullYear()} ApnaGig Network Inc. All rights reversed.</p>
+            <p>© {new Date().getFullYear()} ApnaGig. All rights reserved.</p>
          </div>
       </footer>
     </main>

@@ -37,7 +37,7 @@ export default function LowLiteracyToggle() {
       <button 
         onClick={toggleAndSpeak}
         className={`px-4 py-2.5 flex items-center gap-2 rounded-full border transition-all text-xs font-semibold tracking-wider ${
-          enabled ? "bg-white border-white text-black" : "bg-white border-gray-200 text-gray-500 hover:text-[#1A1A2E]"
+          enabled ? "bg-white border-white text-black" : "bg-[#FAFAF9] border-gray-200 text-[#6B7280] hover:text-[#1A1A2E]"
         }`}
       >
         {enabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -50,7 +50,7 @@ export default function LowLiteracyToggle() {
         .low-literacy-mode p, .low-literacy-mode span { font-size: 1.25rem !important; line-height: 1.8 !important; }
         .low-literacy-mode h1, .low-literacy-mode h2, .low-literacy-mode h3 { font-size: 2.5rem !important; text-transform: uppercase; }
         .low-literacy-mode svg { transform: scale(1.5); }
-        .low-literacy-mode .text-[#6B7280], .low-literacy-mode .text-zinc-600 { color: #d4d4d8 !important; }
+        .low-literacy-mode .text-[#6B7280], .low-literacy-mode .text-[#6B7280] { color: #d4d4d8 !important; }
       `}} />
     </>
   );
