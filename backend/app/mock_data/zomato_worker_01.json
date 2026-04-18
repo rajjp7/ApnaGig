@@ -3,6 +3,7 @@
   "worker_id": "ZMT_DEMO_001",
   "account_status": "Active",
   "onboarding_date": "2024-01-15",
+  "months_active": 28,
   "performance": {
     "total_trips": 1850,
     "average_rating": 4.9,

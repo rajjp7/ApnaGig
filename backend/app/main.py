@@ -35,7 +35,7 @@ app.include_router(workers.router)
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-    print("✅ Database tables created")
+    print("[OK] Database tables created")
 
 
 @app.get("/health")

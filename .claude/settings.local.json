@@ -1,7 +1,12 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python *)"
+      "Bash(python *)",
+      "Bash(.venv/Scripts/python main.py)",
+      "Read(//c/Users/risha/.claude/projects/C--Users-risha-repos-TheDiddlers-Syn3rgy-PratyushVed/memory//**)",
+      "Read(//c/Users/risha/.claude/projects/C--Users-risha-repos-TheDiddlers-Syn3rgy-PratyushVed/memory/**)",
+      "Bash(.venv/Scripts/python -c ' *)",
+      "Bash(.venv/Scripts/python *)"
     ]
   }
 }
