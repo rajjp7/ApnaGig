@@ -1,0 +1,17 @@
+{
+  "platform": "Zomato",
+  "worker_id": "ZMT_DEMO_001",
+  "account_status": "Active",
+  "onboarding_date": "2024-01-15",
+  "performance": {
+    "total_trips": 1850,
+    "average_rating": 4.9,
+    "completion_rate_percentage": 98.5
+  },
+  "financials": {
+    "average_monthly_earnings_inr": 14000,
+    "last_30_days_earnings_inr": 15200,
+    "total_lifetime_earnings_inr": 392000
+  },
+  "skills": ["navigation", "food_handling", "customer_communication"]
+}

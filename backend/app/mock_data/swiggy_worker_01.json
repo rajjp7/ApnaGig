@@ -1,0 +1,17 @@
+{
+  "platform": "Swiggy",
+  "worker_id": "SWG_DEMO_001",
+  "account_status": "Active",
+  "onboarding_date": "2024-05-22",
+  "performance": {
+    "total_trips": 1390,
+    "average_rating": 4.7,
+    "completion_rate_percentage": 96.0
+  },
+  "financials": {
+    "average_monthly_earnings_inr": 10500,
+    "last_30_days_earnings_inr": 9800,
+    "total_lifetime_earnings_inr": 115500
+  },
+  "skills": ["navigation", "time_management"]
+}
