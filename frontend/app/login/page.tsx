@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault();
     if (role === "worker") {
       toast.success("Authentication Validated", { description: "ZKP Vault decrypted successfully. Initializing workspace..." });
-      setTimeout(() => router.push('/dashboard'), 1800);
+      setTimeout(() => router.push('/dashboard/verify'), 1800);
     } else {
       toast.success("Institutional Access Granted", { description: "Enterprise Recruiter Node active." });
       setTimeout(() => router.push('/recruiter-dashboard'), 1800);

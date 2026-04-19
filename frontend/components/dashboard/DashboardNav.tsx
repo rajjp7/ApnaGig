@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cpu, Globe, QrCode, Sparkles, Building2, ShieldPlus, LayoutDashboard } from "lucide-react";
+import { Cpu, QrCode, Building2, ShieldPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function DashboardNav() {
   const pathname = usePathname();
 
   const tabs = [
-    { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Credentials", href: "/dashboard/credentials", icon: Globe },
     { name: "Verify", href: "/dashboard/verify", icon: QrCode },
     { name: "Trust Score", href: "/dashboard/trust-score", icon: Cpu },
     { name: "Matches", href: "/dashboard/matches", icon: Building2 },
@@ -22,9 +20,7 @@ export default function DashboardNav() {
       <div className="container mx-auto px-4 md:px-12">
         <div className="flex gap-1 overflow-x-auto scrollbar-hide py-3 mask-edge">
           {tabs.map((tab) => {
-            const isActive = tab.href === "/dashboard" 
-              ? pathname === "/dashboard" 
-              : pathname.startsWith(tab.href);
+            const isActive = pathname.startsWith(tab.href);
 
             return (
               <Link 

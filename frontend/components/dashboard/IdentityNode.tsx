@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { DollarSign, Star, Clock, Rocket, CalendarDays } from "lucide-react";
+import { IndianRupee, Star, Clock, Rocket, CalendarDays } from "lucide-react";
 import { useIdentityData } from "@/lib/useIdentityData";
 
 export default function IdentityNode() {
@@ -10,7 +10,7 @@ export default function IdentityNode() {
 
   const stats = [
     { label: "Lifetime Trips", value: `${data.aggregated_stats?.lifetime_trips || 0}`, icon: Rocket },
-    { label: "Verified Income", value: `₹${data.aggregated_stats?.total_income || 0}`, icon: DollarSign },
+    { label: "Verified Income", value: `₹${data.aggregated_stats?.total_income || 0}`, icon: IndianRupee },
     { label: "Global Rating", value: `${data.aggregated_stats?.global_rating || 0} / 5`, icon: Star },
     { label: "Months Active", value: `${data.aggregated_stats?.months_active || 0}`, icon: CalendarDays },
   ];

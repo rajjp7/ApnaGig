@@ -1,5 +1,5 @@
 "use client";
-import { Shield, Banknote, Lock, MessageSquare, Briefcase, LineChart } from "lucide-react";
+import { Shield, Banknote, Lock, MessageSquare, Briefcase } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
@@ -32,7 +32,7 @@ export default function Features() {
                      Powering true <br/>
                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0D6E6E] to-[#F5A623]">flexibility.</span>
                   </h1>
-                  <p className="text-gray-400 text-xl max-w-xl leading-[1.6]">Explore the rich capabilities ApnaGig provides to verify, protect, and leverage your gig identity.</p>
+                  <p className="text-gray-400 text-xl max-w-xl leading-[1.6]">What ApnaGig helps you carry every day: a fair trust score, proof of income, and control over who sees what.</p>
                </div>
 
                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -44,19 +44,19 @@ export default function Features() {
                         <div className="w-14 h-14 bg-white/10 rounded-[12px] flex items-center justify-center mb-6">
                            <Shield className="w-7 h-7 text-white" />
                         </div>
-                        <h3 className="text-3xl font-bold font-jakarta text-white mb-4 tracking-tight">Dynamic Trust Score</h3>
+                        <h3 className="text-3xl font-bold font-jakarta text-white mb-4 tracking-tight">Trust score that grows with you</h3>
                         <p className="text-gray-400 text-lg leading-relaxed">
-                           An instantly generated, bank-grade credibility rating based on real gig volume, platform ratings, and verified income streams.
+                           Your name, phone, linked apps, bank check, and safety signals combine into one easy score—so lenders and recruiters see the full picture, not just one app.
                         </p>
                      </div>
                      <div className="w-[200px] shrink-0 bg-black/40 rounded-[16px] border border-white/10 flex flex-col items-center justify-center p-6 z-10 shadow-inner">
-                        <span className="uppercase text-[#6B7280] text-[10px] tracking-widest font-bold mb-2">Live Rating</span>
+                        <span className="uppercase text-[#6B7280] text-[10px] tracking-widest font-bold mb-2">Example</span>
                         <div className="relative w-32 h-32 flex items-center justify-center">
                            <svg className="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 100 100">
                              <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="6" />
-                             <circle cx="50" cy="50" r="45" fill="none" stroke="#22C55E" strokeWidth="6" strokeDasharray="283" strokeDashoffset="80" strokeLinecap="round" className="opacity-80" />
+                             <circle cx="50" cy="50" r="45" fill="none" stroke="#22C55E" strokeWidth="6" strokeDasharray="283" strokeDashoffset="85" strokeLinecap="round" className="opacity-80" />
                            </svg>
-                           <span className="font-dm-mono text-3xl font-bold tabular-nums">845</span>
+                           <span className="font-dm-mono text-3xl font-bold tabular-nums">72</span>
                         </div>
                      </div>
                   </div>
@@ -67,8 +67,8 @@ export default function Features() {
                         <Banknote className="w-6 h-6 text-white" />
                      </div>
                      <div>
-                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">Income Proof</h3>
-                        <p className="text-gray-400 text-base leading-relaxed">Verified income statements that partner banking pipelines trust implicitly.</p>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">Income proof</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">Show steady earnings from your apps—or add a bank check—so loans and rentals do not depend only on a salary slip.</p>
                      </div>
                   </div>
 
@@ -77,8 +77,8 @@ export default function Features() {
                         <Lock className="w-6 h-6 text-white" />
                      </div>
                      <div>
-                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">ZKP Privacy</h3>
-                        <p className="text-gray-400 text-base leading-relaxed">Share proofs independently without exposing raw login identifiers to anyone.</p>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">Share only what is needed</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">When a bank or employer verifies you, they see proof your work is real—not a dump of every personal detail.</p>
                      </div>
                   </div>
 
@@ -87,8 +87,8 @@ export default function Features() {
                         <MessageSquare className="w-6 h-6 text-white" />
                      </div>
                      <div>
-                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">WhatsApp Synced</h3>
-                        <p className="text-gray-400 text-base leading-relaxed">Deploy secure PDF credentials to agents natively via WhatsApp links.</p>
+                        <h3 className="text-2xl font-bold font-jakarta text-white mb-3">Sign up on Telegram</h3>
+                        <p className="text-gray-400 text-base leading-relaxed">No laptop? Chat with our GigID bot on Telegram and complete the same steps as on the website.</p>
                      </div>
                   </div>
 
@@ -98,7 +98,7 @@ export default function Features() {
                      </div>
                      <div>
                         <h3 className="text-2xl font-bold font-jakarta text-white mb-3">#OpenToWork</h3>
-                        <p className="text-gray-400 text-base leading-relaxed">Toggle visibility and instantly surface your verified profile to recruiters.</p>
+                        <p className="text-gray-400 text-base leading-relaxed">Turn visibility on when you want recruiters to find you—with clear consent, and turn it off when you need privacy.</p>
                      </div>
                   </div>
 

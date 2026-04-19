@@ -71,7 +71,7 @@ export default function OpenToWorkToggle() {
         <div className="absolute top-0 right-0 w-32 h-32 bg-[#0D6E6E] opacity-[0.02] blur-[40px] rounded-full pointer-events-none group-hover:opacity-[0.05] transition-opacity duration-700" />
         <div className="flex items-center gap-5">
           <div className={cn("p-3 rounded-full border transition-all duration-300 relative z-10", isOpen ? "bg-[#0D6E6E] border-[#fef08a] shadow-[0_0_15px_rgba(254,240,138,0.2)]" : "bg-[#FAFAF9] border-gray-200")}>
-            {isOpen ? <Globe className="w-5 h-5 text-black" /> : <Lock className="w-5 h-5 text-[#6B7280]" />}
+            {isOpen ? <Globe className="w-5 h-5 text-white" /> : <Lock className="w-5 h-5 text-[#6B7280]" />}
           </div>
           <div className="relative z-10 break-all pr-4">
             <h3 className="text-[#1A1A2E] font-medium text-lg flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function OpenToWorkToggle() {
                 <button 
                   onClick={() => toggleStatus(true, true)}
                   disabled={loading}
-                  className="flex-1 py-3 px-4 rounded-xl font-medium text-black bg-[#0D6E6E] hover:bg-white transition-colors flex items-center justify-center gap-2 hover:shadow-[0_0_15px_rgba(254,240,138,0.3)] disabled:opacity-50"
+                  className="flex-1 py-3 px-4 rounded-xl font-medium text-white bg-[#0D6E6E] hover:bg-[#0a5252] transition-colors flex items-center justify-center gap-2 hover:shadow-[0_0_15px_rgba(254,240,138,0.3)] disabled:opacity-50"
                 >
                   {loading ? "Approving..." : "Yes, I'm in"}
                 </button>

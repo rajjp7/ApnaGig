@@ -44,21 +44,21 @@ export default function LandingPage() {
         <div className="absolute inset-0 z-0 dot-matrix opacity-[0.15]"></div>
 
         <div className="z-10 w-full lg:w-1/2 flex flex-col items-start pr-0 lg:pr-12 relative">
-           <div className="fade-up inline-block px-3 py-1 bg-[#0D6E6E]/10 border border-[#0D6E6E]/20 text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase rounded-sm mb-8">Decentralized Infrastructure</div>
+           <div className="fade-up inline-block px-3 py-1 bg-[#0D6E6E]/10 border border-[#0D6E6E]/20 text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase rounded-sm mb-8">For India&apos;s gig workers</div>
            <h1 className="fade-up text-[64px] md:text-[76px] lg:text-[88px] font-[800] leading-[1.05] tracking-[-0.04em] font-jakarta text-[#1A1A2E] mb-8">
              Identity for<br/>
              <span className="ml-0 md:ml-[48px] text-transparent bg-clip-text bg-gradient-to-r from-[#0D6E6E] to-[#F5A623]">gig workers.</span>
            </h1>
            <p className="fade-up text-xl text-[#6B7280] mb-12 max-w-lg leading-[1.6]">
-             Aggregate cross-platform ratings, verify credibility instantly with Zero-Knowledge Proofs, and unlock true financial independence.
+             One place for your delivery runs, rides, and freelance work, so you can show banks and employers the reputation you already earned, without repeating your story everywhere.
            </p>
            <div className="fade-up flex flex-col sm:flex-row items-center gap-6 w-full">
              <Link href="/signup" className="w-full sm:w-auto px-10 py-5 bg-[#0D6E6E] text-white rounded-none hover:bg-[rgba(13,110,110,0.95)] shadow-card-hover transition-all duration-300 font-semibold text-lg flex items-center justify-center gap-3">
                <span>Initialize Vault</span>
                <ChevronRight className="w-5 h-5 opacity-70" />
              </Link>
-             <Link href="/docs" className="w-full sm:w-auto text-[#1A1A2E] font-medium text-lg link-underline inline-block pb-1">
-               Read Documentation
+             <Link href="/how-it-works" className="w-full sm:w-auto text-[#1A1A2E] font-medium text-lg link-underline inline-block pb-1">
+               How it works
              </Link>
            </div>
            
@@ -137,10 +137,10 @@ export default function LandingPage() {
       <section className="w-full bg-[#0D6E6E] text-white py-16 border-y border-[rgba(255,255,255,0.08)] bg-noise relative">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-2 lg:grid-cols-4 gap-y-12">
            {[
-             { num: "3.2M", label: "VERIFIED GIGS" },
-             { num: "₹180Cr", label: "INCOME PROVEN" },
-             { num: "4.8", label: "AVG PLATFORM RATING" },
-             { num: "12+", label: "PLATFORMS INTEGRATED" }
+             { num: "11k+", label: "TRIPS & TASKS (DEMO PROFILE)" },
+             { num: "₹2.2L+", label: "MONTHLY EARNINGS SHOWN (DEMO)" },
+             { num: "4.7+", label: "TYPICAL RATING" },
+             { num: "10+", label: "APP TYPES SUPPORTED" }
            ].map((stat, i) => (
              <div key={i} className={`flex flex-col items-start scroll-up ${i !== 0 ? 'lg:pl-12 lg:border-l lg:border-white/10' : ''}`}>
                 <span className="font-dm-mono text-[56px] lg:text-[72px] font-bold tabular-nums leading-none tracking-tight">{stat.num}</span>
@@ -177,12 +177,12 @@ export default function LandingPage() {
                  </div>
               </div>
               <div className="w-full lg:w-1/2 flex flex-col items-start text-left">
-                 <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4">Data Ingestion</span>
+                 <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4">Your apps, one profile</span>
                  <h2 className="text-[40px] md:text-[56px] font-[800] leading-[1.05] tracking-[-0.03em] font-jakarta text-[#1A1A2E] mb-6">
                     Connect. Verify. Done.
                  </h2>
                  <p className="text-xl text-[#6B7280] leading-[1.6]">
-                    Link your existing gig platform accounts directly. We extract your reputation data and generate a cryptographically secure proof without storing your login credentials.
+                    Link the platforms you already work on—food delivery, rides, freelancing, and more. We help you pull your work history into a single trusted profile you can share when it matters.
                  </p>
               </div>
            </div>
@@ -223,7 +223,7 @@ export default function LandingPage() {
                     Turn reputation into capital.
                  </h2>
                  <p className="text-xl text-[#6B7280] leading-[1.6] mb-8">
-                    Gig workers are often invisible to traditional banks due to a lack of formal CIBIL scores. By aggregating and verifying your cross-platform work history, we generate a decentralized Trust Score that unlocks micro-loans instantly.
+                    Banks often ignore gig income because it does not sit on a salary slip. ApnaGig turns your real trips, ratings, and earnings into a clear trust signal—so you stand a fairer chance at credit and formal products.
                  </p>
                  <div className="flex items-center gap-4 text-sm font-medium text-[#1A1A2E]">
                    <span className="flex items-center gap-2 bg-gray-100 border border-gray-200 px-4 py-2 rounded-sm cursor-default"><CheckCircle2 className="w-4 h-4 text-[#0D6E6E]" /> Zero Collateral</span>
@@ -238,9 +238,9 @@ export default function LandingPage() {
       {/* 4. ASYMMETRICAL PROTOCOL FLOW / CORE */}
       <section className="w-full py-32 bg-white border-y border-gray-200/60 overflow-hidden">
          <div className="max-w-[1200px] mx-auto px-6 lg:px-12 flex flex-col items-center">
-            <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4 scroll-up">Core Architecture</span>
+            <span className="inline-block text-[#0D6E6E] font-bold text-[11px] tracking-widest uppercase mb-4 scroll-up">Why workers use ApnaGig</span>
             <h2 className="text-[40px] md:text-[56px] font-[800] leading-[1.05] tracking-[-0.03em] font-jakarta text-[#1A1A2E] text-center mb-24 scroll-up">
-               Built for scale.<br/>Designed for privacy.
+               Dignity, privacy,<br/>and a fair shot.
             </h2>
             
             <div className="flex flex-col md:flex-row items-center justify-center gap-8 lg:-gap-4">
@@ -249,9 +249,9 @@ export default function LandingPage() {
                   <div className="w-12 h-12 bg-[#0D6E6E]/10 flex items-center justify-center rounded-sm mb-6">
                     <Lock className="w-6 h-6 text-[#0D6E6E]" />
                   </div>
-                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Privacy Tech</h4>
+                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">You stay in control</h4>
                   <p className="font-ss01 text-lg text-[#6B7280] leading-[1.5]">
-                     Federated Learning & ZKP ensures platforms authenticate data without seeing raw inputs.
+                     Share proof of your work when you choose—not your full private details every time someone asks.
                   </p>
                </div>
 
@@ -260,9 +260,9 @@ export default function LandingPage() {
                   <div className="w-12 h-12 bg-[#F5A623]/10 flex items-center justify-center rounded-sm mb-6">
                     <WifiOff className="w-6 h-6 text-[#F5A623]" />
                   </div>
-                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Offline Ready</h4>
+                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Works on patchy networks</h4>
                   <p className="font-ss01 text-lg text-[#6B7280] leading-[1.5]">
-                     Low-bandwidth syncing optimized for tier-2/3 city operations and poor network areas.
+                     Built for real life—spotty data, long shifts, and tier-2 and tier-3 cities included.
                   </p>
                </div>
 
@@ -271,9 +271,9 @@ export default function LandingPage() {
                   <div className="w-12 h-12 bg-[#1A1A2E]/5 flex items-center justify-center rounded-sm mb-6">
                     <MessageSquare className="w-6 h-6 text-[#1A1A2E]" />
                   </div>
-                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Messaging API</h4>
+                  <h4 className="text-xl font-bold font-jakarta text-[#1A1A2E] mb-3">Sign up on Telegram too</h4>
                   <p className="font-ss01 text-lg text-[#6B7280] leading-[1.5]">
-                     Native WhatsApp bot integration allows workers to manage credentials seamlessly.
+                     Prefer chat? Complete the same steps on Telegram if typing on a phone is easier than a long form.
                   </p>
                </div>
             </div>
@@ -287,12 +287,12 @@ export default function LandingPage() {
                Scale the<br/>unorganized sector.
             </h2>
             <p className="text-xl text-[#6B7280] max-w-2xl mb-12">
-              Interoperable, secure, and designed for national impact. Connect your ecosystem today.
+              Create your profile in minutes. See your workspace, link your work, and be ready when a bank or recruiter asks for proof.
             </p>
             <div className="relative group">
                <div className="absolute -inset-4 bg-[#F5A623] opacity-[0.15] blur-[40px] group-hover:opacity-[0.25] transition-opacity duration-500 rounded-full"></div>
-               <Link href="/demo" className="relative px-12 py-6 bg-[#1A1A2E] text-white border border-[#1A1A2E] rounded-none hover:bg-white hover:text-[#1A1A2E] transition-all duration-300 font-bold text-xl tracking-tight shadow-card-hover flex items-center gap-3">
-                 Access Prototype
+               <Link href="/signup" className="relative px-12 py-6 bg-[#1A1A2E] text-white border border-[#1A1A2E] rounded-none hover:bg-white hover:text-[#1A1A2E] transition-all duration-300 font-bold text-xl tracking-tight shadow-card-hover flex items-center gap-3">
+                 Create your profile
                  <ChevronRight className="w-6 h-6" />
                </Link>
             </div>
@@ -327,26 +327,26 @@ export default function LandingPage() {
                   <span className="font-[800] font-ss01 text-2xl tracking-tight text-white font-jakarta">ApnaGig</span>
                </Link>
                <p className="text-[#6B7280] max-w-xs text-[15px] leading-relaxed">
-                  The unified digital credentialing network unlocking independent work, automated verification, and micro-lender finance.
+                  One trusted profile for your gig work—so you can borrow, get hired, and access schemes without losing your story in paperwork.
                </p>
             </div>
 
             <div className="flex flex-col gap-4">
                <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Product</h4>
-               <Link href="/docs" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Documentation</Link>
-               <Link href="/vault" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Identity Vault</Link>
+               <Link href="/how-it-works" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">How it works</Link>
+               <Link href="/dashboard/profile" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Vault & profile</Link>
             </div>
 
             <div className="flex flex-col gap-4">
                <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Ecosystem</h4>
-               <Link href="/banks" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Bank Underwriting</Link>
-               <Link href="/platforms" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Platform Partners</Link>
+               <Link href="/banks" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Bank underwriting</Link>
+               <Link href="/features" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Capabilities</Link>
             </div>
 
             <div className="flex flex-col gap-4">
-               <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Legal</h4>
-               <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">ZKP Privacy Model</Link>
-               <Link href="/terms" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Protocol Terms</Link>
+               <h4 className="font-bold font-jakarta mb-4 tracking-widest text-[#0D6E6E] text-[11px] uppercase">Trust &amp; safety</h4>
+               <Link href="/features" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">Privacy &amp; your data</Link>
+               <Link href="/banks" className="text-gray-400 hover:text-white transition-colors text-sm w-max link-underline pb-1">For banks &amp; lenders</Link>
             </div>
          </div>
 

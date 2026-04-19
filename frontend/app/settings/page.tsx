@@ -25,13 +25,13 @@ export default function ConsentVault() {
       </Link>
       
       <h1 className="text-3xl font-[800] text-[#1A1A2E] mb-2 flex items-center gap-3 tracking-tight font-jakarta">
-        <Shield className="w-8 h-8 flex-shrink-0 text-[#0D6E6E]" /> Identity Configurations
+        <Shield className="w-8 h-8 flex-shrink-0 text-[#0D6E6E]" /> Privacy &amp; account
       </h1>
-      <p className="text-[#6B7280] mb-10 text-sm">Manage Zero-Knowledge visibility, biometric recovery, and API scalene vectors.</p>
+      <p className="text-[#6B7280] mb-10 text-sm">Choose what shows on your profile, set up recovery, and keep your phone number up to date for alerts.</p>
 
       <section className="bg-white rounded-[24px] p-8 border border-gray-200 shadow-xl mb-8 group transition-all duration-500 overflow-hidden relative">
         <div className="absolute top-0 right-0 w-32 h-32 bg-[#F5A623] opacity-[0.05] blur-[40px] rounded-full pointer-events-none group-hover:opacity-[0.1] transition-opacity duration-700" />
-        <h2 className="text-[#1A1A2E] font-bold mb-6 flex items-center gap-2 relative z-10"><Eye className="w-4 h-4 text-[#0D6E6E]" /> Visibility Matrix</h2>
+        <h2 className="text-[#1A1A2E] font-bold mb-6 flex items-center gap-2 relative z-10"><Eye className="w-4 h-4 text-[#0D6E6E]" /> What you share</h2>
         <div className="space-y-6 relative z-10">
           {Object.entries(permissions).map(([key, value]) => (
             <div key={key} className="flex items-center justify-between border-b border-gray-100 pb-6 last:border-0 last:pb-0">
@@ -54,22 +54,22 @@ export default function ConsentVault() {
       
       <section className="bg-white rounded-[24px] p-8 border border-gray-200 shadow-xl mb-8 group transition-all duration-500 overflow-hidden relative">
          <h2 className="text-[#1A1A2E] font-bold mb-2 flex items-center gap-2 relative z-10">
-            <Fingerprint className="w-5 h-5 text-[#0D6E6E]" /> Device Recovery (WebAuthn)
+            <Fingerprint className="w-5 h-5 text-[#0D6E6E]" /> Account recovery
          </h2>
          <p className="text-[#6B7280] text-sm mb-6 leading-relaxed max-w-2xl relative z-10">
-            If you lose access to your application, configuring native biometric passkeys (FaceID / Fingerprint) enables hardware-level structural recovery for your vault.
+            Extra-secure device login is on the roadmap. For now, use backup codes or support if you lose access—we will help you reconnect to your vault safely.
          </p>
-         <button className="px-6 py-3 bg-[#0D6E6E] text-white rounded-[12px] font-bold text-sm hover:bg-[#0a5252] transition-all focus:ring-2 focus:ring-[#0D6E6E] relative z-10">
-            Register Native Biometrics
+         <button type="button" className="px-6 py-3 bg-[#0D6E6E] text-white rounded-[12px] font-bold text-sm hover:bg-[#0a5252] transition-all focus:ring-2 focus:ring-[#0D6E6E] relative z-10 opacity-60 cursor-not-allowed" disabled>
+            Coming soon
          </button>
       </section>
 
       <section className="bg-white rounded-[24px] p-8 border border-gray-200 shadow-xl group transition-all duration-500 overflow-hidden relative pb-24">
          <h2 className="text-[#1A1A2E] font-bold mb-2 flex items-center gap-2 relative z-10">
-            <MessageCircle className="w-5 h-5 text-[#0D6E6E]" /> Messaging Logistics (WhatsApp)
+            <MessageCircle className="w-5 h-5 text-[#0D6E6E]" /> Mobile number
          </h2>
          <p className="text-[#6B7280] text-sm mb-6 max-w-2xl leading-relaxed relative z-10">
-            API integrated webhook scaling. Provision your mobile number to receive encrypted Twilio WhatsApp alerts automatically when institutions process your ZKP.
+            We use this for OTPs, reminders, and the GigID Telegram bot. Update it anytime so you do not miss important messages.
          </p>
          <div className="flex items-center gap-4 max-w-sm relative z-10">
             <input 
@@ -78,12 +78,13 @@ export default function ConsentVault() {
               className="flex-1 bg-[#FAFAF9] border border-gray-200 rounded-xl px-4 py-3 text-[#1A1A2E] focus:outline-none focus:border-[#fef08a]/50 transition-colors"
             />
             <button 
+              type="button"
               onClick={() => {
-                toast("Registering Hook...", { description: `Establishing encrypted handshake.` });
-                mutateVault(prev => ({ ...prev, settings: { ...prev.settings, phone } }));
-                setTimeout(() => toast.success("WhatsApp Comm Scaled", { description: "You will now receive TWILIO boundary alerts automatically.", icon: '🟢' }), 1200);
+                toast("Saving…", { description: "Updating your profile." });
+                mutateVault((prev: any) => ({ ...prev, settings: { ...prev?.settings, phone } }));
+                setTimeout(() => toast.success("Saved", { description: "Your number is updated.", icon: '🟢' }), 800);
               }}
-              className="px-6 py-3 bg-[#0D6E6E] text-[#1A1A2E] font-bold rounded-[12px] hover:bg-[#0a5252] shadow-card-hover transition-all text-sm"
+              className="px-6 py-3 bg-[#0D6E6E] text-white font-bold rounded-[12px] hover:bg-[#0a5252] shadow-card-hover transition-all text-sm"
             >
               Save
             </button>

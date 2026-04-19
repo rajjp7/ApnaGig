@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronRight, IndianRupee, MapPin, Search, Star, X, Bike, ShoppingBag, Package, ShoppingCart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -106,10 +106,20 @@ const MOCK_JOBS = [
 ];
 
 function MatchBoard() {
-  const [jobs, setJobs] = useState(MOCK_JOBS);
+  const [jobs, setJobs] = useState<typeof MOCK_JOBS>([]);
+  const [loading, setLoading] = useState(true);
   const [applied, setApplied] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState<"pending" | "applied">("pending");
   const [applyingId, setApplyingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Simulated API fetch for hackathon demo
+    const t = setTimeout(() => {
+      setJobs(MOCK_JOBS);
+      setLoading(false);
+    }, 3000);
+    return () => clearTimeout(t);
+  }, []);
 
   const handleApply = (id: string, company: string) => {
     setApplyingId(id);
@@ -127,6 +137,28 @@ function MatchBoard() {
   };
 
   const visibleJobs = activeTab === "pending" ? jobs.filter(j => !applied.includes(j.id)) : jobs.filter(j => applied.includes(j.id));
+
+  if (loading) {
+    return (
+      <div className="w-full">
+        <header className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <h1 className="text-3xl tracking-tight font-medium text-[#1A1A2E] flex items-center gap-3">
+              <Briefcase className="w-8 h-8 text-[#0D6E6E]" /> Blind Matches
+            </h1>
+            <p className="text-[#6B7280] mt-2 text-sm font-medium max-w-lg">
+              Fetching matches from recruiters...
+            </p>
+          </div>
+        </header>
+
+        <div className="py-20 text-center border border-gray-200/50 rounded-3xl bg-[#FAFAF9]">
+          <div className="w-10 h-10 border-4 border-[#0D6E6E] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-[#6B7280] text-sm font-medium">Syncing your credential graph</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full">

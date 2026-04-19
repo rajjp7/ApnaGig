@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "
 const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" });
 
 export const metadata: Metadata = {
-  title: "ApnaGig | Decentralized Worker Identity",
+  title: "ApnaGig",
   description: "A privacy-preserving portable identity for gig workers.",
   manifest: "/manifest.json",
 };

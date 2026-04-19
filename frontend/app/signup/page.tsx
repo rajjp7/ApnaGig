@@ -60,7 +60,7 @@ export default function Signup() {
           verifiable_credential: verifiable_credential
         }));
 
-        router.push('/dashboard');
+        router.push('/dashboard/verify');
       } catch (e) {
         console.error(e);
         toast.error("Error onboarding worker", { description: "Simulating offline storage fallback." });
@@ -72,7 +72,7 @@ export default function Signup() {
           settings: { ...prev?.settings, phone, address },
           openToWork: true
         }));
-        setTimeout(() => router.push('/dashboard'), 1500);
+        setTimeout(() => router.push('/dashboard/verify'), 1500);
 
       } finally {
         setLoading(false);
