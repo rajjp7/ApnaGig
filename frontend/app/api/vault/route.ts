@@ -51,12 +51,54 @@ const DEFAULT_DB = {
 
 export async function GET() {
   try {
+    let vault: any;
     if (fs.existsSync(DB_PATH)) {
       const raw = JSON.parse(fs.readFileSync(DB_PATH, 'utf-8'));
-      if (raw.version === VAULT_VERSION) return NextResponse.json(raw);
+      vault = raw.version === VAULT_VERSION ? raw : { ...DEFAULT_DB };
+    } else {
+      vault = { ...DEFAULT_DB };
+      fs.writeFileSync(DB_PATH, JSON.stringify(vault, null, 2));
     }
-    fs.writeFileSync(DB_PATH, JSON.stringify(DEFAULT_DB, null, 2));
-    return NextResponse.json(DEFAULT_DB);
+
+    // Sync bank_verified from backend: if workers exist (onboarding happened),
+    // use their actual bank_verified status. If no workers, force false.
+    try {
+      const backendRes = await fetch('http://localhost:8000/workers', {
+        signal: AbortSignal.timeout(1500),
+      });
+      if (backendRes.ok) {
+        const workers: any[] = await backendRes.json();
+        if (workers.length > 0) {
+          const anyVerified = workers.some((w) => w.bank_verified === true);
+          vault.bank_verified = anyVerified;
+          // Keep confidence signals in sync
+          vault.confidence = {
+            ...vault.confidence,
+            signals: (vault.confidence?.signals ?? []).map((s: any) =>
+              s.label === "Bank statement verified"
+                ? { ...s, points: anyVerified ? (vault.bank_score ?? 10) : 0, status: anyVerified ? "pass" : "fail" }
+                : s
+            ),
+          };
+        } else {
+          // No onboarded workers — bank verification must be false
+          vault.bank_verified = false;
+          vault.bank_score = 0;
+          vault.confidence = {
+            ...vault.confidence,
+            signals: (vault.confidence?.signals ?? []).map((s: any) =>
+              s.label === "Bank statement verified"
+                ? { ...s, points: 0, status: "fail" }
+                : s
+            ),
+          };
+        }
+      }
+    } catch {
+      // Backend unreachable — keep local vault value but do not trust a stale true
+    }
+
+    return NextResponse.json(vault);
   } catch {
     return NextResponse.json(DEFAULT_DB);
   }

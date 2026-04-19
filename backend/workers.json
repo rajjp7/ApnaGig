@@ -12,10 +12,10 @@
     ],
     "registered_at": "2026-04-18T16:52:42.469735",
     "confidence": {
-      "score": 45,
+      "score": 65,
       "max_score": 100,
-      "tier": "low",
-      "tier_label": "Low confidence \u00e2\u20ac\u201d more verification needed",
+      "tier": "medium",
+      "tier_label": "Medium confidence",
       "signals": [
         {
           "label": "Name verified",
@@ -44,8 +44,8 @@
         },
         {
           "label": "Bank statement verified",
-          "points": 0,
-          "status": "fail"
+          "points": 20,
+          "status": "pass"
         },
         {
           "label": "AA consent verified",
@@ -58,10 +58,24 @@
           "status": "pass"
         }
       ]
-    }
+    },
+    "bank_verification": {
+      "method": "statement_upload",
+      "platform": "Zomato / Swiggy",
+      "filename": "dummy_bank_statement.pdf",
+      "file_size_kb": 11.98,
+      "avg_monthly_income": 5994,
+      "income_variability_cv": 0.1229,
+      "months_analyzed": 6,
+      "passed": true,
+      "flags": [],
+      "trust_weight": 1.0,
+      "verified_at": "2026-04-19T05:08:19.000865"
+    },
+    "bank_verified": true
   },
   {
-    "id": "gigid_1776529828",
+    "id": "gigid_1776553201",
     "name": "Rishabh Rajeev Palany",
     "phone": "+919867955748",
     "address": "905B Whispering Palms Xxclusive",
@@ -69,7 +83,7 @@
       "zomato",
       "swiggy"
     ],
-    "registered_at": "2026-04-18T22:00:28.927840",
+    "registered_at": "2026-04-19T04:30:01.429575",
     "confidence": {
       "score": 45,
       "max_score": 100,
@@ -117,8 +131,6 @@
           "status": "pass"
         }
       ]
-    },
-    "openToWork": true,
-    "consent_acknowledged": true
+    }
   }
 ]
