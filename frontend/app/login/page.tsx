@@ -50,7 +50,7 @@ export default function Login() {
         </div>
         
         <p className="mt-8 text-sm text-[#6B7280] text-center font-medium relative z-10">
-          First time? <Link href="/signup" className="text-[#0D6E6E] font-bold link-underline pb-0.5">Create a node</Link>
+          First time? <Link href="/signup" className="text-[#0D6E6E] font-bold link-underline pb-0.5">Create an account</Link>
         </p>
       </form>
     </main>

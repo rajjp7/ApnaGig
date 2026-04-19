@@ -323,3 +323,42 @@ def get_confidence_score(worker_id: str):
     if "confidence" not in worker:
         worker["confidence"] = calculate_confidence_score(worker)
     return worker["confidence"]
+
+
+class OpenToWorkRequest(BaseModel):
+    phone_number: str
+    toggle: bool
+    consent_acknowledged: bool
+
+
+@router.post("/open-to-work")
+async def toggle_open_to_work(
+    request: OpenToWorkRequest,
+    session: Session = Depends(get_session),
+):
+    workers = load_workers()
+    worker = next((w for w in workers if w.get("phone") == request.phone_number), None)
+    if not worker:
+        raise HTTPException(status_code=404, detail="Worker not found against this phone number")
+
+    worker["openToWork"] = request.toggle
+    worker["consent_acknowledged"] = request.consent_acknowledged
+    save_workers(workers)
+
+    phone_hash = hash_phone(request.phone_number)
+    session.add(
+        AuditLog(
+            phone_hash=phone_hash,
+            action="open_to_work_toggled",
+            metadata_json=json.dumps(
+                {"toggle": request.toggle, "consent_acknowledged": request.consent_acknowledged}
+            ),
+        )
+    )
+    session.commit()
+
+    return {
+        "status": "success",
+        "openToWork": request.toggle,
+        "message": "Visibility updated successfully",
+    }

@@ -26,23 +26,23 @@ export default function TrustScorePage() {
         <div>
           <header className="mb-8">
             <h1 className="text-3xl tracking-tight font-medium text-[#1A1A2E] flex items-center gap-3">
-              <Cpu className="w-8 h-8 text-[#6B7280]" /> AI Trust Engine
+              <Cpu className="w-8 h-8 text-[#0D6E6E]" /> AI Trust Engine
             </h1>
-            <p className="text-zinc-500 mt-2 text-sm font-medium max-w-md">
+            <p className="text-[#6B7280] mt-2 text-sm font-medium max-w-md">
               Our confidence engine assesses your linked data parameters to deliver an institutional-grade trust metric.
             </p>
           </header>
 
-          <div className="p-8 bg-zinc-900 border border-zinc-800 rounded-3xl w-full">
-            <h3 className="text-white text-sm font-medium mb-4 uppercase tracking-wider">Analysis Logs</h3>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          <div className="p-8 bg-white border border-gray-200 rounded-[24px] w-full shadow-xl">
+            <h3 className="text-[#0D6E6E] text-xs font-bold mb-4 uppercase tracking-widest">Analysis logs</h3>
+            <p className="text-[#6B7280] text-sm leading-relaxed mb-4">
               &gt; Importing cross-platform history.<br />
               &gt; Evaluating standard deviations of delivery speed.<br />
               &gt; Constructing trust coefficient.<br /><br />
-              <span className="text-white">Output Result:</span> {outputResult}
+              <span className="text-[#1A1A2E] font-medium">Output result:</span> {outputResult}
             </p>
             {!loading && confidence && (
-              <p className="text-zinc-600 text-xs mt-4 border-t border-zinc-800 pt-4">
+              <p className="text-[#6B7280] text-xs mt-4 border-t border-gray-200 pt-4">
                 Score: {confidence.score} / {confidence.max_score} &nbsp;·&nbsp; Tier: {confidence.tier}
               </p>
             )}

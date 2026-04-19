@@ -96,11 +96,21 @@ export default function Navbar() {
         {/* Actions */}
         {!isAuthPage && (
           <div className="flex items-center gap-4 text-sm font-semibold">
-
             {pathname.includes('/dashboard') ? (
-              <Link href="/dashboard/profile" className="flex items-center gap-2 px-5 py-2.5 bg-[#0D6E6E] text-white rounded-[8px] hover:bg-[#0a5252] transition-colors text-xs tracking-wide uppercase shadow-soft">
-                <User className="w-4 h-4 text-white" /> Identity Vault
-              </Link>
+              <>
+                <Link
+                  href="/login"
+                  className="text-[#6B7280] hover:text-[#1A1A2E]:text-white transition-colors hidden md:flex items-center gap-2"
+                >
+                  <LogIn className="w-4 h-4" /> Sign In
+                </Link>
+                <Link
+                  href="/dashboard/profile"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-[#0D6E6E] text-white rounded-[8px] hover:bg-[#0a5252] transition-colors text-xs tracking-wide uppercase shadow-soft"
+                >
+                  <User className="w-4 h-4 text-white" /> Identity Vault
+                </Link>
+              </>
             ) : (
               <>
                 <Link href="/login" className="text-[#6B7280] hover:text-[#1A1A2E]:text-white transition-colors hidden md:flex items-center gap-2">

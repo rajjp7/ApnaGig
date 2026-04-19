@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { Bot, FileJson, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, QrCode, TriangleAlert, Star, DollarSign, Scale, Clock, Send, ChevronRight } from "lucide-react";
+import { Bot, FileJson, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, QrCode, TriangleAlert, Star, DollarSign, Scale, Clock, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEnterpriseSession } from "@/hooks/useEnterpriseSession";
 import { ConnectionTerminal } from "@/components/enterprise/ConnectionTerminal";
@@ -12,11 +12,11 @@ type Phase = "input" | "preview" | "qr" | "waiting" | "done";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function CredentialIcon({ type }: { type: string }) {
   switch (type) {
-    case "income":          return <DollarSign  className="w-4 h-4 text-emerald-400" />;
-    case "platform_rating": return <Star        className="w-4 h-4 text-yellow-400"  />;
-    case "kyc":             return <ShieldCheck className="w-4 h-4 text-purple-400"  />;
-    case "court_records":   return <Scale       className="w-4 h-4 text-orange-400"  />;
-    default:                return <FileJson    className="w-4 h-4 text-blue-400"    />;
+    case "income":          return <DollarSign  className="w-4 h-4 text-emerald-600" />;
+    case "platform_rating": return <Star        className="w-4 h-4 text-amber-600"  />;
+    case "kyc":             return <ShieldCheck className="w-4 h-4 text-[#0D6E6E]"  />;
+    case "court_records":   return <Scale       className="w-4 h-4 text-orange-600"  />;
+    default:                return <FileJson    className="w-4 h-4 text-blue-600"    />;
   }
 }
 
@@ -109,23 +109,23 @@ export default function QRZKPGenerator() {
             exit={{ opacity: 0, y: -8 }}
             className="flex flex-col gap-3"
           >
-            <label className="text-[#fef08a] text-xs font-semibold uppercase tracking-wider flex items-center gap-2">
-              <Bot className="w-4 h-4" /> Bank Identification Request
+            <label className="text-[#0D6E6E] text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+              <Bot className="w-4 h-4" /> Bank identification request
             </label>
-            <div className="flex items-center gap-3 bg-[#0a0a0a] border border-zinc-800 rounded-[1.25rem] p-2 pl-6 focus-within:border-[#fef08a]/50 transition-colors duration-300 shadow-xl relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#fef08a] opacity-[0.02] blur-[40px] rounded-full pointer-events-none group-focus-within:opacity-[0.06] transition-opacity" />
+            <div className="flex items-center gap-3 bg-white border border-gray-200 rounded-[1.25rem] p-2 pl-6 focus-within:border-[#0D6E6E]/40 focus-within:ring-2 focus-within:ring-[#0D6E6E]/10 transition-colors duration-300 shadow-xl relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#0D6E6E] opacity-[0.06] blur-[40px] rounded-full pointer-events-none group-focus-within:opacity-[0.1] transition-opacity" />
               <input
                 type="text"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 onKeyDown={e => e.key === "Enter" && handleAnalyze()}
                 placeholder="e.g. Income above ₹20,000 and rating above 4.5"
-                className="flex-1 bg-transparent border-none text-white text-sm outline-none placeholder:text-zinc-600 relative z-10"
+                className="flex-1 bg-transparent border-none text-[#1A1A2E] text-sm outline-none placeholder:text-[#6B7280] relative z-10"
               />
               <button
                 onClick={handleAnalyze}
                 disabled={!query.trim() || isAnalyzing}
-                className="px-5 py-2.5 rounded-xl bg-[#fef08a] text-black font-semibold text-sm hover:bg-white transition-colors disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed flex items-center gap-2 relative z-10"
+                className="px-5 py-2.5 rounded-xl bg-[#0D6E6E] text-white font-semibold text-sm hover:bg-[#0a5a5a] transition-colors disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed flex items-center gap-2 relative z-10"
               >
                 {isAnalyzing
                   ? <><RefreshCw className="w-4 h-4 animate-spin" /> Analyzing...</>
@@ -144,23 +144,23 @@ export default function QRZKPGenerator() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-6 flex flex-col gap-5 shadow-2xl"
+            className="bg-white border border-gray-200 rounded-[24px] p-6 flex flex-col gap-5 shadow-xl"
           >
             {/* Edit query bar */}
-            <div className="flex items-center gap-3 bg-zinc-900 border border-zinc-800 rounded-xl p-3 pl-4">
-              <span className="text-zinc-400 text-sm flex-1 truncate">{query}</span>
-              <button onClick={handleReset} className="text-xs text-zinc-500 hover:text-white transition-colors flex items-center gap-1">
+            <div className="flex items-center gap-3 bg-[#FAFAF9] border border-gray-200 rounded-xl p-3 pl-4">
+              <span className="text-[#6B7280] text-sm flex-1 truncate">{query}</span>
+              <button onClick={handleReset} className="text-xs text-[#0D6E6E] hover:text-[#1A1A2E] font-medium transition-colors flex items-center gap-1">
                 Edit
               </button>
             </div>
 
             {nlpResult.ambiguous ? (
-              <div className="flex items-start gap-3 p-4 bg-amber-500/5 border border-amber-500/20 rounded-xl">
-                <TriangleAlert className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+                <TriangleAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-amber-400 font-medium text-sm">Ambiguous Request</p>
-                  <p className="text-zinc-400 text-sm mt-1">{nlpResult.plain_english_summary}</p>
-                  <button onClick={handleReset} className="mt-3 text-xs text-amber-400 underline">
+                  <p className="text-amber-900 font-medium text-sm">Ambiguous request</p>
+                  <p className="text-[#6B7280] text-sm mt-1">{nlpResult.plain_english_summary}</p>
+                  <button onClick={handleReset} className="mt-3 text-xs text-[#0D6E6E] underline font-medium">
                     Rephrase query
                   </button>
                 </div>
@@ -168,36 +168,33 @@ export default function QRZKPGenerator() {
             ) : (
               <>
                 <div>
-                  <h3 className="text-white font-medium flex items-center gap-2 mb-4 text-sm">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" /> Parsed Verification Rules
-                    <span className="ml-auto text-xs font-mono bg-zinc-900 border border-zinc-700 text-zinc-400 px-2 py-1 rounded">
-                      via {nlpResult.tier_used}
-                    </span>
+                  <h3 className="text-[#1A1A2E] font-medium flex items-center gap-2 mb-4 text-sm">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" /> Parsed verification rules
                   </h3>
                   <ul className="space-y-2">
                     {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                     {nlpResult.predicates?.map((p: any, i: number) => (
-                      <li key={i} className="flex items-center gap-3 bg-zinc-900/60 border border-zinc-800/60 rounded-xl p-3">
-                        <div className="p-1.5 bg-zinc-800 rounded-lg border border-zinc-700">
+                      <li key={i} className="flex items-center gap-3 bg-[#FAFAF9]/80 border border-gray-200 rounded-xl p-3">
+                        <div className="p-1.5 bg-white rounded-lg border border-gray-200">
                           <CredentialIcon type={p.credential_type} />
                         </div>
                         <div>
-                          <p className="text-white text-sm font-medium">{p.credential_type.replace(/_/g, " ").toUpperCase()}</p>
-                          <p className="text-zinc-400 text-xs">must be {p.operator} {p.value}</p>
+                          <p className="text-[#1A1A2E] text-sm font-medium">{p.credential_type.replace(/_/g, " ").toUpperCase()}</p>
+                          <p className="text-[#6B7280] text-xs">must be {p.operator} {p.value}</p>
                         </div>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-zinc-500 bg-zinc-900/40 rounded-lg px-4 py-2.5 border border-zinc-800">
-                  <Clock className="w-3.5 h-3.5" />
+                <div className="flex items-center gap-2 text-xs text-[#6B7280] bg-[#FAFAF9] rounded-lg px-4 py-2.5 border border-gray-200">
+                  <Clock className="w-3.5 h-3.5 text-[#0D6E6E]" />
                   Valid for {nlpResult.ttl_hours} hours after signing
                 </div>
 
                 <button
                   onClick={handleConfirm}
-                  className="w-full py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-[#fef08a] transition-all flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(255,255,255,0.08)] hover:shadow-[0_4px_24px_rgba(254,240,138,0.15)]"
+                  className="w-full py-3 rounded-xl bg-[#0D6E6E] text-white font-semibold text-sm hover:bg-[#0a5a5a] transition-all flex items-center justify-center gap-2 shadow-lg"
                 >
                   Confirm & Generate Session <ChevronRight className="w-4 h-4" />
                 </button>
@@ -215,19 +212,19 @@ export default function QRZKPGenerator() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-8 flex flex-col items-center gap-6 shadow-2xl relative overflow-hidden"
+            className="bg-white border border-gray-200 rounded-[24px] p-8 flex flex-col items-center gap-6 shadow-xl relative overflow-hidden"
           >
-            <div className="absolute inset-0 bg-[#fef08a] opacity-[0.02] blur-[80px] rounded-full pointer-events-none" />
+            <div className="absolute inset-0 bg-[#0D6E6E] opacity-[0.04] blur-[80px] rounded-full pointer-events-none" />
             <div className="flex items-center gap-2 w-full">
-              <QrCode className="w-4 h-4 text-[#fef08a]" />
-              <span className="text-white font-medium text-sm">Pending Wallet Handshake</span>
+              <QrCode className="w-4 h-4 text-[#0D6E6E]" />
+              <span className="text-[#1A1A2E] font-medium text-sm">Pending wallet handshake</span>
               <span className="ml-auto relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0D6E6E] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0D6E6E]" />
               </span>
             </div>
             <ConnectionTerminal sessionId={sessionId} />
-            <p className="text-xs text-zinc-500 text-center font-light max-w-xs">
+            <p className="text-xs text-[#6B7280] text-center font-medium max-w-xs">
               Present this code to the worker&apos;s mobile Gig Wallet. The verification request will dispatch automatically on connection.
             </p>
           </motion.div>
@@ -242,21 +239,21 @@ export default function QRZKPGenerator() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-12 flex flex-col items-center gap-5 shadow-2xl text-center"
+            className="bg-white border border-gray-200 rounded-[24px] p-12 flex flex-col items-center gap-5 shadow-xl text-center"
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-[#fef08a]/20 blur-2xl rounded-full" />
-              <RefreshCw className="w-12 h-12 text-[#fef08a] animate-spin relative z-10" />
+              <div className="absolute inset-0 bg-[#0D6E6E]/15 blur-2xl rounded-full" />
+              <RefreshCw className="w-12 h-12 text-[#0D6E6E] animate-spin relative z-10" />
             </div>
             <div>
-              <h3 className="text-xl font-medium text-white">Awaiting ZKP Response</h3>
-              <p className="text-sm text-zinc-400 mt-2">
+              <h3 className="text-xl font-medium text-[#1A1A2E]">Awaiting ZKP response</h3>
+              <p className="text-sm text-[#6B7280] mt-2">
                 Verification request dispatched. Waiting for the worker&apos;s wallet to generate the proof.
               </p>
             </div>
             <div className="flex gap-1.5 mt-2">
               {[0, 1, 2].map(i => (
-                <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#fef08a]/40 animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
+                <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#0D6E6E]/35 animate-pulse" style={{ animationDelay: `${i * 150}ms` }} />
               ))}
             </div>
           </motion.div>
@@ -274,16 +271,16 @@ export default function QRZKPGenerator() {
             className="flex flex-col gap-5"
           >
             {/* Success banner */}
-            <div className="bg-[#0a0a0a] border border-emerald-500/30 rounded-2xl p-8 flex flex-col items-center gap-4 shadow-2xl text-center relative overflow-hidden">
-              <div className="absolute inset-0 bg-emerald-500/5 pointer-events-none" />
-              <div className="relative z-10 w-20 h-20 rounded-full bg-emerald-500/10 border-2 border-emerald-500/30 flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.2)]">
-                <CheckCircle2 className="w-10 h-10 text-emerald-400" />
+            <div className="bg-white border border-gray-200 rounded-[24px] p-8 flex flex-col items-center gap-4 shadow-xl text-center relative overflow-hidden">
+              <div className="absolute inset-0 bg-emerald-500/[0.06] pointer-events-none" />
+              <div className="relative z-10 w-20 h-20 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.2)]">
+                <CheckCircle2 className="w-10 h-10 text-emerald-600" />
               </div>
               <div className="relative z-10">
-                <h2 className="text-3xl font-bold text-white uppercase tracking-widest">Accepted</h2>
-                <p className="text-emerald-500/70 font-mono tracking-widest uppercase text-xs mt-1">ZKP Signature Verified</p>
+                <h2 className="text-3xl font-bold text-[#1A1A2E] uppercase tracking-widest">Accepted</h2>
+                <p className="text-emerald-700 font-mono tracking-widest uppercase text-xs mt-1">ZKP signature verified</p>
               </div>
-              <button onClick={handleReset} className="relative z-10 text-xs text-zinc-500 hover:text-white mt-2 transition-colors">
+              <button onClick={handleReset} className="relative z-10 text-xs text-[#0D6E6E] hover:text-[#1A1A2E] font-medium mt-2 transition-colors">
                 Start a new verification →
               </button>
             </div>
@@ -291,16 +288,16 @@ export default function QRZKPGenerator() {
             {/* Payload display */}
             {vcJson && (
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-                className="bg-[#0a0a0a] border border-zinc-800 rounded-2xl p-5 shadow-xl">
-                <div className="flex items-center gap-2 border-b border-zinc-800 pb-3 mb-3">
-                  <FileJson className="w-4 h-4 text-[#fef08a]" />
-                  <h3 className="text-white font-medium text-xs uppercase tracking-wide">Authorized Attestation Payload</h3>
-                  <div className="ml-auto flex items-center gap-1.5 text-xs font-bold text-black bg-[#fef08a] px-3 py-1 rounded-full">
-                    <ShieldCheck className="w-3 h-3" /> P2P Validated
+                className="bg-white border border-gray-200 rounded-[24px] p-5 shadow-xl">
+                <div className="flex items-center gap-2 border-b border-gray-200 pb-3 mb-3">
+                  <FileJson className="w-4 h-4 text-[#0D6E6E]" />
+                  <h3 className="text-[#1A1A2E] font-medium text-xs uppercase tracking-wide">Authorized attestation payload</h3>
+                  <div className="ml-auto flex items-center gap-1.5 text-xs font-bold text-white bg-[#0D6E6E] px-3 py-1 rounded-full">
+                    <ShieldCheck className="w-3 h-3" /> P2P validated
                   </div>
                 </div>
-                <div className="bg-zinc-950 border border-zinc-900 rounded-xl max-h-72 overflow-y-auto p-4">
-                  <pre className="text-[10px] text-[#fef08a] font-mono leading-relaxed whitespace-pre-wrap select-all">
+                <div className="bg-[#FAFAF9] border border-gray-200 rounded-xl max-h-72 overflow-y-auto p-4">
+                  <pre className="text-[10px] text-[#1A1A2E] font-mono leading-relaxed whitespace-pre-wrap select-all">
                     {vcJson}
                   </pre>
                 </div>
@@ -314,8 +311,8 @@ export default function QRZKPGenerator() {
       <AnimatePresence>
         {phase === "qr" && !sessionId && (
           <motion.div key="qr-loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="flex items-center justify-center gap-3 text-zinc-500 text-sm py-8">
-            <RefreshCw className="w-4 h-4 animate-spin" /> Creating secure session...
+            className="flex items-center justify-center gap-3 text-[#6B7280] text-sm py-8">
+            <RefreshCw className="w-4 h-4 animate-spin text-[#0D6E6E]" /> Creating secure session...
           </motion.div>
         )}
       </AnimatePresence>

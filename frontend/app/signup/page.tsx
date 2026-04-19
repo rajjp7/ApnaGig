@@ -132,7 +132,7 @@ export default function Signup() {
               />
               <input
                 type="text"
-                placeholder="e-Shram UAN (Optional)"
+                placeholder="e-Shram UAN"
                 value={uan}
                 onChange={(e) => setUan(e.target.value)}
                 className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium"
