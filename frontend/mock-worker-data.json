@@ -1,13 +1,13 @@
 {
   "version": 3,
-  "name": "Rishabh Rajeev Palany",
+  "name": "Prtd",
   "phone": "+919876543210",
   "address": "MG Road, Bengaluru, Karnataka",
   "openToWork": true,
   "settings": {
-    "phone": "+919867955748",
+    "phone": "3409348",
     "notifications": true,
-    "address": "905B Whispering Palms Xxclusive"
+    "address": "addr"
   },
   "platforms": {
     "uber": {
@@ -172,22 +172,22 @@
       "https://w3id.org/security/suites/ed25519-2020/v1",
       "https://yourproject.com/contexts/gigworker/v1"
     ],
-    "id": "https://yourproject.com/credentials/1f7450f2-2a2f-4c06-b24e-b6ec07a83aa6",
+    "id": "https://yourproject.com/credentials/39eb3311-0f71-4b71-b725-16f00834a464",
     "type": [
       "VerifiableCredential",
       "GigWorkerReputationCredential"
     ],
     "issuer": "did:web:attestation.yourproject.com",
-    "issuanceDate": "2026-04-18T22:00:28.894789Z",
-    "expirationDate": "2026-07-18T22:00:28.894789Z",
+    "issuanceDate": "2026-04-19T04:29:34.356936Z",
+    "expirationDate": "2026-07-19T04:29:34.356936Z",
     "credentialStatus": {
-      "id": "https://yourproject.com/status/9a2ae6a0-ebde-4731-9836-bb1b975a00d4",
+      "id": "https://yourproject.com/status/2508702a-4f9a-4472-8fb1-e57871a2b5ae",
       "type": "RevocationList2020Status",
       "revocationListIndex": "42",
       "revocationListCredential": "https://yourproject.com/revocation/list/1"
     },
     "credentialSubject": {
-      "id": "did:key:z6978e99d69fd46a294abf6830005b138",
+      "id": "did:key:z707464419cee4264ac3910ee0d5969ac",
       "aggregated_trust_profile": {
         "total_lifetime_trips": 3240,
         "global_average_rating": 4.8,
@@ -291,10 +291,10 @@
     },
     "proof": {
       "type": "Ed25519Signature2020",
-      "created": "2026-04-18T22:00:28.894789Z",
+      "created": "2026-04-19T04:29:34.356936Z",
       "proofPurpose": "assertionMethod",
       "verificationMethod": "did:web:attestation.yourproject.com#keys-1",
-      "proofValue": "zbIomcDTq4f53yl/qGRE9UseD1YwrpH9BWPr5Y7w6lXdgaK8l19qrXha5GgDJt0AmRS/0Ghg5hjfYzRpkXG0iAA=="
+      "proofValue": "zpcDd5TvR3R60etFtVdKqg8yd6DCdto+04FmccZlYaa+xV5Eo4t66jolRhcAScP9Mr9BYmB3RDpWmQbuWKqYeAQ=="
     }
   },
   "bank_verified": true

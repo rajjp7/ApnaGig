@@ -120,5 +120,66 @@
     },
     "openToWork": true,
     "consent_acknowledged": true
+  },
+  {
+    "id": "gigid_1776553174",
+    "name": "Prtd",
+    "phone": "3409348",
+    "address": "addr",
+    "platforms": [
+      "zomato",
+      "swiggy"
+    ],
+    "registered_at": "2026-04-19T04:29:34.366405",
+    "confidence": {
+      "score": 40,
+      "max_score": 100,
+      "tier": "low",
+      "tier_label": "Low confidence \u2014 more verification needed",
+      "signals": [
+        {
+          "label": "Name verified",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Phone confirmed",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Address provided",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "Platform linked",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Multiple platforms",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Bank statement verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "AA consent verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "No fraud flags",
+          "points": 5,
+          "status": "pass"
+        }
+      ]
+    },
+    "openToWork": true,
+    "consent_acknowledged": true
   }
 ]

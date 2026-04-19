@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogIn, User, ChevronDown, LayoutGrid, Globe } from "lucide-react";
+import { LogIn, User, ChevronDown, LayoutGrid, Globe, Newspaper } from "lucide-react";
 import { ApnaGigLogo } from "./Logo";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -108,6 +108,16 @@ export default function Navbar() {
             )}
           >
             How it works
+          </Link>
+
+          <Link
+            href="/news"
+            className={cn(
+              "transition-colors link-underline pb-1",
+              pathname === "/news" ? "text-[#0D6E6E]" : "text-[#6B7280] hover:text-[#1A1A2E]"
+            )}
+          >
+            News
           </Link>
 
           <Link
