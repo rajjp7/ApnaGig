@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import datetime
-from typing import List, Literal
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -27,6 +27,9 @@ class PredicateResult(BaseModel):
     boolean outcome, but it must NEVER contain the raw credential value
     (e.g. the actual income figure). The `satisfied` field is the only
     disclosure about the worker's real data.
+
+    Phase 4 — Rows with status=\"RESTRICTED\" represent credentials the worker
+    withheld via privacy settings; satisfied MUST be None (not False).
     """
 
     credential_type: Literal[
@@ -46,7 +49,17 @@ class PredicateResult(BaseModel):
     # This is NOT the worker's actual value — it is the bank's requested threshold.
     # None is allowed for the 'exists' operator, which has no numeric threshold.
     threshold: float | int | bool | list | None
-    satisfied: bool
+    satisfied: Optional[bool] = None
+    status: Optional[Literal["RESTRICTED"]] = None
+
+    @model_validator(mode="after")
+    def _restricted_row_rules(self) -> "PredicateResult":
+        if self.status == "RESTRICTED":
+            if self.satisfied is not None:
+                raise ValueError("RESTRICTED rows must have satisfied=None")
+        elif self.satisfied is None:
+            raise ValueError("Evaluated predicate rows must set satisfied to bool")
+        return self
 
 
 # ── 1.1.1  ZKProofPayload ─────────────────────────────────────────────────────
@@ -66,6 +79,7 @@ class ZKProofPayload(BaseModel):
                          (excluding the proof_signature field itself) — proves the
                          payload was not tampered with in transit
       predicate_results — one PredicateResult per predicate; satisfies disclosures
+      restricted_predicates — credential_type strings withheld by worker privacy (Phase 4)
       nonce            — 32-byte cryptographic random, hex-encoded
       issued_at        — UTC timestamp when the wallet generated the proof
       expires_at       — issued_at + ttl_hours from the NLP predicate envelope
@@ -85,6 +99,10 @@ class ZKProofPayload(BaseModel):
     )
     predicate_results: List[PredicateResult] = Field(
         ..., description="Per-predicate evaluation outcomes"
+    )
+    restricted_predicates: List[str] = Field(
+        default_factory=list,
+        description="Credential types the worker did not include in the proof (privacy).",
     )
     nonce: str = Field(..., description="Hex-encoded 32-byte cryptographic nonce")
     issued_at: datetime = Field(..., description="UTC timestamp of proof generation")
@@ -124,14 +142,17 @@ class VerificationReceipt(BaseModel):
 
     Privacy: individual predicate_results show credential_type + threshold
     but never the raw values. overall_result is the single boolean gate.
+
+    Phase 4: RESTRICTED rows in predicate_results do not affect overall_result;
+    has_restrictions / all_predicates_resolved / restriction_notice capture mixed state.
     """
 
     session_id: str
     overall_result: bool = Field(
         ...,
         description=(
-            "True only when all (AND) or any (OR) predicates are satisfied. "
-            "This is the single disclosure gate — renders green shield or amber warning."
+            "True when crypto checks pass AND all evaluated (non-restricted) predicates "
+            "pass the AND gate. RESTRICTED rows never count as failures."
         ),
     )
     predicate_results: List[PredicateResult]
@@ -145,6 +166,18 @@ class VerificationReceipt(BaseModel):
     verified_at: datetime = Field(..., description="UTC timestamp of backend verification")
     proof_expires_at: datetime = Field(
         ..., description="When the proof expires — shown as 'Verified until' in UI"
+    )
+    all_predicates_resolved: bool = Field(
+        ...,
+        description="False when any enterprise-requested predicate was RESTRICTED by the worker.",
+    )
+    has_restrictions: bool = Field(
+        ...,
+        description="True when at least one predicate was withheld (privacy restriction).",
+    )
+    restriction_notice: str = Field(
+        default="",
+        description="Human-readable summary of restricted credential types.",
     )
 
     @property

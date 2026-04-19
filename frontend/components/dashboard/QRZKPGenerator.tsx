@@ -34,8 +34,9 @@ function operatorLabel(op: string): string {
 }
 
 // ─── Task 4.2.3: Format threshold for display (never raw value) ───────────────
-function formatThreshold(threshold: number | boolean | null, credType: string): string {
+function formatThreshold(threshold: number | boolean | number[] | null, credType: string): string {
   if (threshold === null || threshold === undefined) return "—";
+  if (Array.isArray(threshold)) return threshold.join("–");
   if (typeof threshold === "boolean") return threshold ? "Yes" : "No";
   if (credType === "income") return `₹${threshold.toLocaleString("en-IN")}`;
   return String(threshold);
@@ -65,9 +66,15 @@ function downloadReceipt(receipt: VerificationReceipt) {
     `Overall Result: ${receipt.overall_result ? "✓ ACCEPTED" : "✗ CONDITIONS NOT MET"}`,
     "",
     "─── Predicate Results ─────────────────────",
-    ...receipt.predicate_results.map((p, i) =>
-      `  ${i + 1}. ${p.credential_type.replace(/_/g, " ").toUpperCase().padEnd(20)} ${operatorLabel(p.operator)} ${formatThreshold(p.threshold, p.credential_type).padEnd(12)} ${p.satisfied ? "✓ PASS" : "✗ FAIL"}`
-    ),
+    ...receipt.predicate_results.map((p, i) => {
+      const outcome =
+        p.status === "RESTRICTED"
+          ? "LOCK RESTRICTED"
+          : p.satisfied === true
+            ? "✓ PASS"
+            : "✗ FAIL";
+      return `  ${i + 1}. ${p.credential_type.replace(/_/g, " ").toUpperCase().padEnd(20)} ${operatorLabel(p.operator)} ${formatThreshold(p.threshold, p.credential_type).padEnd(12)} ${outcome}`;
+    }),
     "",
     "─── Signature ─────────────────────────────",
     receipt.proof_signature,
@@ -177,7 +184,8 @@ export default function QRZKPGenerator() {
   };
 
   // ── Safe counts for partial-failure display ───────────────────────────────────
-  const failingCount = verificationReceipt?.predicate_results.filter(p => !p.satisfied).length ?? 0;
+  const failingCount =
+    verificationReceipt?.predicate_results.filter((p) => p.satisfied === false).length ?? 0;
   const totalCount = verificationReceipt?.predicate_results.length ?? 0;
 
   return (
@@ -441,19 +449,31 @@ export default function QRZKPGenerator() {
                   <ShieldCheck className="w-3.5 h-3.5 text-[#0D6E6E]" /> Verification Breakdown
                 </h3>
                 <ul className="space-y-2">
-                  {verificationReceipt.predicate_results.map((p: PredicateResult, i: number) => (
+                  {verificationReceipt.predicate_results.map((p: PredicateResult, i: number) => {
+                    const restricted = p.status === "RESTRICTED";
+                    return (
                     <li
                       key={i}
                       className={`flex items-center gap-3 rounded-xl p-3 border ${
-                        p.satisfied
+                        restricted
+                          ? "border-gray-200 bg-gray-50"
+                          : p.satisfied
                           ? "bg-emerald-50 border-emerald-200"
                           : "bg-amber-50 border-amber-200"
                       }`}
                     >
                       <div className={`p-1.5 rounded-lg border ${
-                        p.satisfied ? "bg-white border-emerald-200" : "bg-white border-amber-200"
+                        restricted
+                          ? "border-gray-200 bg-white"
+                          : p.satisfied
+                          ? "bg-white border-emerald-200"
+                          : "bg-white border-amber-200"
                       }`}>
-                        <CredentialIcon type={p.credential_type} />
+                        {restricted ? (
+                          <Lock className="h-4 w-4 text-gray-500" />
+                        ) : (
+                          <CredentialIcon type={p.credential_type} />
+                        )}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[#1A1A2E] text-sm font-medium">
@@ -465,15 +485,23 @@ export default function QRZKPGenerator() {
                         </p>
                       </div>
                       <div className={`flex items-center gap-1 text-xs font-semibold ${
-                        p.satisfied ? "text-emerald-600" : "text-amber-600"
+                        restricted
+                          ? "text-gray-500"
+                          : p.satisfied
+                          ? "text-emerald-600"
+                          : "text-amber-600"
                       }`}>
-                        {p.satisfied
-                          ? <><CheckCircle2 className="w-4 h-4" /> PASS</>
-                          : <><XCircle className="w-4 h-4" /> FAIL</>
-                        }
+                        {restricted ? (
+                          <><Lock className="w-4 h-4" /> Restricted</>
+                        ) : p.satisfied ? (
+                          <><CheckCircle2 className="w-4 h-4" /> PASS</>
+                        ) : (
+                          <><X className="w-4 h-4" /> FAIL</>
+                        )}
                       </div>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               </motion.div>
             )}

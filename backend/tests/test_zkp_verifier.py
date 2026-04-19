@@ -327,6 +327,53 @@ class TestVerifyZkpPayload:
         assert receipt.proof_hash_display == receipt.proof_signature[:12]
 
 
+# ── Phase 4 — restricted_predicates on proof + receipt ────────────────────────
+
+
+class TestPhase4RestrictedPredicates:
+    def test_partial_proof_restricted_income(
+        self, private_key, vc_bundle, predicates
+    ):
+        """Worker withholds income; proof covers platform_rating only."""
+        proof = generate_proof(
+            vc_bundle,
+            predicates,
+            "session-partial-001",
+            private_key,
+            restricted_predicates=["income"],
+        )
+        assert proof.restricted_predicates == ["income"]
+        assert len(proof.predicate_results) == 1
+        assert proof.predicate_results[0].credential_type == "platform_rating"
+
+        pub = private_key.public_key()
+        receipt = verify_zkp_payload(proof, pub, predicates)
+
+        assert receipt.has_restrictions is True
+        assert receipt.all_predicates_resolved is False
+        assert "income" in receipt.restriction_notice.lower()
+        assert len(receipt.predicate_results) == 2
+        restricted_rows = [r for r in receipt.predicate_results if r.status == "RESTRICTED"]
+        assert len(restricted_rows) == 1
+        assert restricted_rows[0].satisfied is None
+        assert restricted_rows[0].credential_type == "income"
+        assert receipt.overall_result is True
+
+    def test_restricted_does_not_fail_overall_when_allowed_pass(
+        self, private_key, vc_bundle, predicates
+    ):
+        proof = generate_proof(
+            vc_bundle,
+            predicates,
+            "session-partial-002",
+            private_key,
+            restricted_predicates=["income"],
+        )
+        pub = private_key.public_key()
+        receipt = verify_zkp_payload(proof, pub, predicates)
+        assert receipt.overall_result is True
+
+
 # ── Task 3.2.2 + 3.2.3 — SessionManager ──────────────────────────────────────
 
 class TestSessionManagerExtensions:

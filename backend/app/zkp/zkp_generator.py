@@ -138,6 +138,7 @@ def sign_proof(
     expires_at: datetime,
     vc_id: str,
     private_key: Ed25519PrivateKey,
+    restricted_predicates: list[str] | None = None,
 ) -> str:
     """
     Task 2.1.4 — Sign the proof payload with Ed25519.
@@ -149,16 +150,21 @@ def sign_proof(
     Returns hex-encoded Ed25519 signature.
     """
     # Build the exact object that will be signed — must be deterministic
-    signing_payload = {
+    rp = list(restricted_predicates or [])
+    signing_payload: dict = {
         "commitment": commitment,
         "expires_at": expires_at.isoformat(),
         "issued_at": issued_at.isoformat(),
         "nonce": nonce_hex,
         "predicate_hash": predicate_hash,
-        "predicate_results": [pr.model_dump() for pr in predicate_results],
+        "predicate_results": [
+            pr.model_dump(mode="json", exclude_none=True) for pr in predicate_results
+        ],
         "session_id": session_id,
         "vc_id": vc_id,
     }
+    if rp:
+        signing_payload["restricted_predicates"] = rp
     # Canonical JSON — sort_keys ensures deterministic byte sequence
     payload_bytes = json.dumps(signing_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
     signature = private_key.sign(payload_bytes)
@@ -171,13 +177,16 @@ def compute_overall_result(results: list[PredicateResult], logic: Literal["AND",
     """
     Task 2.2.1 — AND: all predicates must be satisfied.
     Task 2.2.2 — OR:  at least one predicate must be satisfied.
+
+    Phase 4 — Rows with satisfied=None (e.g. RESTRICTED) are excluded from the gate.
     """
-    if not results:
+    evaluated = [r for r in results if r.satisfied is not None]
+    if not evaluated:
         return False
     if logic == "AND":
-        return all(r.satisfied for r in results)
+        return all(r.satisfied for r in evaluated)
     elif logic == "OR":
-        return any(r.satisfied for r in results)
+        return any(r.satisfied for r in evaluated)
     else:
         raise ValueError(f"Unknown logic gate: {logic!r}")
 
@@ -200,6 +209,7 @@ def generate_proof(
     private_key: Ed25519PrivateKey,
     logic: Literal["AND", "OR"] = "AND",
     ttl_hours: int = 720,
+    restricted_predicates: list[str] | None = None,
 ) -> ZKProofPayload:
     """
     Task 2.1.5 — Orchestrate the full proof generation pipeline.
@@ -225,6 +235,15 @@ def generate_proof(
     Raw claim values from vc_bundle["claims"] are evaluated and immediately
     discarded — they never appear in any field of the returned object.
     """
+    rp = list(restricted_predicates or [])
+    for t in rp:
+        if not any(p["credential_type"] == t for p in predicates):
+            raise ValueError(f"restricted_predicates: unknown credential_type {t!r}")
+
+    allowed_preds = [p for p in predicates if p["credential_type"] not in set(rp)]
+    if not allowed_preds:
+        raise ValueError("At least one non-restricted predicate is required to build a proof")
+
     # ── Step 1: Timestamps (Task 2.3.1-2)
     issued_at = datetime.now(timezone.utc)
     expires_at = _compute_expiry(issued_at, ttl_hours)
@@ -237,7 +256,7 @@ def generate_proof(
     claims = vc_bundle.get("claims", {})
     predicate_results: list[PredicateResult] = []
 
-    for pred in predicates:
+    for pred in allowed_preds:
         cred_type = pred["credential_type"]
         operator = pred["operator"]
         threshold = pred["value"]
@@ -259,12 +278,12 @@ def generate_proof(
             )
         )
 
-    # ── Step 4: Compute predicate hash (Task 1.2.2)
-    predicate_hash = compute_predicate_hash(predicates)
+    # ── Step 4: Compute predicate hash (Task 1.2.2) — allowed predicates only (Phase 4)
+    predicate_hash = compute_predicate_hash(allowed_preds)
 
     # ── Step 5: Compute HMAC commitment (Task 2.1.3)
     vc_sig_bytes = bytes.fromhex(vc_bundle.get("vc_signature", "")) if vc_bundle.get("vc_signature") else b""
-    commitment = compute_commitment(vc_sig_bytes, predicates, nonce, private_key)
+    commitment = compute_commitment(vc_sig_bytes, allowed_preds, nonce, private_key)
 
     # ── Step 6: Sign the proof (Task 2.1.4)
     proof_signature = sign_proof(
@@ -277,6 +296,7 @@ def generate_proof(
         expires_at=expires_at,
         vc_id=vc_bundle["vc_id"],
         private_key=private_key,
+        restricted_predicates=rp,
     )
 
     # ── Step 7: Assemble and return ZKProofPayload
@@ -286,6 +306,7 @@ def generate_proof(
         commitment=commitment,
         proof_signature=proof_signature,
         predicate_results=predicate_results,
+        restricted_predicates=rp,
         nonce=nonce_hex,
         issued_at=issued_at,
         expires_at=expires_at,

@@ -29,6 +29,7 @@ export function useIdentityData() {
       const res = await fetch('/api/vault');
       const currentData = await res.json();
       const mutated = mutationFn(currentData);
+      const preserveLocalBankVerification = mutated?.bank_verified === true;
       
       await fetch('/api/vault', {
          method: 'POST',
@@ -36,7 +37,12 @@ export function useIdentityData() {
       });
       
       setData(mutated);
-      window.dispatchEvent(new Event('vault_updated'));
+      // If this mutation marks bank verification complete, keep it visible in-session.
+      // A browser refresh/logout still resets to false via GET /api/vault policy.
+      if (!preserveLocalBankVerification) {
+        window.dispatchEvent(new Event('vault_updated'));
+      }
+      window.dispatchEvent(new Event('vault_session_changed'));
     } catch (e) {
       console.error("Mutation protocol failed: ", e);
     }

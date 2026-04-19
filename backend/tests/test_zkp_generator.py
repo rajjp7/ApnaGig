@@ -249,7 +249,10 @@ class TestSignProof:
             "issued_at": args["issued_at"].isoformat(),
             "nonce": args["nonce_hex"],
             "predicate_hash": args["predicate_hash"],
-            "predicate_results": [pr.model_dump() for pr in args["predicate_results"]],
+            "predicate_results": [
+                pr.model_dump(mode="json", exclude_none=True)
+                for pr in args["predicate_results"]
+            ],
             "session_id": args["session_id"],
             "vc_id": args["vc_id"],
         }

@@ -246,6 +246,9 @@ class TestVerificationReceipt:
             proof_signature="abcdef1234567890deadbeef",
             verified_at=now,
             proof_expires_at=now + timedelta(hours=720),
+            all_predicates_resolved=True,
+            has_restrictions=False,
+            restriction_notice="",
         )
         assert receipt.proof_hash_display == "abcdef123456"
         assert len(receipt.proof_hash_display) == 12
@@ -267,5 +270,8 @@ class TestVerificationReceipt:
             proof_signature="x" * 24,
             verified_at=now,
             proof_expires_at=now + timedelta(hours=720),
+            all_predicates_resolved=True,
+            has_restrictions=False,
+            restriction_notice="",
         )
         assert receipt.overall_result is False

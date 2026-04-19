@@ -57,12 +57,21 @@ export async function GET() {
       vault = raw.version === VAULT_VERSION ? raw : { ...DEFAULT_DB };
     } else {
       vault = { ...DEFAULT_DB };
-      fs.writeFileSync(DB_PATH, JSON.stringify(vault, null, 2));
+      // Do not create the file on read — only POST (or signup mutations) persist.
+      // Logout deletes the file; "file exists" means a saved session for the UI.
     }
 
-    // Always require fresh verification — never carry over a previous verified state.
+    // Always require bank verification flow: never expose persisted verified state.
     vault.bank_verified = false;
     vault.bank_score = 0;
+    vault.confidence = {
+      ...vault.confidence,
+      signals: (vault.confidence?.signals ?? []).map((s: any) =>
+        s.label === "Bank statement verified"
+          ? { ...s, points: 0, status: "fail" }
+          : s
+      ),
+    };
 
     return NextResponse.json(vault);
   } catch {
@@ -77,5 +86,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, message: "Database mutated cleanly." });
   } catch (err) {
     return NextResponse.json({ success: false, error: "Mutation failed" }, { status: 500 });
+  }
+}
+
+export async function DELETE() {
+  try {
+    if (fs.existsSync(DB_PATH)) {
+      fs.unlinkSync(DB_PATH);
+    }
+    return NextResponse.json({ success: true, message: "Vault file removed." });
+  } catch {
+    return NextResponse.json({ success: false, error: "Failed to delete vault file." }, { status: 500 });
   }
 }

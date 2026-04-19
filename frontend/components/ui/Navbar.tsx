@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { LogIn, LogOut, User, ChevronDown, LayoutGrid, Globe, Newspaper } from "lucide-react";
 import { ApnaGigLogo } from "./Logo";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
@@ -12,7 +12,28 @@ export default function Navbar() {
   const router = useRouter();
   const [profileOpen, setProfileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  /** `true` when `mock-worker-data.json` exists (see `/api/vault/session`). */
+  const [vaultPersisted, setVaultPersisted] = useState<boolean | null>(null);
   const isAuthPage = pathname === "/login" || pathname === "/signup";
+
+  const refreshVaultSession = useCallback(() => {
+    fetch("/api/vault/session")
+      .then((r) => r.json())
+      .then((j: { persisted?: boolean }) => setVaultPersisted(Boolean(j.persisted)))
+      .catch(() => setVaultPersisted(false));
+  }, []);
+
+  useEffect(() => {
+    refreshVaultSession();
+    window.addEventListener("vault_updated", refreshVaultSession);
+    window.addEventListener("vault_session_changed", refreshVaultSession);
+    return () => {
+      window.removeEventListener("vault_updated", refreshVaultSession);
+      window.removeEventListener("vault_session_changed", refreshVaultSession);
+    };
+  }, [refreshVaultSession]);
+
+  const showSignIn = vaultPersisted !== true;
 
   if (pathname.startsWith("/recruiter-dashboard")) return null;
 
@@ -163,12 +184,14 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                {showSignIn ? (
                 <Link
                   href="/login"
                   className="text-[#6B7280] hover:text-[#1A1A2E] transition-colors hidden md:flex items-center gap-2"
                 >
                   <LogIn className="w-4 h-4" /> Sign In
                 </Link>
+                ) : null}
                 <Link
                   href="/signup"
                   className="px-6 py-3 bg-[#0D6E6E] text-white rounded-[8px] hover:bg-[#0a5252] shadow-card-hover transition-all flex items-center gap-2"

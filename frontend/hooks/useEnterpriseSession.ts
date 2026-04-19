@@ -7,8 +7,11 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 export interface PredicateResult {
     credential_type: string;
     operator: string;
-    threshold: number | boolean | null;
-    satisfied: boolean;
+    threshold: number | boolean | number[] | null;
+    /** null when backend marks predicate as RESTRICTED (Phase 4). */
+    satisfied: boolean | null;
+    /** "RESTRICTED" when worker withheld this credential (Phase 4). */
+    status?: string;
 }
 
 export interface VerificationReceipt {
@@ -18,6 +21,14 @@ export interface VerificationReceipt {
     proof_signature: string;
     verified_at: string;       // ISO datetime string
     proof_expires_at: string;  // ISO datetime string
+    /** Credential types withheld by worker privacy settings (Phase 3 wallet WS). */
+    restricted_predicates?: string[];
+    /** Phase 4 — backend receipt: any predicate was privacy-restricted. */
+    has_restrictions?: boolean;
+    /** Phase 4 — false when worker restricted at least one requested predicate. */
+    all_predicates_resolved?: boolean;
+    /** Phase 4 — human-readable restriction summary from backend. */
+    restriction_notice?: string;
 }
 
 type ConnectionState = "idle" | "waiting_for_scan" | "connected" | "disconnected";
@@ -79,8 +90,8 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
                     setConnectionState("disconnected");
                 } else if (data.type === "PARSE_PREVIEW") {
                     setNlpPreview(data.data);
-                } else if (data.type === "VERIFICATION_COMPLETE") {
-                    // Task 4.1.1 — Parse VERIFICATION_COMPLETE into typed VerificationReceipt
+                } else if (data.type === "VERIFICATION_COMPLETE" || data.type === "VERIFICATION_RESPONSE") {
+                    // Task 4.1.1 — Parse wallet proof payload (legacy COMPLETE or Phase 3 RESPONSE)
                     const receipt: VerificationReceipt = data.data as VerificationReceipt;
                     setVerificationReceipt(receipt);
                     // Task 4.1.3 — Derive proofExpiry from receipt.proof_expires_at
