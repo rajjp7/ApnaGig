@@ -162,8 +162,8 @@ class OnboardRequest(BaseModel):
     phone_number: str
     full_name: str
     address: str
-    platforms: list[str]
-
+    platforms: list[str]   
+    eshram_uan: str | None = None
 
 class OnboardResponse(BaseModel):
     verifiable_credential: dict

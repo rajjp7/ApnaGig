@@ -7,6 +7,7 @@ import {
   Smartphone, Zap, CheckCircle2 
 } from "lucide-react";
 import { ApnaGigLogo } from "@/components/ui/Logo";
+import NewsSection from "@/app/components/NewsSection";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -279,6 +280,9 @@ export default function LandingPage() {
             </div>
          </div>
       </section>
+
+      {/* News Section */}
+      <NewsSection />
 
       {/* 5. GIGANTIC CTA */}
       <section className="relative w-full min-h-[500px] lg:min-h-[600px] flex items-center justify-center bg-[#FAFAF9] overflow-hidden border-b border-gray-200">

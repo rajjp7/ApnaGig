@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Globe, Scan } from "lucide-react";
+import {
+  ArrowLeft, Globe, Scan, ShieldCheck, ShieldAlert, CheckCircle2,
+  XCircle, Loader2, WifiOff, FileJson, Wallet
+} from "lucide-react";
 import IdentityNode from "@/components/dashboard/IdentityNode";
 import GraphAnalytics from "@/components/dashboard/GraphAnalytics";
 import PlatformMetrics from "@/components/dashboard/PlatformMetrics";
@@ -85,13 +88,12 @@ export default function CredentialsPage() {
               <div className="flex justify-between items-center border-b border-gray-200 pb-4">
                 <h3 className="font-semibold text-[#1A1A2E]">Secure connection</h3>
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-semibold uppercase ${
-                    connectionState === "connected"
+                  className={`px-3 py-1 rounded-full text-xs font-semibold uppercase ${connectionState === "connected"
                       ? "bg-green-500/20 text-green-400"
                       : connectionState === "connecting"
                         ? "bg-yellow-500/20 text-yellow-500"
                         : "bg-red-500/20 text-red-500"
-                  }`}
+                    }`}
                 >
                   {connectionState}
                 </span>

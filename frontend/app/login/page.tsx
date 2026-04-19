@@ -41,11 +41,35 @@ export default function Login() {
         </div>
         
         <div className="space-y-4 relative z-10">
-          <input type={role === "worker" ? "email" : "text"} placeholder={role === "worker" ? "Email address" : "Enterprise ID or Email"} className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium" required />
-          <input type="password" placeholder="Password" className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium" required />
+          {role === "worker" ? (
+            <input 
+              type="password" 
+              inputMode="numeric" 
+              pattern="[0-9]*" 
+              maxLength={6} 
+              placeholder="Enter 6-digit PIN" 
+              className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium text-center text-2xl tracking-[0.2em]" 
+              required 
+            />
+          ) : (
+            <>
+              <input 
+                type="text" 
+                placeholder="Enterprise ID or Email" 
+                className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium" 
+                required 
+              />
+              <input 
+                type="password" 
+                placeholder="Password" 
+                className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium" 
+                required 
+              />
+            </>
+          )}
           
           <button type="submit" className="block w-full py-4 mt-8 text-center bg-[#0D6E6E] text-white font-bold rounded-[12px] hover:bg-[#0a5252] shadow-card-hover transition-all tracking-wide">
-             Authenticate Session
+             {role === "worker" ? "Verify PIN" : "Authenticate Session"}
           </button>
         </div>
         
