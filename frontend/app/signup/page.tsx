@@ -8,6 +8,25 @@ import { Building2, UserCircle2 } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { toast } from 'sonner';
 
+function onboardedConfidence(name: string, phone: string, address: string) {
+  let score = 0;
+  const signals = [];
+  if (name.length > 2)    { score += 10; signals.push({ label: "Name verified",           points: 10, status: "pass" }); }
+  else                              signals.push({ label: "Name verified",           points: 0,  status: "fail" });
+  if (phone)              { score += 10; signals.push({ label: "Phone confirmed",         points: 10, status: "pass" }); }
+  else                              signals.push({ label: "Phone confirmed",         points: 0,  status: "fail" });
+  if (address.length > 10){ score += 5;  signals.push({ label: "Address provided",        points: 5,  status: "pass" }); }
+  else                              signals.push({ label: "Address provided",        points: 0,  status: "fail" });
+  score += 10; signals.push({ label: "Platform linked",         points: 10, status: "pass" });
+  score += 5;  signals.push({ label: "Multiple platforms",      points: 5,  status: "pass" });
+  signals.push({ label: "Bank statement verified", points: 0,  status: "fail" });
+  signals.push({ label: "AA consent verified",     points: 0,  status: "fail" });
+  score += 5;  signals.push({ label: "No fraud flags",          points: 5,  status: "pass" });
+  const tier = score >= 80 ? "high" : score >= 50 ? "medium" : "low";
+  const tierLabel = score >= 80 ? "High confidence" : score >= 50 ? "Medium confidence" : "Low confidence — more verification needed";
+  return { score, max_score: 100, tier, tier_label: tierLabel, signals };
+}
+
 export default function Signup() {
   const [role, setRole] = useState<"worker" | "recruiter">("worker");
 
@@ -16,6 +35,7 @@ export default function Signup() {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [uan, setUan] = useState('');
+  const [aadhar, setAadhar] = useState('');
   
   // Recruiter Fields
   const [companyName, setCompanyName] = useState('');
@@ -40,7 +60,8 @@ export default function Signup() {
           full_name: fullName,
           address: address,
           platforms: ["zomato", "swiggy"],
-          eshram_uan: uan || undefined
+          eshram_uan: uan || undefined,
+          aadhar_number: aadhar || undefined,
         };
 
         const res = await fetch("http://localhost:8000/workers/onboard", {
@@ -51,26 +72,36 @@ export default function Signup() {
 
         if (!res.ok) throw new Error("Failed to onboard on backend");
 
-        const { verifiable_credential } = await res.json();
+        const { verifiable_credential, confidence } = await res.json();
 
         await mutateVault((prev: any) => ({
           ...prev,
           name: fullName,
+          phone,
+          address,
           settings: { ...prev?.settings, phone, address },
-          verifiable_credential: verifiable_credential
+          verifiable_credential,
+          bank_verified: false,
+          bank_score: 0,
+          confidence: confidence ?? onboardedConfidence(fullName, phone, address),
         }));
 
         router.push('/dashboard/verify');
       } catch (e) {
         console.error(e);
         toast.error("Error onboarding worker", { description: "Simulating offline storage fallback." });
-        
-        // Offline Mock Fallback
+
+        // Offline fallback — still set confidence to 45
         await mutateVault((prev: any) => ({
           ...prev,
           name: fullName,
+          phone,
+          address,
           settings: { ...prev?.settings, phone, address },
-          openToWork: true
+          bank_verified: false,
+          bank_score: 0,
+          openToWork: true,
+          confidence: onboardedConfidence(fullName, phone, address),
         }));
         setTimeout(() => router.push('/dashboard/verify'), 1500);
 
@@ -136,6 +167,14 @@ export default function Signup() {
                 value={uan}
                 onChange={(e) => setUan(e.target.value)}
                 className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium"
+              />
+              <input
+                type="text"
+                placeholder="Aadhaar Number (12 digits)"
+                value={aadhar}
+                onChange={(e) => setAadhar(e.target.value.replace(/\D/g, '').slice(0, 12))}
+                className="w-full p-4 bg-[#FAFAF9] border border-gray-200 rounded-[12px] text-[#1A1A2E] outline-none focus:border-[#0D6E6E]/50 focus:bg-white transition-colors placeholder:text-gray-400 font-medium"
+                maxLength={12}
               />
             </>
           ) : (

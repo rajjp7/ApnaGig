@@ -50,10 +50,11 @@ export default function BankCredentialCard() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [submitting, setSubmitting] = useState(false);
+  const [justVerified, setJustVerified] = useState(false);
 
   if (loading || !data) return null;
 
-  const verified     = data?.bank_verified === true;
+  const verified     = data?.bank_verified === true || justVerified;
   const bankScore    = data?.bank_score ?? 0;
   const bankIncome   = data?.bank_monthly_income ?? 0;
   const bankCV       = data?.bank_income_cv ?? null;
@@ -102,6 +103,7 @@ export default function BankCredentialCard() {
 
       if (api.status === "pass") {
         toast.success("Bank Credential Issued", { description: `₹${api.monthly_income_extracted.toLocaleString()}/month verified.` });
+        setJustVerified(true);
         setExpanded(false);
       } else {
         toast.error("Verification Failed", { description: api.flags?.[0] ?? "Income did not meet thresholds." });
@@ -125,6 +127,7 @@ export default function BankCredentialCard() {
       const api = await res.json();
       await patchVault(api.bank_score, api.monthly_income_extracted, true, api.income_variability_cv, api.months_analyzed);
       toast.success("Bank Credential Issued", { description: `₹${api.monthly_income_extracted.toLocaleString()}/month extracted across ${api.months_analyzed} months.` });
+      setJustVerified(true);
       setExpanded(false);
       setFile(null);
     } catch {

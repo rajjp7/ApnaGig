@@ -3,18 +3,22 @@
 import { useIdentityData } from "@/lib/useIdentityData";
 import { User, LogOut, ShieldAlert, Key } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { useState } from "react";
 
 export default function ProfilePage() {
   const { data } = useIdentityData();
   const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleLogout = () => {
-    if (typeof window !== "undefined") {
-      // Wipes the local ZKP vault completely
-      window.localStorage.removeItem("identity_vault");
-      router.push("/login"); // Immediately route back to login
-    }
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      // Reset the server-side vault (mock-worker-data.json) to a clean state
+      await fetch('/api/logout', { method: 'POST' });
+    } catch { /* best-effort */ }
+    // Notify all useIdentityData hooks to refetch with the wiped vault
+    window.dispatchEvent(new Event('vault_updated'));
+    router.push("/login");
   };
 
   if (!data) {
@@ -27,7 +31,7 @@ export default function ProfilePage() {
     <main className="flex-1 container mx-auto p-4 md:p-12 max-w-4xl">
       <header className="mb-12">
         <h1 className="text-3xl tracking-tight font-medium text-[#1A1A2E] flex items-center gap-3">
-          <User className="w-8 h-8 text-[#0D6E6E]" /> Vault & Identity Settings
+          <User className="w-8 h-8 text-[#0D6E6E]" /> Vault &amp; Identity Settings
         </h1>
         <p className="text-[#6B7280] mt-2 text-sm font-medium">Manage your local decentralized identity</p>
       </header>
@@ -60,14 +64,15 @@ export default function ProfilePage() {
         <div className="bg-white border border-red-500/20 p-8 rounded-3xl shadow-xl border-t-red-500/50 flex flex-col justify-center">
            <h3 className="text-red-400 font-medium text-xl mb-4 flex items-center gap-2"><ShieldAlert className="w-5 h-5" /> Danger Zone</h3>
            <p className="text-[#6B7280] text-sm mb-8 leading-relaxed">
-             Logging out will permanently wipe your Local Storage vault containing your aggregated Trust Scores and Platform Credentials. You will need to restore them again via Telegram auth.
+             Logging out will permanently wipe your vault containing your aggregated Trust Scores and Platform Credentials. You will need to go through verification again after logging back in.
            </p>
 
-           <button 
+           <button
              onClick={handleLogout}
-             className="w-full flex justify-center items-center gap-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold py-4 rounded-xl border border-red-500/20 transition-colors"
+             disabled={loggingOut}
+             className="w-full flex justify-center items-center gap-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-bold py-4 rounded-xl border border-red-500/20 transition-colors disabled:opacity-50"
            >
-             <LogOut className="w-5 h-5" /> Wipe Vault & Log Out
+             <LogOut className="w-5 h-5" /> {loggingOut ? "Wiping Vault..." : "Wipe Vault & Log Out"}
            </button>
         </div>
       </div>

@@ -22,7 +22,7 @@ def process_message(user_id: int, text: str) -> str:
     if user_id not in sessions:
         sessions[user_id] = {
             "stage": "awaiting_name",
-            "data": {"name": None, "phone_confirmed": None, "address": None, "platforms": []},
+            "data": {"name": None, "phone_confirmed": None, "address": None, "platforms": [], "aadhar": None},
             "retries": 0,
         }
         return (
@@ -88,6 +88,18 @@ def process_message(user_id: int, text: str) -> str:
         chosen = [PLATFORMS[t] for t in tokens if t in PLATFORMS]
         if chosen:
             session["data"]["platforms"] = chosen
+            session["stage"] = "awaiting_aadhar"
+            session["retries"] = 0
+            return "Great! Last step — what's your Aadhaar card number? (12 digits)"
+        session["retries"] += 1
+        if session["retries"] >= 3:
+            session["retries"] = 0
+        return "Please reply with numbers from the list. Example: 1,3"
+
+    if stage == "awaiting_aadhar":
+        digits = re.sub(r"\D", "", text)
+        if len(digits) == 12:
+            session["data"]["aadhar"] = digits
             session["stage"] = "complete"
             d = session["data"]
             payload = {
@@ -95,22 +107,23 @@ def process_message(user_id: int, text: str) -> str:
                 "phone_number": d["phone_confirmed"],
                 "address": d["address"],
                 "platforms": d["platforms"],
+                "aadhar_number": d["aadhar"],
             }
-
             session["_pending_payload"] = payload
             first_name = d["name"].split()[0]
+            masked_aadhar = "XXXX-XXXX-" + d["aadhar"][-4:]
             return (
-                f"Your GigID profile is ready!\n\n"
+                f"Profile ready, {first_name}!\n\n"
                 f"Name: {d['name']}\n"
                 f"Phone: {d['phone_confirmed']}\n"
-                f"Address: {d['address']}\n"
-                f"Platforms: {', '.join(d['platforms'])}\n\n"
-                f"Welcome to GigID, {first_name}! A lender or partner can now verify your profile."
+                f"Platforms: {', '.join(d['platforms'])}\n"
+                f"Aadhaar: {masked_aadhar}\n\n"
+                f"A lender or partner can now verify your GigID profile."
             )
         session["retries"] += 1
         if session["retries"] >= 3:
             session["retries"] = 0
-        return "Please reply with numbers from the list. Example: 1,3"
+        return "Please enter a valid 12-digit Aadhaar number."
 
     return "Something went wrong. Please try again."
 
@@ -141,15 +154,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     print(f"Backend response: {resp.status_code} {resp.text}")
                     if resp.status_code == 200:
                         data = resp.json()
-                        reply += f"\n\n{data.get('message', '')}"
-                        for rec in data.get("db_records", []):
-                            reply += (
-                                f"\n\n--- {rec['platform']} ---"
-                                f"\n  Status: {rec['account_status']}"
-                                f"\n  Trips: {rec['total_trips']}"
-                                f"\n  Rating: {rec['average_rating']}"
-                                f"\n  Monthly income: {rec['monthly_income_inr']} INR"
-                            )
+                        conf = data.get("confidence", {})
+                        score = conf.get("score", "—")
+                        tier = conf.get("tier_label", "")
+                        reply += f"\n\nTrust score: {score}/100 — {tier}"
                     else:
                         reply += f"\n\nBackend error: {resp.status_code}"
             except Exception as e:

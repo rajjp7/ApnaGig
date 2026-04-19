@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { LogIn, User, ChevronDown, LayoutGrid, Globe } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { LogIn, LogOut, User, ChevronDown, LayoutGrid, Globe } from "lucide-react";
 import { ApnaGigLogo } from "./Logo";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
@@ -9,7 +9,9 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [profileOpen, setProfileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const isAuthPage = pathname === "/login" || pathname === "/signup";
 
   if (pathname.startsWith("/recruiter-dashboard")) return null;
@@ -22,6 +24,15 @@ export default function Navbar() {
     { name: "Overview", href: "/dashboard/overview", icon: LayoutGrid },
     { name: "Credentials", href: "/dashboard/credentials", icon: Globe },
   ];
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch('/api/logout', { method: 'POST' });
+    } catch { /* best-effort */ }
+    window.dispatchEvent(new Event('vault_updated'));
+    router.push("/login");
+  };
 
   return (
     <nav className="w-full border-b border-gray-200/60 bg-[#FAFAF9]/90 backdrop-blur-md sticky top-0 z-50 transition-colors duration-300">
@@ -125,12 +136,14 @@ export default function Navbar() {
           <div className="flex items-center gap-4 text-sm font-semibold">
             {inWorkspace ? (
               <>
-                <Link
-                  href="/login"
-                  className="text-[#6B7280] hover:text-[#1A1A2E] transition-colors hidden md:flex items-center gap-2"
+                {/* Logged-in state: show Log Out instead of Sign In */}
+                <button
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className="text-[#6B7280] hover:text-red-500 transition-colors hidden md:flex items-center gap-2 disabled:opacity-50"
                 >
-                  <LogIn className="w-4 h-4" /> Sign In
-                </Link>
+                  <LogOut className="w-4 h-4" /> {loggingOut ? "Logging out..." : "Log Out"}
+                </button>
                 <Link
                   href="/dashboard/profile"
                   className="flex items-center gap-2 px-5 py-2.5 bg-[#0D6E6E] text-white rounded-[8px] hover:bg-[#0a5252] transition-colors text-xs tracking-wide uppercase shadow-soft"
