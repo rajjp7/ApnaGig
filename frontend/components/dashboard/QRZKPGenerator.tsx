@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { Bot, FileJson, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, QrCode, TriangleAlert, Star, DollarSign, Scale, Clock, ChevronRight, XCircle, Download, ShieldAlert } from "lucide-react";
+import { Bot, FileJson, ArrowRight, ShieldCheck, RefreshCw, CheckCircle2, QrCode, TriangleAlert, Star, DollarSign, Scale, Clock, ChevronRight, X, Download, ShieldAlert } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEnterpriseSession, type VerificationReceipt, type PredicateResult } from "@/hooks/useEnterpriseSession";
 import { ConnectionTerminal } from "@/components/enterprise/ConnectionTerminal";

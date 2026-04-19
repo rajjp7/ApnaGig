@@ -4,10 +4,6 @@ import { useSearchParams } from "next/navigation";
 import { useWalletSession } from "@/hooks/useWalletSession";
 import { WalletVerificationApproval } from "@/components/wallet/WalletVerificationApproval";
 import {
-<<<<<<< HEAD
-    CheckCircle2, XCircle, ShieldCheck, ShieldAlert,
-    Wallet, WifiOff, Loader2, FileJson
-=======
   CheckCircle2,
   X,
   ShieldCheck,
@@ -16,7 +12,6 @@ import {
   WifiOff,
   Loader2,
   Lock,
->>>>>>> 382f2b6 (merging rishi)
 } from "lucide-react";
 
 function opLabel(op: string) {
@@ -158,7 +153,7 @@ export default function WalletPage() {
                                         <span className={`flex items-center gap-1 font-semibold ${p.satisfied ? "text-emerald-400" : "text-amber-400"}`}>
                                             {p.satisfied
                                                 ? <><CheckCircle2 className="w-3.5 h-3.5" /> PASS</>
-                                                : <><XCircle className="w-3.5 h-3.5" /> FAIL</>
+                                                : <><X className="w-3.5 h-3.5" /> FAIL</>
                                             }
                                         </span>
                                     </li>

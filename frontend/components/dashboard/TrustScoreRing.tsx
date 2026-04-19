@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { ShieldCheck, CheckCircle2, XCircle, MinusCircle } from "lucide-react";
+import { ShieldCheck, CheckCircle2, X, MinusCircle } from "lucide-react";
 
 type Signal = { label: string; points: number; status: string };
 
@@ -70,7 +70,7 @@ export default function TrustScoreRing({ score = 0, tier = "low", tier_label = "
                 ) : s.status === "skip" ? (
                   <MinusCircle className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                 ) : (
-                  <XCircle className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                  <X className="w-3.5 h-3.5 text-red-500 shrink-0" />
                 )}
                 {s.label}
               </div>

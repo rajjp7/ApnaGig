@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useIdentityData } from "@/lib/useIdentityData";
-import { Building2, ShieldPlus, Landmark, CheckCircle2, XCircle, ArrowRight, ArrowLeft } from "lucide-react";
+import { Building2, ShieldPlus, Landmark, CheckCircle2, X, ArrowRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -138,7 +138,7 @@ export default function EshramPage() {
           {/* UAN Badge / Registration Status */}
           <div className={`p-6 rounded-3xl border flex items-center gap-4 ${uan ? 'bg-[#FAFAF9] border-gray-200 shadow-sm' : 'bg-red-50/50 border-red-100'}`}>
             <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${uan ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
-              {uan ? <ShieldPlus className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}
+              {uan ? <ShieldPlus className="w-6 h-6" /> : <X className="w-6 h-6" />}
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-widest font-bold text-[#6B7280] mb-1">e-Shram Registration</p>
