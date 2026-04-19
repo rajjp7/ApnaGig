@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, ShieldPlus, PenLine, FileText, Upload,
-  IndianRupee, CheckCircle2, XCircle, AlertTriangle,
+  IndianRupee, CheckCircle2, X, AlertTriangle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useIdentityData } from "@/lib/useIdentityData";
@@ -266,7 +266,7 @@ export default function BankVerificationPage() {
                 <div className="flex items-center gap-3 mb-6 relative z-10">
                   {result.status === "pass"
                     ? <CheckCircle2 className="w-6 h-6 text-green-400" />
-                    : <XCircle className="w-6 h-6 text-red-400" />}
+                    : <X className="w-6 h-6 text-red-400" />}
                   <h2 className="text-white font-medium">
                     {result.status === "pass" ? "Verification Passed" : "Verification Failed"}
                   </h2>

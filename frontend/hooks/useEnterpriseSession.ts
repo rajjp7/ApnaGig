@@ -2,16 +2,42 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 
+// ── Types (Task 4.1.1) ─────────────────────────────────────────────────────────
+
+export interface PredicateResult {
+    credential_type: string;
+    operator: string;
+    threshold: number | boolean | null;
+    satisfied: boolean;
+}
+
+export interface VerificationReceipt {
+    session_id: string;
+    overall_result: boolean;
+    predicate_results: PredicateResult[];
+    proof_signature: string;
+    verified_at: string;       // ISO datetime string
+    proof_expires_at: string;  // ISO datetime string
+}
+
 type ConnectionState = "idle" | "waiting_for_scan" | "connected" | "disconnected";
 
+// ── Hook ───────────────────────────────────────────────────────────────────────
+
 export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000') {
-    const [sessionId, setSessionId] = useState<string | null>(null);
-    const [connectionState, setConnectionState] = useState<ConnectionState>("idle");
+    const [sessionId, setSessionId]               = useState<string | null>(null);
+    const [connectionState, setConnectionState]   = useState<ConnectionState>("idle");
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const [walletResponse, setWalletResponse] = useState<any | null>(null);
+    const [walletResponse, setWalletResponse]     = useState<any | null>(null);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const [nlpPreview, setNlpPreview] = useState<any | null>(null);
-    
+    const [nlpPreview, setNlpPreview]             = useState<any | null>(null);
+
+    // Task 4.1.2 — VerificationReceipt state from VERIFICATION_COMPLETE event
+    const [verificationReceipt, setVerificationReceipt] = useState<VerificationReceipt | null>(null);
+
+    // Task 4.1.3 — proofExpiry derived from receipt, displayed as "Verified until [date]"
+    const [proofExpiry, setProofExpiry]           = useState<Date | null>(null);
+
     const wsRef = useRef<WebSocket | null>(null);
 
     // Manually triggered — called only after the loan officer confirms the NLP preview.
@@ -32,7 +58,6 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
     }, [backendUrl, sessionId]);
 
     useEffect(() => {
-        // Task 2.3: WebSocket Client Implementation
         if (!sessionId) return;
 
         const wsUrl = backendUrl.replace(/^http/, 'ws') + `/ws/enterprise/${sessionId}`;
@@ -47,14 +72,23 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
         ws.onmessage = (event) => {
             try {
                 const data = JSON.parse(event.data);
+
                 if (data.type === "status" && data.message === "wallet_connected") {
                     setConnectionState("connected");
                 } else if (data.type === "status" && data.message === "peer_disconnected") {
                     setConnectionState("disconnected");
                 } else if (data.type === "PARSE_PREVIEW") {
                     setNlpPreview(data.data);
+                } else if (data.type === "VERIFICATION_COMPLETE") {
+                    // Task 4.1.1 — Parse VERIFICATION_COMPLETE into typed VerificationReceipt
+                    const receipt: VerificationReceipt = data.data as VerificationReceipt;
+                    setVerificationReceipt(receipt);
+                    // Task 4.1.3 — Derive proofExpiry from receipt.proof_expires_at
+                    setProofExpiry(new Date(receipt.proof_expires_at));
+                    // Also set walletResponse for backward compatibility with QRZKPGenerator
+                    setWalletResponse(data.data);
                 } else {
-                    // Data payload scenario (e.g. VERIFICATION_RESPONSE or actual payload)
+                    // Fallback for other data payloads
                     setWalletResponse(data);
                 }
             } catch (e) {
@@ -80,6 +114,20 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
         }
     }, []);
 
+    // Reset all session state (called on handleReset in the generator)
+    const resetSession = useCallback(() => {
+        if (wsRef.current) {
+            wsRef.current.close();
+            wsRef.current = null;
+        }
+        setSessionId(null);
+        setConnectionState("idle");
+        setWalletResponse(null);
+        setNlpPreview(null);
+        setVerificationReceipt(null);
+        setProofExpiry(null);
+    }, []);
+
     return {
         sessionId,
         connectionState,
@@ -87,6 +135,10 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
         nlpPreview,
         setNlpPreview,
         startSession,
-        sendRequest
+        sendRequest,
+        resetSession,
+        // Task 4.1.2-3
+        verificationReceipt,
+        proofExpiry,
     };
 }
