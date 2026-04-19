@@ -1,15 +1,16 @@
 import json
 from datetime import datetime
 from pathlib import Path
-from fastapi import APIRouter, HTTPException, Depends
-from sqlmodel import Session, select
 import uuid
+
+from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
-from datetime import datetime, timezone, timedelta
+from sqlmodel import Session, select
+
 from app.database import get_session
-from app.services.vc_signer import sign_vc
-from app.models.db_models import AuditLog, Worker, JobMatch, JobListing, WorkerCredential
+from app.models.db_models import AuditLog, Worker, WorkerCredential
 from app.services.crypto_service import hash_phone
+from app.services.vc_signer import sign_vc
 
 router = APIRouter(prefix="/workers", tags=["Worker Onboarding"])
 
@@ -134,8 +135,8 @@ class OnboardRequest(BaseModel):
     phone_number: str
     full_name: str
     address: str
-    platforms: list[str]   
-    eshram_uan: str | None = None
+    platforms: list[str]
+
 
 class OnboardResponse(BaseModel):
     verifiable_credential: dict
@@ -147,7 +148,7 @@ class OnboardResponse(BaseModel):
 @router.post("/onboard", response_model=OnboardResponse)
 async def onboard_worker(
     request: OnboardRequest,
-    session: Session = Depends(get_session)
+    session: Session = Depends(get_session),
 ):
     if not request.platforms:
         raise HTTPException(400, "At least one platform is required")
@@ -178,14 +179,13 @@ async def onboard_worker(
     )
     session.add(worker)
 
-    # Collect per-platform data
-    platforms_data = []
-    cred_objects = []
+    platforms_data: list[dict] = []
+    cred_objects: list[WorkerCredential] = []
     total_trips = 0
     total_income = 0
     total_months = 0
-    ratings = []
-    db_records = []
+    ratings: list[float] = []
+    db_records: list[dict] = []
 
     for platform in request.platforms:
         mock_key = resolve_key(platform)
@@ -193,6 +193,7 @@ async def onboard_worker(
         if mock_key and mock_key in PLATFORM_MOCK_FILES:
             with open(MOCK_DATA_DIR / PLATFORM_MOCK_FILES[mock_key]) as f:
                 data = json.load(f)
+
             platform_name = data["platform"]
             account_status = data["account_status"]
             trips = data["performance"]["total_trips"]
@@ -204,14 +205,17 @@ async def onboard_worker(
                 else data["financials"]["average_monthly_earnings_inr"]
             )
 
-            platforms_data.append({
-                "platform_name": platform_name,
-                "account_status": account_status,
-                "onboarding_date": data["onboarding_date"],
-                "performance_metrics": data["performance"],
-                "financial_metrics": data["financials"],
-                "verified_skills": data.get("skills", []),
-            })
+            platforms_data.append(
+                {
+                    "platform_name": platform_name,
+                    "account_status": account_status,
+                    "onboarding_date": data["onboarding_date"],
+                    "performance_metrics": data["performance"],
+                    "financial_metrics": data["financials"],
+                    "verified_skills": data.get("skills", []),
+                }
+            )
+
             total_trips += trips
             total_income += income
             total_months += data.get("months_active", 0)
@@ -222,12 +226,8 @@ async def onboard_worker(
             trips = 0
             rating = 0.0
             income = 0
-            platforms_data.append({
-                "platform_name": platform_name,
-                "account_status": account_status,
-            })
+            platforms_data.append({"platform_name": platform_name, "account_status": account_status})
 
-        # One DB row per platform
         cred = WorkerCredential(
             phone_number=request.phone_number,
             platform_name=platform_name,
@@ -236,21 +236,21 @@ async def onboard_worker(
             average_rating=rating,
             monthly_income_inr=income,
             worker_did=worker_did,
-            vc_json="",  # filled after signing
+            vc_json="",
         )
         session.add(cred)
         cred_objects.append(cred)
-        db_records.append({
-            "platform": platform_name,
-            "account_status": account_status,
-            "total_trips": trips,
-            "average_rating": rating,
-            "monthly_income_inr": income,
-        })
 
-    from app.services.eshram_service import mock_eshram_lookup
+        db_records.append(
+            {
+                "platform": platform_name,
+                "account_status": account_status,
+                "total_trips": trips,
+                "average_rating": rating,
+                "monthly_income_inr": income,
+            }
+        )
 
-    # Build credential subject combining verified work data + personal identity
     credential_subject = {
         "aggregated_trust_profile": {
             "total_lifetime_trips": total_trips,
@@ -262,35 +262,19 @@ async def onboard_worker(
         "platforms": platforms_data,
     }
 
-    if request.eshram_uan:
-        eshram_data = mock_eshram_lookup(request.eshram_uan)
-        if eshram_data.get("verified"):
-            credential_subject["government_identity"] = {
-                "eshram_uan": eshram_data["uan"],
-                "worker_category": eshram_data["worker_category"],
-                "registration_status": eshram_data["registration_status"],
-                "aadhaar_seeded": eshram_data["aadhaar_seeded"],
-                "pmsby_insurance_cover_inr": eshram_data.get("pmsby_insurance", {}).get("cover_amount_inr", 200000),
-                "verification_source": "e-Shram National Database",
-                "verification_method": "UAN Format + Mock API",
-                "verified_at": datetime.utcnow().isoformat()
-            }
-
-    # Sign the VC
     signed_vc = sign_vc(credential_subject, worker_did)
 
     for cred in cred_objects:
         cred.vc_json = json.dumps(signed_vc)
         session.add(cred)
 
-    session.add(AuditLog(
-        phone_hash=phone_hash,
-        action="worker_onboarded_vc_issued",
-        metadata_json=json.dumps({
-            "platforms": request.platforms,
-            "vc_id": signed_vc["id"],
-        })
-    ))
+    session.add(
+        AuditLog(
+            phone_hash=phone_hash,
+            action="worker_onboarded_vc_issued",
+            metadata_json=json.dumps({"platforms": request.platforms, "vc_id": signed_vc["id"]}),
+        )
+    )
     session.commit()
 
     worker_record = {
@@ -316,6 +300,7 @@ async def onboard_worker(
     )
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 @router.post("/verify-uan")
 async def verify_eshram_uan(
     uan: str,
@@ -327,57 +312,67 @@ async def verify_eshram_uan(
     from app.services.eshram_service import mock_eshram_lookup
     result = mock_eshram_lookup(uan)
     return result
+=======
+
+@router.get("")
+def list_workers_endpoint():
+    workers = load_workers()
+    return [
+        {
+            "id": w.get("id"),
+            "name": w.get("name"),
+            "platforms": w.get("platforms", []),
+            "confidence": w.get("confidence", calculate_confidence_score(w)),
+        }
+        for w in workers
+    ]
+
+
+@router.get("/{worker_id}/confidence")
+def get_confidence_score(worker_id: str):
+    workers = load_workers()
+    worker = next((w for w in workers if w.get("id") == worker_id), None)
+    if not worker:
+        raise HTTPException(status_code=404, detail="Worker not found")
+    if "confidence" not in worker:
+        worker["confidence"] = calculate_confidence_score(worker)
+    return worker["confidence"]
+
+>>>>>>> 3c14537dc7c6a4d434a6d5dc0d946f043733bb5d
 
 class OpenToWorkRequest(BaseModel):
     phone_number: str
     toggle: bool
     consent_acknowledged: bool
 
+
 @router.post("/open-to-work")
 async def toggle_open_to_work(
-    req: OpenToWorkRequest,
-    session: Session = Depends(get_session)
+    request: OpenToWorkRequest,
+    session: Session = Depends(get_session),
 ):
-    if req.toggle and not req.consent_acknowledged:
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "Consent not acknowledged. Worker must confirm the data usage "
-                "popup before enabling #OpenToWork."
-            )
-        )
-
-    phone_hash = hash_phone(req.phone_number)
-    now = datetime.now(timezone.utc)
-
-    worker = session.exec(select(Worker).where(Worker.phone_hash == phone_hash)).first()
+    workers = load_workers()
+    worker = next((w for w in workers if w.get("phone") == request.phone_number), None)
     if not worker:
-        raise HTTPException(404, "Worker not found. Please complete onboarding first.")
+        raise HTTPException(status_code=404, detail="Worker not found against this phone number")
 
-    worker.open_to_work = req.toggle
-    worker.updated_at = now
+    worker["openToWork"] = request.toggle
+    worker["consent_acknowledged"] = request.consent_acknowledged
+    save_workers(workers)
 
-    if req.toggle:
-        worker.open_to_work_since = now
-        worker.open_to_work_consent_given = True
-        worker.open_to_work_consent_timestamp = now
-    else:
-        worker.open_to_work_since = None
-        worker.open_to_work_consent_given = False
-
-    session.add(worker)
-
-    import json
-    session.add(AuditLog(
-        phone_hash=phone_hash,
-        action=f"open_to_work_{'enabled' if req.toggle else 'disabled'}",
-        metadata_json=json.dumps({
-            "consent_acknowledged": req.consent_acknowledged,
-            "timestamp": now.isoformat()
-        })
-    ))
+    phone_hash = hash_phone(request.phone_number)
+    session.add(
+        AuditLog(
+            phone_hash=phone_hash,
+            action="open_to_work_toggled",
+            metadata_json=json.dumps(
+                {"toggle": request.toggle, "consent_acknowledged": request.consent_acknowledged}
+            ),
+        )
+    )
     session.commit()
 
+<<<<<<< HEAD
     if req.toggle:
         return {
             "status": "enabled",
@@ -511,3 +506,10 @@ def get_confidence_score(worker_id: str):
     if "confidence" not in worker:
         worker["confidence"] = calculate_confidence_score(worker)
     return worker["confidence"]
+=======
+    return {
+        "status": "success",
+        "openToWork": request.toggle,
+        "message": "Visibility updated successfully",
+    }
+>>>>>>> 3c14537dc7c6a4d434a6d5dc0d946f043733bb5d

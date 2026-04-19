@@ -117,6 +117,8 @@
           "status": "pass"
         }
       ]
-    }
+    },
+    "openToWork": true,
+    "consent_acknowledged": true
   }
 ]
