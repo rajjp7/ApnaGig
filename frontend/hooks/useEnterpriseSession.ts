@@ -2,34 +2,34 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 
-type ConnectionState = "waiting_for_scan" | "connected" | "disconnected";
+type ConnectionState = "idle" | "waiting_for_scan" | "connected" | "disconnected";
 
 export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000') {
     const [sessionId, setSessionId] = useState<string | null>(null);
-    const [connectionState, setConnectionState] = useState<ConnectionState>("waiting_for_scan");
+    const [connectionState, setConnectionState] = useState<ConnectionState>("idle");
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const [walletResponse, setWalletResponse] = useState<any | null>(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const [nlpPreview, setNlpPreview] = useState<any | null>(null);
     
     const wsRef = useRef<WebSocket | null>(null);
 
-    useEffect(() => {
-        // Task 2.1: Session Initialization
-        async function initSession() {
-            try {
-                const res = await fetch(`${backendUrl}/api/v1/ws-session/init`);
-                if (res.ok) {
-                    const data = await res.json();
-                    setSessionId(data.session_id);
-                } else {
-                    console.error("Failed to initialize session");
-                }
-            } catch (err) {
-                console.error("Error initializing session:", err);
+    // Manually triggered — called only after the loan officer confirms the NLP preview.
+    const startSession = useCallback(async () => {
+        if (sessionId) return; // prevent double-init
+        try {
+            const res = await fetch(`${backendUrl}/api/v1/ws-session/init`);
+            if (res.ok) {
+                const data = await res.json();
+                setSessionId(data.session_id);
+                setConnectionState("waiting_for_scan");
+            } else {
+                console.error("Failed to initialize session");
             }
+        } catch (err) {
+            console.error("Error initializing session:", err);
         }
-
-        initSession();
-    }, [backendUrl]);
+    }, [backendUrl, sessionId]);
 
     useEffect(() => {
         // Task 2.3: WebSocket Client Implementation
@@ -51,8 +51,10 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
                     setConnectionState("connected");
                 } else if (data.type === "status" && data.message === "peer_disconnected") {
                     setConnectionState("disconnected");
+                } else if (data.type === "PARSE_PREVIEW") {
+                    setNlpPreview(data.data);
                 } else {
-                    // Data payload scenario
+                    // Data payload scenario (e.g. VERIFICATION_RESPONSE or actual payload)
                     setWalletResponse(data);
                 }
             } catch (e) {
@@ -82,6 +84,9 @@ export function useEnterpriseSession(backendUrl: string = process.env.NEXT_PUBLI
         sessionId,
         connectionState,
         walletResponse,
+        nlpPreview,
+        setNlpPreview,
+        startSession,
         sendRequest
     };
 }

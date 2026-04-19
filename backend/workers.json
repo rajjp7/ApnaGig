@@ -1,0 +1,124 @@
+[
+  {
+    "id": "gigid_1776531162",
+    "name": "Raj Patil",
+    "phone": "9867955745",
+    "address": "Kalyan centre, kalyan",
+    "platforms": [
+      "Uber / Ola",
+      "Zomato / Swiggy",
+      "Upwork / Fiverr",
+      "Porter / Dunzo"
+    ],
+    "registered_at": "2026-04-18T16:52:42.469735",
+    "confidence": {
+      "score": 45,
+      "max_score": 100,
+      "tier": "low",
+      "tier_label": "Low confidence \u00e2\u20ac\u201d more verification needed",
+      "signals": [
+        {
+          "label": "Name verified",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Phone confirmed",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Address provided",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Platform linked",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Multiple platforms",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Bank statement verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "AA consent verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "No fraud flags",
+          "points": 5,
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigid_1776529828",
+    "name": "Rishabh Rajeev Palany",
+    "phone": "+919867955748",
+    "address": "905B Whispering Palms Xxclusive",
+    "platforms": [
+      "zomato",
+      "swiggy"
+    ],
+    "registered_at": "2026-04-18T22:00:28.927840",
+    "confidence": {
+      "score": 45,
+      "max_score": 100,
+      "tier": "low",
+      "tier_label": "Low confidence \u2014 more verification needed",
+      "signals": [
+        {
+          "label": "Name verified",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Phone confirmed",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Address provided",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Platform linked",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Multiple platforms",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Bank statement verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "AA consent verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "No fraud flags",
+          "points": 5,
+          "status": "pass"
+        }
+      ]
+    },
+    "openToWork": true,
+    "consent_acknowledged": true
+  }
+]

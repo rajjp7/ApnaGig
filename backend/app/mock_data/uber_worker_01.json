@@ -1,0 +1,26 @@
+{
+  "platform": "Uber",
+  "worker_id": "UBR_DEMO_001",
+  "account_status": "Active",
+  "onboarding_date": "2023-08-10",
+  "months_active": 20,
+  "performance": {
+    "total_trips": 2340,
+    "average_rating": 4.8,
+    "completion_rate_percentage": 97.2
+  },
+  "financials": {
+    "average_monthly_earnings_inr": 22500,
+    "last_30_days_earnings_inr": 23500,
+    "total_lifetime_earnings_inr": 440000,
+    "monthly_earnings_history": [
+      {"month": "2026-04", "earnings_inr": 23500},
+      {"month": "2026-03", "earnings_inr": 22800},
+      {"month": "2026-02", "earnings_inr": 21000},
+      {"month": "2026-01", "earnings_inr": 22500},
+      {"month": "2025-12", "earnings_inr": 24000},
+      {"month": "2025-11", "earnings_inr": 21200}
+    ]
+  },
+  "skills": ["driving", "navigation", "customer_service", "city_knowledge"]
+}

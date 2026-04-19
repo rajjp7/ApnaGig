@@ -5,7 +5,7 @@ $rootDir = $PSScriptRoot
 
 # 1. Start the FastAPI Backend
 Write-Host "⚙️ Booting FastAPI Backend (Port 8000)..." -ForegroundColor Cyan
-$backendCmd = "cd '$rootDir\backend'; uvicorn main:app --reload --port 8000"
+$backendCmd = "cd '$rootDir\backend'; uvicorn app.main:app --reload --port 8000"
 Start-Process powershell -ArgumentList "-NoExit", "-WindowStyle Normal", "-Command", $backendCmd
 
 # 2. Start the Next.js Frontend
