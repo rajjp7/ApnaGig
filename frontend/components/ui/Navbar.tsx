@@ -1,12 +1,7 @@
 "use client";
 import Link from "next/link";
-<<<<<<< HEAD
 import { usePathname, useRouter } from "next/navigation";
-import { LogIn, LogOut, User, ChevronDown, LayoutGrid, Globe } from "lucide-react";
-=======
-import { usePathname } from "next/navigation";
-import { LogIn, User, ChevronDown, LayoutGrid, Globe, Newspaper } from "lucide-react";
->>>>>>> 90b110912d704b1b42b1bccc0dfe208d3c081e11
+import { LogIn, LogOut, User, ChevronDown, LayoutGrid, Globe, Newspaper } from "lucide-react";
 import { ApnaGigLogo } from "./Logo";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
