@@ -40,7 +40,9 @@ export function ScannerInterface({ onScanSuccess }: Props) {
               }
             }
           }}
-          onError={(error) => console.log(error?.message)}
+          onError={(error: unknown) =>
+            console.log(error instanceof Error ? error.message : String(error))
+          }
         />
       </div>
       

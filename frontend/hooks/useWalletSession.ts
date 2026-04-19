@@ -3,7 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 import { filterPredicates, type Predicate } from "@/lib/PrivacySettingsStore";
-import { generateVerificationReceiptFromPredicates } from "@/lib/zkp_generator";
+import {
+  generateVerificationReceiptFromPredicates,
+  type WalletPredicateInput,
+} from "@/lib/zkp_generator";
 
 type ConnectionState = "connecting" | "connected" | "disconnected";
 
@@ -118,9 +121,15 @@ export function useWalletSession(
     const vault = vaultRef.current;
     const ttlHours = pending.ttl_hours ?? 180;
 
+    const predicates: WalletPredicateInput[] = allowed.map((p) => ({
+      credential_type: p.credential_type,
+      operator: p.operator ?? "exists",
+      value: p.value as WalletPredicateInput["value"],
+    }));
+
     const receipt = await generateVerificationReceiptFromPredicates({
       sessionId,
-      predicates: allowed,
+      predicates,
       vault,
       ttlHours,
     });

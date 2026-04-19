@@ -6,6 +6,7 @@ import {
   ShieldPlus,
   Landmark,
   ChevronRight,
+  BadgeCheck,
 } from "lucide-react";
 
 const actions = [
@@ -14,6 +15,12 @@ const actions = [
     description: "Let a bank or employer verify you without oversharing personal details.",
     href: "/dashboard/verify",
     icon: QrCode,
+  },
+  {
+    title: "GigCred certificate",
+    description: "Export a selective task credential with an off-chain Ethereum (EIP-712) signature.",
+    href: "/dashboard/gigcred",
+    icon: BadgeCheck,
   },
   {
     title: "Trust score",
