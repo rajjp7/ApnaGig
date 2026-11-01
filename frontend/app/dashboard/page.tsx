@@ -7,9 +7,16 @@ import {
   Landmark,
   ChevronRight,
   BadgeCheck,
+  Globe,
 } from "lucide-react";
 
 const actions = [
+  {
+    title: "Wallet credentials & QR scan",
+    description: "View aggregated platform history and connect with institutional verifiers via QR scanner.",
+    href: "/dashboard/credentials",
+    icon: Globe,
+  },
   {
     title: "Share proof safely",
     description: "Let a bank or employer verify you without oversharing personal details.",

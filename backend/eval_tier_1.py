@@ -1,11 +1,15 @@
 import json
 import time
+from pathlib import Path
 from app.nlp.tier1_engine import parse_query_tier1
+
+MOCK_DATA_FILE = Path(__file__).parent / "app" / "mock_data" / "nlp_test_cases.json"
 
 def run_eval_tier1():
     print("Loading test cases...")
-    with open(r"c:\Users\vedpr\Workspace\synergy\backend\app\mock_data\nlp_test_cases.json", "r") as f:
+    with open(MOCK_DATA_FILE, "r", encoding="utf-8") as f:
         cases = json.load(f)
+
         
     total = len(cases)
     passes = 0

@@ -7,6 +7,7 @@ import { useIdentityData } from '@/lib/useIdentityData';
 import { Building2, UserCircle2 } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { toast } from 'sonner';
+import { setSession } from '@/lib/auth';
 
 function onboardedConfidence(name: string, phone: string, address: string) {
   let score = 0;
@@ -64,7 +65,8 @@ export default function Signup() {
           aadhar_number: aadhar || undefined,
         };
 
-        const res = await fetch("http://localhost:8000/workers/onboard", {
+        const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+        const res = await fetch(`${backendUrl}/workers/onboard`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
@@ -86,12 +88,13 @@ export default function Signup() {
           confidence: confidence ?? onboardedConfidence(fullName, phone, address),
         }));
 
+        setSession("worker");
         router.push('/dashboard/verify');
       } catch (e) {
         console.error(e);
         toast.error("Error onboarding worker", { description: "Simulating offline storage fallback." });
 
-        // Offline fallback — still set confidence to 45
+        // Offline fallback — still set confidence
         await mutateVault((prev: any) => ({
           ...prev,
           name: fullName,
@@ -103,6 +106,7 @@ export default function Signup() {
           openToWork: true,
           confidence: onboardedConfidence(fullName, phone, address),
         }));
+        setSession("worker");
         setTimeout(() => router.push('/dashboard/verify'), 1500);
 
       } finally {
@@ -114,8 +118,8 @@ export default function Signup() {
         setLoading(false);
         return;
       }
+      setSession("recruiter");
       toast.success("Enterprise Registration Generated", { description: "Directing to internal portal..." });
-      // In a real app, send this to backend. For demo, we just route them safely.
       setTimeout(() => router.push('/recruiter-dashboard'), 1500);
     }
   };

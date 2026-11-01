@@ -37,14 +37,22 @@ export async function POST() {
   try {
     fs.writeFileSync(DB_PATH, JSON.stringify(FRESH_STATE, null, 2));
 
-    // Also reset backend workers.json best-effort
-    try {
-      await fetch('http://localhost:8000/workers', { signal: AbortSignal.timeout(1000) });
-      // We can't delete workers via API currently — just reset local vault
-    } catch { /* backend unreachable */ }
+    const response = NextResponse.json({ success: true });
+    // Clear session cookie
+    response.cookies.set("apnagig_session_role", "", {
+      path: "/",
+      maxAge: 0,
+      expires: new Date(0),
+    });
 
-    return NextResponse.json({ success: true });
+    return response;
   } catch {
-    return NextResponse.json({ success: false }, { status: 500 });
+    const response = NextResponse.json({ success: false }, { status: 500 });
+    response.cookies.set("apnagig_session_role", "", {
+      path: "/",
+      maxAge: 0,
+      expires: new Date(0),
+    });
+    return response;
   }
 }

@@ -23,8 +23,10 @@ export default function OpenToWorkToggle() {
       }
 
       // Backend sync
-      const res = await fetch("http://localhost:8000/workers/open-to-work", {
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+      const res = await fetch(`${backendUrl}/workers/open-to-work`, {
         method: "POST",
+
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phone_number: phoneNumber,

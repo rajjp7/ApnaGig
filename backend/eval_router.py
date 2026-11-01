@@ -1,11 +1,19 @@
 import json
 import time
+import sys
+from pathlib import Path
 from app.nlp.router import parse_query
 
+MOCK_DATA_FILE = Path(__file__).parent / "app" / "mock_data" / "nlp_test_cases.json"
+
 def run_router_eval():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print("Loading test cases...")
-    with open(r"c:\Users\vedpr\Workspace\synergy\backend\app\mock_data\nlp_test_cases.json", "r") as f:
+    with open(MOCK_DATA_FILE, "r", encoding="utf-8") as f:
         cases = json.load(f)
+
+
         
     total = len(cases)
     passes = 0

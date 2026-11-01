@@ -35,14 +35,15 @@ def derive_key_from_pin(phone_number: str, pin: str, salt: bytes) -> bytes:
     return kdf.derive(material)
 
 
-def encrypt_vcs(vcs: list[dict], aes_key: bytes) -> tuple[bytes, bytes]:
+def encrypt_vcs(vcs: list[dict], aes_key: bytes) -> bytes:
     """
     Encrypts list of VCs using AES-256-GCM.
-    Returns (ciphertext, nonce) — both needed for decryption.
+    Returns ciphertext with prepended nonce — both needed for decryption.
     
     AES-GCM provides both encryption AND integrity (AEAD).
     Any tampering with the ciphertext will cause decryption to fail.
     """
+
     nonce = os.urandom(12)  # 96-bit nonce — never reuse with same key
     aesgcm = AESGCM(aes_key)
     

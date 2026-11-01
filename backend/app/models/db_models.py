@@ -91,3 +91,40 @@ class WorkerCredential(SQLModel, table=True):
     worker_did: str
     vc_json: str  # full signed VC as JSON string
     created_at: datetime = Field(default_factory=datetime.utcnow)
+
+
+class JobListing(SQLModel, table=True):
+    __tablename__ = "job_listings"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True, index=True)
+    recruiter_id: str = Field(index=True)
+    recruiter_company: str
+    recruiter_contact_hash: str
+    job_title: str
+    job_description: str
+    location_city: str
+    location_state: str
+    pay_range_min_inr: int
+    pay_range_max_inr: int
+    work_type: str
+    working_hours_per_day: int
+    criteria_json: str
+    total_positions: int = Field(default=1)
+    filled_positions: int = Field(default=0)
+    status: str = Field(default="active")
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    expires_at: Optional[datetime] = None
+
+
+class JobMatch(SQLModel, table=True):
+    __tablename__ = "job_matches"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True, index=True)
+    listing_id: uuid.UUID = Field(index=True)
+    phone_hash: str = Field(index=True)
+    status: str = Field(default="pending")  # pending, accepted, rejected
+    matched_at: datetime = Field(default_factory=datetime.utcnow)
+    expires_at: Optional[datetime] = None
+    connected_at: Optional[datetime] = None
+    worker_consent_timestamp: Optional[datetime] = None
+

@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000';
+
 const PLATFORM_RANGES: Record<string, { min: number; max: number; label: string }> = {
   "Uber / Ola":      { min: 18000, max: 28000, label: "Ride Payout" },
   "Zomato / Swiggy": { min: 12000, max: 20000, label: "Delivery Payout" },
@@ -72,7 +74,7 @@ function incomeToScore(income: number): number {
 
 async function getFirstWorkerId(): Promise<string | null> {
   try {
-    const res = await fetch('http://localhost:8000/workers', { signal: AbortSignal.timeout(1500) });
+    const res = await fetch(`${BACKEND_URL}/workers`, { signal: AbortSignal.timeout(1500) });
     if (!res.ok) return null;
     const workers: any[] = await res.json();
     return workers[0]?.id ?? null;
@@ -80,6 +82,7 @@ async function getFirstWorkerId(): Promise<string | null> {
     return null;
   }
 }
+
 
 export async function POST(req: Request) {
   try {
@@ -132,7 +135,7 @@ export async function POST(req: Request) {
           const bf = new FormData();
           bf.append('platform', platform);
           bf.append('file', file);
-          await fetch(`http://localhost:8000/workers/${workerId}/verify-income/statement`, {
+          await fetch(`${BACKEND_URL}/workers/${workerId}/verify-income/statement`, {
             method: 'POST', body: bf, signal: AbortSignal.timeout(3000),
           });
         } catch { /* backend unavailable */ }
@@ -176,12 +179,13 @@ export async function POST(req: Request) {
           bf.append('monthly_income', String(income));
           bf.append('months_active', String(months));
           bf.append('account_number_last4', body.account_number_last4 ?? '0000');
-          await fetch(`http://localhost:8000/workers/${workerId}/verify-income/manual`, {
+          await fetch(`${BACKEND_URL}/workers/${workerId}/verify-income/manual`, {
             method: 'POST', body: bf, signal: AbortSignal.timeout(3000),
           });
         } catch { /* backend unavailable */ }
       }
     }
+
 
     return NextResponse.json({
       status,

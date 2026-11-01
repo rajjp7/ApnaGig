@@ -13,12 +13,15 @@ from sqlmodel import Session, select
 from app.database import get_session
 from app.models.db_models import AuditLog, Worker, WorkerCredential
 from app.services.crypto_service import hash_phone
-from app.services.vc_signer import sign_vc
+from app.services.vc_signer import sign_vc, _load_private_key
+from app.services.session_manager import manager
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 router = APIRouter(prefix="/workers", tags=["Worker Onboarding"])
 
 MOCK_DATA_DIR = Path(__file__).parent.parent / "mock_data"
 WORKERS_FILE = Path(__file__).parent.parent.parent / "workers.json"
+
 
 PLATFORM_MOCK_FILES = {
     "zomato": "zomato_worker_01.json",
@@ -66,7 +69,15 @@ def resolve_platform_key(platform: str) -> str:
     return BOT_PLATFORM_MAP.get(lower, lower.split("/")[0].strip())
 
 
+def normalize_phone(p: str | None) -> str:
+    if not p:
+        return ""
+    digits = re.sub(r"\D", "", str(p))
+    return digits[-10:] if len(digits) >= 10 else digits
+
+
 def load_workers() -> list:
+
     if not WORKERS_FILE.exists():
         return []
     with open(WORKERS_FILE) as f:
@@ -191,22 +202,25 @@ async def onboard_worker(
     phone_hash = hash_phone(request.phone_number)
     worker_did = f"did:key:z{uuid.uuid4().hex}"
 
-    # Wipe all existing records
-    for w in session.exec(select(Worker)).all():
-        session.delete(w)
-    for c in session.exec(select(WorkerCredential)).all():
-        session.delete(c)
-    for log in session.exec(select(AuditLog)).all():
-        session.delete(log)
-
-    worker = Worker(
-        phone_hash=phone_hash,
-        phone_number=request.phone_number,
-        worker_did=worker_did,
-    )
-    session.add(worker)
+    # Upsert worker: delete previous credentials only for this worker if re-onboarding
+    existing_worker = session.exec(select(Worker).where(Worker.phone_hash == phone_hash)).first()
+    if existing_worker:
+        for c in session.exec(select(WorkerCredential).where(WorkerCredential.phone_number == request.phone_number)).all():
+            session.delete(c)
+        worker = existing_worker
+        worker.worker_did = worker_did
+        worker.phone_number = request.phone_number
+        worker.updated_at = datetime.utcnow()
+    else:
+        worker = Worker(
+            phone_hash=phone_hash,
+            phone_number=request.phone_number,
+            worker_did=worker_did,
+        )
+        session.add(worker)
 
     platforms_data: list[dict] = []
+
     cred_objects: list[WorkerCredential] = []
     total_trips = 0
     total_income = 0
@@ -291,6 +305,13 @@ async def onboard_worker(
 
     signed_vc = sign_vc(credential_subject, worker_did)
 
+    try:
+        priv_key = _load_private_key()
+        pub_hex = priv_key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
+        manager.register_vc_public_key(signed_vc["id"], pub_hex)
+    except Exception as e:
+        print(f"[WARN] Failed to register VC public key: {e}")
+
     for cred in cred_objects:
         cred.vc_json = json.dumps(signed_vc)
         session.add(cred)
@@ -315,9 +336,11 @@ async def onboard_worker(
     worker_record["confidence"] = calculate_confidence_score(worker_record)
 
     existing = load_workers()
-    existing = [w for w in existing if w.get("phone") != request.phone_number]
+    req_norm = normalize_phone(request.phone_number)
+    existing = [w for w in existing if normalize_phone(w.get("phone")) != req_norm]
     existing.append(worker_record)
     save_workers(existing)
+
 
     return OnboardResponse(
         verifiable_credential=signed_vc,
@@ -365,7 +388,8 @@ async def toggle_open_to_work(
     session: Session = Depends(get_session),
 ):
     workers = load_workers()
-    worker = next((w for w in workers if w.get("phone") == request.phone_number), None)
+    req_norm = normalize_phone(request.phone_number)
+    worker = next((w for w in workers if normalize_phone(w.get("phone")) == req_norm), None)
     if not worker:
         raise HTTPException(status_code=404, detail="Worker not found against this phone number")
 
@@ -374,6 +398,13 @@ async def toggle_open_to_work(
     save_workers(workers)
 
     phone_hash = hash_phone(request.phone_number)
+    db_worker = session.exec(select(Worker).where(Worker.phone_hash == phone_hash)).first()
+    if db_worker:
+        db_worker.open_to_work = request.toggle
+        db_worker.open_to_work_consent_given = request.consent_acknowledged
+        db_worker.open_to_work_consent_timestamp = datetime.utcnow()
+        session.add(db_worker)
+
     session.add(
         AuditLog(
             phone_hash=phone_hash,
@@ -390,6 +421,7 @@ async def toggle_open_to_work(
         "openToWork": request.toggle,
         "message": "Visibility updated successfully",
     }
+
 
 
 # ── Bank Verification ───────────────────────────────────────────────────────────

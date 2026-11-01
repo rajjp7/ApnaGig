@@ -135,8 +135,6 @@ export async function GET(request: Request) {
           if (cleanTitle && link) {
             // Validate and format date
             let dateObj = new Date(pubDate);
-            let formattedDate: string;
-            
             // Check if date is valid
             if (isNaN(dateObj.getTime()) || dateObj.getFullYear() < 2020 || dateObj.getFullYear() > 2030) {
               // Generate dummy date close to current date (April 19, 2026)
@@ -147,7 +145,7 @@ export async function GET(request: Request) {
             }
             
             // Format date to YYYY-MM-DD
-            formattedDate = dateObj.toLocaleDateString('en-IN', {
+            const formattedDate = dateObj.toLocaleDateString('en-IN', {
               year: 'numeric',
               month: '2-digit',
               day: '2-digit'

@@ -61,17 +61,11 @@ export async function GET() {
       // Logout deletes the file; "file exists" means a saved session for the UI.
     }
 
-    // Always require bank verification flow: never expose persisted verified state.
-    vault.bank_verified = false;
-    vault.bank_score = 0;
-    vault.confidence = {
-      ...vault.confidence,
-      signals: (vault.confidence?.signals ?? []).map((s: any) =>
-        s.label === "Bank statement verified"
-          ? { ...s, points: 0, status: "fail" }
-          : s
-      ),
-    };
+    if (vault.bank_verified === undefined) {
+      vault.bank_verified = false;
+      vault.bank_score = 0;
+    }
+
 
     return NextResponse.json(vault);
   } catch {

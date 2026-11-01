@@ -20,14 +20,17 @@ async def websocket_enterprise(websocket: WebSocket, session_id: str):
             
             # Intercept CONFIRM_REQUEST to construct VERIFICATION_REQUEST for the wallet
             if payload.get("type") == "CONFIRM_REQUEST":
+                predicates = payload.get("predicates", [])
+                manager.store_predicates(session_id, predicates)
                 wallet_payload = {
                     "type": "VERIFICATION_REQUEST",
-                    "predicates": payload.get("predicates", []),
+                    "predicates": predicates,
                     "ttl_hours": payload.get("ttl_hours", 180)
                 }
                 await manager.route_message(session_id, "enterprise", wallet_payload)
             else:
                 await manager.route_message(session_id, "enterprise", payload)
+
     except WebSocketDisconnect:
         await manager.disconnect(session_id, "enterprise")
 

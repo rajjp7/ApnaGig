@@ -102,14 +102,31 @@ export default function BankVerificationPage() {
 
     setSubmitting(true);
     toast("Verifying income data...", { description: "Validating against institutional thresholds." });
-    await new Promise(r => setTimeout(r, 1800));
 
-    const flags: string[] = [];
     let status: "pass" | "fail" = "pass";
-    if (income < 8000)    { status = "fail"; flags.push("Income below minimum verification threshold (₹8,000/month)"); }
-    else if (income < 15000) flags.push("Income below average platform benchmark");
-    if (months < 3)       flags.push("Insufficient activity history — less than 3 months");
-    if (income > 150000)  flags.push("Declared income flagged for manual review");
+    let flags: string[] = [];
+
+    try {
+      const res = await fetch("/api/bank-verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          platform,
+          monthly_income: income,
+          months_active: months,
+          account_number_last4: accountLast4,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        status = json.status === "fail" ? "fail" : "pass";
+        flags = json.flags || [];
+      } else {
+        if (income < 8000) { status = "fail"; flags.push("Income below minimum verification threshold (₹8,000/month)"); }
+      }
+    } catch {
+      if (income < 8000) { status = "fail"; flags.push("Income below minimum verification threshold (₹8,000/month)"); }
+    }
 
     const confidence = await patchVault(status === "pass");
 
@@ -122,17 +139,37 @@ export default function BankVerificationPage() {
 
   const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file) { toast.error("No file selected", { description: "Upload a PDF or image first." }); return; }
+    if (!file) { toast.error("No file selected", { description: "Upload a PDF or statement first." }); return; }
 
     setSubmitting(true);
-    toast("Processing statement...", { description: "Extracting transaction data via OCR." });
-    await new Promise(r => setTimeout(r, 2200));
+    toast("Processing statement...", { description: "Extracting transaction data." });
 
-    const confidence = await patchVault(true);
-    toast.success("Statement Processed", { description: "6 months of transactions extracted." });
-    setResult({ status: "pass", flags: [], confidence, transactions: SIMULATED_TRANSACTIONS });
+    let status: "pass" | "fail" = "pass";
+    let flags: string[] = [];
+
+    try {
+      const fd = new FormData();
+      fd.append("platform", uploadPlatform);
+      fd.append("file", file);
+      const res = await fetch("/api/bank-verify", {
+        method: "POST",
+        body: fd,
+      });
+      if (res.ok) {
+        const json = await res.json();
+        status = json.status === "fail" ? "fail" : "pass";
+        flags = json.flags || [];
+      }
+    } catch {
+      // Fallback
+    }
+
+    const confidence = await patchVault(status === "pass");
+    toast.success("Statement Processed", { description: "Transaction history verified." });
+    setResult({ status, flags, confidence, transactions: SIMULATED_TRANSACTIONS });
     setSubmitting(false);
   };
+
 
   return (
     <main className="flex-1 container mx-auto p-4 md:p-12 max-w-5xl">

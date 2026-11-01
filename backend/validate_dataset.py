@@ -1,11 +1,14 @@
 import json
+from pathlib import Path
 from jsonschema import validate, ValidationError
 
-with open(r"c:\Users\vedpr\Workspace\synergy\backend\app\mock_data\nlp_test_cases.json", "r") as f:
+base_dir = Path(__file__).parent / "app"
+with open(base_dir / "mock_data" / "nlp_test_cases.json", "r", encoding="utf-8") as f:
     cases = json.load(f)
 
-with open(r"c:\Users\vedpr\Workspace\synergy\backend\app\schemas\predicate_schema.json", "r") as f:
+with open(base_dir / "schemas" / "predicate_schema.json", "r", encoding="utf-8") as f:
     schema = json.load(f)
+
     
 errors = 0
 for i, case in enumerate(cases):

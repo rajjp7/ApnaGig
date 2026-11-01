@@ -6,9 +6,21 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from outlines.models.transformers import Transformers
 
 class Predicate(BaseModel):
-    credential_type: typing.Literal["income", "employment", "credit_score", "platform_rating", "kyc"]
-    operator: typing.Literal["gt", "gte", "lt", "lte", "eq"]
-    value: typing.Union[int, bool, float]
+    credential_type: typing.Literal[
+        "income",
+        "employment",
+        "credit_score",
+        "platform_rating",
+        "kyc",
+        "court_records",
+        "eshram_vintage",
+        "cibil",
+        "parivahan",
+        "epfo",
+    ]
+    operator: typing.Literal["gt", "gte", "lt", "lte", "eq", "between", "exists"]
+    value: typing.Union[int, bool, float, list, None] = None
+
 
 class NLPResult(BaseModel):
     logic: typing.Literal["AND", "OR"]

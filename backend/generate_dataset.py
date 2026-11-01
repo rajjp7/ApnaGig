@@ -132,7 +132,8 @@ for i in range(20):
     }
     test_cases.append({"input": text, "expected_output": expected, "category": "out_of_scope"})
 
-random.shuffle(test_cases)
-
-with open(r"c:\Users\vedpr\Workspace\synergy\backend\app\mock_data\nlp_test_cases.json", "w") as f:
+from pathlib import Path
+out_path = Path(__file__).parent / "app" / "mock_data" / "nlp_test_cases.json"
+with open(out_path, "w", encoding="utf-8") as f:
     json.dump(test_cases, f, indent=2)
+

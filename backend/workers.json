@@ -1,0 +1,194 @@
+[
+  {
+    "id": "gigid_default_worker",
+    "name": "Alex Mercer",
+    "phone": "+919876543210",
+    "address": "MG Road, Bengaluru, Karnataka",
+    "platforms": [
+      "Uber / Ola",
+      "Zomato / Swiggy"
+    ],
+    "registered_at": "2026-04-18T10:00:00",
+    "openToWork": false,
+    "bank_verified": false,
+    "confidence": {
+      "score": 45,
+      "max_score": 100,
+      "tier": "low",
+      "tier_label": "Low confidence \u2014 more verification needed",
+      "signals": [
+        {
+          "label": "Name verified",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Phone confirmed",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Address provided",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Platform linked",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Multiple platforms",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Bank statement verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "AA consent verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "No fraud flags",
+          "points": 5,
+          "status": "pass"
+        }
+      ]
+    },
+    "bank_verification": {
+      "method": "manual",
+      "platform": "Uber / Ola",
+      "monthly_income": 200000,
+      "months_active": 6,
+      "passed": false,
+      "flags": [
+        "Income \u20b9200000 outside plausible range for Uber / Ola (\u20b93000\u2013\u20b980000)",
+        "Declared income is a suspiciously round number \u2014 flagged for review"
+      ],
+      "trust_weight": 0.5,
+      "verified_at": "2026-11-01T10:08:26.337225"
+    }
+  },
+  {
+    "id": "gigid_1793498962",
+    "name": "rrwe",
+    "phone": "cwer",
+    "address": "crew",
+    "platforms": [
+      "zomato",
+      "swiggy"
+    ],
+    "registered_at": "2026-11-01T07:39:22.278071",
+    "confidence": {
+      "score": 40,
+      "max_score": 100,
+      "tier": "low",
+      "tier_label": "Low confidence \u2014 more verification needed",
+      "signals": [
+        {
+          "label": "Name verified",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Phone confirmed",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Address provided",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "Platform linked",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Multiple platforms",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Bank statement verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "AA consent verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "No fraud flags",
+          "points": 5,
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigid_1793501434",
+    "name": "Raj patil",
+    "phone": "8591647076",
+    "address": "idk",
+    "platforms": [
+      "zomato",
+      "swiggy"
+    ],
+    "registered_at": "2026-11-01T08:20:34.733086",
+    "confidence": {
+      "score": 40,
+      "max_score": 100,
+      "tier": "low",
+      "tier_label": "Low confidence \u2014 more verification needed",
+      "signals": [
+        {
+          "label": "Name verified",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Phone confirmed",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Address provided",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "Platform linked",
+          "points": 10,
+          "status": "pass"
+        },
+        {
+          "label": "Multiple platforms",
+          "points": 5,
+          "status": "pass"
+        },
+        {
+          "label": "Bank statement verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "AA consent verified",
+          "points": 0,
+          "status": "fail"
+        },
+        {
+          "label": "No fraud flags",
+          "points": 5,
+          "status": "pass"
+        }
+      ]
+    }
+  }
+]

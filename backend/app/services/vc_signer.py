@@ -77,21 +77,25 @@ def sign_vc(credential_subject: dict, worker_did: str) -> dict:
 
 def verify_vc(vc: dict) -> bool:
     """Verify a VC's signature — used by bank/recruiter verification endpoint."""
+    proof = vc.get("proof")
+    if not proof or not isinstance(proof, dict) or "proofValue" not in proof:
+        return False
     try:
-        proof = vc.pop("proof")
-        canonical = json.dumps(vc, sort_keys=True, separators=(',', ':')).encode()
+        vc_copy = {k: v for k, v in vc.items() if k != "proof"}
+        canonical = json.dumps(vc_copy, sort_keys=True, separators=(',', ':')).encode()
         doc_hash = hashlib.sha256(canonical).digest()
 
-        sig_bytes = base64.b64decode(proof["proofValue"][1:])  # strip 'z' prefix
+        proof_val = proof["proofValue"]
+        b64_val = proof_val[1:] if proof_val.startswith("z") else proof_val
+        sig_bytes = base64.b64decode(b64_val)
         
         private_key = _load_private_key()
         pub_key = private_key.public_key()
-        pub_key.verify(sig_bytes, doc_hash)  # raises InvalidSignature if bad
-        
-        vc["proof"] = proof  # restore
+        pub_key.verify(sig_bytes, doc_hash)
         return True
     except Exception:
         return False
+
 
 
 def _add_months(iso_date: str, months: int) -> str:

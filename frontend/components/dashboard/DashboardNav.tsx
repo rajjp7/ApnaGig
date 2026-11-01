@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Cpu, QrCode, Building2, ShieldPlus, BadgeCheck } from "lucide-react";
+import { Cpu, QrCode, Building2, ShieldPlus, BadgeCheck, Landmark, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function DashboardNav() {
   const pathname = usePathname();
 
   const tabs = [
-    { name: "Verify",      href: "/dashboard/verify",      icon: QrCode    },
-    { name: "GigCred",     href: "/dashboard/gigcred",     icon: BadgeCheck },
-    { name: "Trust Score", href: "/dashboard/trust-score", icon: Cpu       },
-    { name: "Matches",     href: "/dashboard/matches",     icon: Building2 },
-    { name: "Schemes",     href: "/dashboard/eshram",      icon: ShieldPlus },
+    { name: "Credentials (Scanner)", href: "/dashboard/credentials",       icon: Globe      },
+    { name: "Institutional Verify", href: "/dashboard/verify",            icon: QrCode     },
+    { name: "GigCred",              href: "/dashboard/gigcred",           icon: BadgeCheck },
+    { name: "Trust Score",          href: "/dashboard/trust-score",       icon: Cpu        },
+    { name: "Bank Verification",    href: "/dashboard/bank-verification", icon: Landmark   },
+    { name: "Matches",              href: "/dashboard/matches",           icon: Building2  },
+    { name: "Schemes",              href: "/dashboard/eshram",            icon: ShieldPlus },
   ];
 
   return (
